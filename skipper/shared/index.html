@@ -348,7 +348,6 @@ const STORE=(()=>{const CK='ld-shared-link';let L=null,es=[],beat=0,cb=null,time
   try{const r=await fetch(at('.json'),{method:'PATCH',body:JSON.stringify(b)});return r.ok?'ok':r.status>=500||r.status===429?'later':'no'}catch(e){return'later'}},
  // new starting lists, from a file: only d/base changes, never a tick
  async base(o){const r=await fetch(at('.json'),{method:'PATCH',body:JSON.stringify({'d/base/check':o.check,'d/base/bags':o.bags})});return r.ok},
- async clean(){const r=await fetch(at('.json'),{method:'PATCH',body:JSON.stringify({'d/st':null,'d/notes':null,'d/ed':null,'d/items':null,'d/lists':null,'d/boats':null,log:null,pic:null})});return r.ok},
  async pic(i){const r=await fetch(at('/pic/'+i+'/d.json'));return r.ok?await r.json()||'':''},
  async log(){const r=await fetch(at('/log.json'));return Object.values(await r.json()||{})},
  async file(name,data){const type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',f=new File([data],name,{type});
@@ -378,7 +377,7 @@ const SO='לא בדיוק',WORDS={x:{ok:'תקין',so:SO,bad:'לא תקין'},f:
 const KIND={x:'עובד או לא עובד',f:'יש או אין',n:'סופרים כמה יש',r:'רושמים מספר'};
 const NEED={buy:'לקנות',bring:'להביא',out:'נגמר'};
 
-let SV=mem('copy')||{},Q=mem('queue')||[],V={},net='off',got=!!mem('copy'),part=new Set,busy=false,retry,fresh={},undoing=null,ut,full=false;
+let SV=mem('copy')||{},Q=mem('queue')||[],V={},net='wait',got=!!mem('copy'),part=new Set,busy=false,retry,fresh={},undoing=null,ut,full=false;
 let me=mem('me'),seen=new Set(mem('seen')||[]),hideDone=false,eng=false;
 const C=['users','boats','lists','items','st','notes','ed','log'],PIC={};
 // the starting lists come packed in a few documents (base); a changed list or item gets a document of its own, which wins
@@ -458,9 +457,9 @@ const CART=I('M3 6h4l3 13h13l3-9H8M12 25v.1M21 25v.1',3),UP=I('M15 25V6M6 14l9-9
 const noteLines=(i,all)=>{const a=notes(i),z=all?a:a.slice(-2);return z.map(n=>`<q><span>${esc(n.t)}</span><small>${esc(user(n.by).n)}, ${when(n.w)}</small></q>`).join('')+(a.length>z.length?`<em>ועוד ${many(a.length-z.length,'הערה אחת','הערות')}</em>`:'')};
 const nameOf=i=>{const q=i.k==='n'?`× ${i.q}`:i.k?'':i.q;return`${esc(i.n)}${q?` <span class="qty">${esc(q)}</span>`:''}`};
 const row=(i,l,where)=>{const s=st(i.id),bad=isBad(i.id),so=s.s==='so',by=s.s?`${esc(user(s.by).n)}, ${when(s.w)}`:'',ask=bad||so||i.k==='r';
- return`<li class="item ${s.s==='ok'?'ok':bad?'bad':so?'so':''}${fresh[i.id]?' fresh':''}"><button class="tap" type="button" ${ask?`data-more="${i.id}"`:`role="checkbox" aria-checked="${s.s==='ok'}" data-tick="${i.id}"`}><span class="tick">${bad||so?BANG:i.k==='r'&&!s.s?NUM.replace('<svg','<svg class="on"'):CHECK}</span><span class="txt"><b>${nameOf(i)}${i.k==='r'&&s.v!==''&&s.v!==undefined?` <span class="val">${esc(s.v)} ${esc(i.u)}</span>`:''}</b>${where?`<em>${place(l,i.g)}</em>`:''}${i.h&&!where?`<em>${esc(i.h)}</em>`:''}${i.w?`<em><mark>${NEED[i.w]}${i.wq?`: ${esc(i.wq)}`:''}</mark></em>`:''}${s.s?`<em>${bad||so?`<strong>${say(i)}</strong>. `:''}${by}${s.p?', יש תמונה':''}</em>`:''}${noteLines(i.id)}</span></button>${l.k==='bag'?`<button class="more cart" type="button" data-cart="${i.id}" aria-pressed="${!!i.w}" aria-label="${i.w?'להוריד מהקניות':'להוסיף לקניות'}: ${esc(i.n)}">${CART}</button>`:''}<button class="more" type="button" data-more="${i.id}" aria-label="הערה ופרטים: ${esc(i.n)}">${PEN}</button></li>`};
+ return`<li class="item ${s.s==='ok'?'ok':bad?'bad':so?'so':''}${fresh[i.id]?' fresh':''}"><button class="tap" type="button" ${ask?`data-more="${i.id}"`:`role="checkbox" aria-checked="${s.s==='ok'}" data-tick="${i.id}"`}><span class="tick">${bad||so?BANG:i.k==='r'&&!s.s?NUM.replace('<svg','<svg class="on"'):CHECK}</span><span class="txt"><b>${nameOf(i)}${i.k==='r'&&s.v!==''&&s.v!==undefined?` <span class="val">${esc(s.v)} ${esc(i.u)}</span>`:''}</b>${where?`<em>${place(l,i.g)}</em>`:''}${i.h&&!where?`<em><bdi>${esc(i.h)}</bdi></em>`:''}${i.w?`<em><mark>${NEED[i.w]}${i.wq?`: ${esc(i.wq)}`:''}</mark></em>`:''}${s.s?`<em>${bad||so?`<strong>${say(i)}</strong>. `:''}${by}${s.p?', יש תמונה':''}</em>`:''}${noteLines(i.id)}</span></button>${l.k==='bag'?`<button class="more cart" type="button" data-cart="${i.id}" aria-pressed="${!!i.w}" aria-label="${i.w?'להוריד מהקניות':'להוסיף לקניות'}: ${esc(i.n)}">${CART}</button>`:''}<button class="more" type="button" data-more="${i.id}" aria-label="הערה ופרטים: ${esc(i.n)}">${PEN}</button></li>`};
 // the same line in edit mode: tap to choose, pencil to change
-const erow=i=>`<li class="item e${sel.has(i.id)?' on':''}"><button class="tap" type="button" role="checkbox" aria-checked="${sel.has(i.id)}" data-sel="${i.id}"><span class="tick">${CHECK}</span><span class="txt"><b>${nameOf(i)}</b>${i.h?`<em>${esc(i.h)}</em>`:''}</span></button><button class="more" type="button" data-pen="${i.id}" aria-label="לערוך: ${esc(i.n)}">${PEN}</button></li>`;
+const erow=i=>`<li class="item e${sel.has(i.id)?' on':''}"><button class="tap" type="button" role="checkbox" aria-checked="${sel.has(i.id)}" data-sel="${i.id}"><span class="tick">${CHECK}</span><span class="txt"><b>${nameOf(i)}</b>${i.h?`<em><bdi>${esc(i.h)}</bdi></em>`:''}</span></button><button class="more" type="button" data-pen="${i.id}" aria-label="לערוך: ${esc(i.n)}">${PEN}</button></li>`;
 const DID={note:'הערה',noted:'ההערה תוקנה',unnote:'ההערה נמחקה',off:'הסימון בוטל',round:'התחילה בדיקה חדשה',undo:'הסימונים הקודמים הוחזרו',add:'הוספה',edit:'הפרטים עודכנו',move:'העברה לכאן',del:'מחיקה',back:'חזרה למצב הקודם',group:'שם הקבוצה השתנה',buy:'צריך לקנות',bring:'צריך להביא',out:'נגמר',none:'כבר לא צריך',got:'קנינו או הבאנו',mine:'סימון כציוד שלנו'};
 const did=g=>DID[g.k]||WORDS[V.items[g.i]?.k||(V.lists[g.l]?.k==='check'?'f':'bag')][g.k]||'';
 const all=()=>live(V.log).filter(g=>g.at).sort((a,b)=>b.at-a.at);
@@ -506,7 +505,7 @@ const faults=b=>{const p=probs(areas(b.id)),ours=p.filter(i=>i.m),co=p.filter(i=
 const faultText=b=>{const d=new Date;return`${b.e||b.n}, check-in ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}\nMissing or not working well:\n`+probs(areas(b.id)).filter(i=>!i.m).map((i,n)=>`${n+1}. ${i.L.e||i.L.n}: ${i.e||i.n}, ${sayEn(i)}${notes(i.id).length?` (${notes(i.id).map(n=>n.t).join('; ')})`:''}`).join('\n')};
 const bought=()=>{const d=new Date;d.setHours(0,0,0,0);const o={};for(const g of all())if(g.k==='got'&&g.at>=d&&g.i&&!o[g.i]&&V.items[g.i]&&!V.items[g.i].w)o[g.i]=g;return Object.values(o).slice(0,30)};
 const buy=()=>{const s=shop(),q=$('qi'),keep=q&&[q.value,document.activeElement===q,q.selectionStart],G=[['לקנות',s.filter(i=>i.w==='buy')],['להביא',s.filter(i=>i.w==='bring')],['נגמר',s.filter(i=>i.w==='out')],['חסר או שבור בתיק',s.filter(i=>!i.w)]],B=bought();
- page(head('לקנות ולהביא',s.length||'')+`<main class="wrap"><form class="add" id="qa"><input id="qi" autocomplete="off" maxlength="200" enterkeyhint="done" aria-label="מה לקנות" placeholder="מה לקנות? למשל: חלב, לחם"><button class="big">להוסיף</button></form><div id="qs"></div>${s.length?'<p class="say">נוגעים במה שנקנה או הובא. הוא יורד מהרשימה וחוזר לתיק שלו.</p>':'<p class="empty">לא צריך כלום כרגע.</p>'}${G.map(([t,a])=>a.length?`<h2 class="gh">${t}</h2><ul class="lst">${a.map(i=>`<li class="item"><button class="tap" type="button" data-got="${i.id}"><span class="tick">${CHECK}</span><span class="txt"><b>${esc(i.n)}${i.wq?` <span class="qty">${esc(i.wq)}</span>`:i.q&&i.q!=='0'&&!i.k?` <span class="qty">${/^\d/.test(i.q)?'יש ':''}${esc(i.q)}</span>`:''}</b>${i.l==='shop'?'':`<em>${place(i.L)}${i.h?`. ${esc(i.h)}`:''}</em>`}${noteLines(i.id)}</span></button><button class="more" type="button" data-more="${i.id}" aria-label="פרטים: ${esc(i.n)}">${PEN}</button></li>`).join('')}</ul>`:'').join('')}
+ page(head('לקנות ולהביא',s.length||'')+`<main class="wrap"><form class="add" id="qa"><input id="qi" autocomplete="off" maxlength="200" enterkeyhint="done" aria-label="מה לקנות" placeholder="מה לקנות? למשל: חלב, לחם"><button class="big">להוסיף</button></form><div id="qs"></div>${s.length?'<p class="say">נוגעים במה שנקנה או הובא. הוא יורד מהרשימה וחוזר לתיק שלו.</p>':'<p class="empty">לא צריך כלום כרגע.</p>'}${G.map(([t,a])=>a.length?`<h2 class="gh">${t}</h2><ul class="lst">${a.map(i=>`<li class="item"><button class="tap" type="button" data-got="${i.id}"><span class="tick">${CHECK}</span><span class="txt"><b>${esc(i.n)}${i.wq?` <span class="qty">${esc(i.wq)}</span>`:i.q&&i.q!=='0'&&!i.k?` <span class="qty">${/^\d/.test(i.q)?'יש ':''}${esc(i.q)}</span>`:''}</b>${i.l==='shop'?'':`<em>${place(i.L)}${i.h?`. <bdi>${esc(i.h)}</bdi>`:''}</em>`}${noteLines(i.id)}</span></button><button class="more" type="button" data-more="${i.id}" aria-label="פרטים: ${esc(i.n)}">${PEN}</button></li>`).join('')}</ul>`:'').join('')}
  ${B.length?`<h2 class="gh">נקנה או הובא היום</h2><ul class="lst">${B.map(g=>`<li class="item ok"><button class="tap" type="button" data-again="${g.i}"><span class="tick">${CHECK}</span><span class="txt"><b>${esc(V.items[g.i].n)}</b><em>${esc(user(g.by).n)}, ${when(g.at)}. נוגעים כדי להחזיר לרשימה</em></span></button></li>`).join('')}</ul>`:''}
  <div class="foot">${s.length?'<button class="big o" type="button" data-cbuy>להעתיק את הרשימה להודעה</button><p class="err" id="cm" role="status"></p>':''}</div></main>`);
  if(keep){$('qi').value=keep[0];if(keep[1]){$('qi').focus({preventScroll:true});try{$('qi').setSelectionRange(keep[2],keep[2])}catch(e){}}}
@@ -533,7 +532,7 @@ const render=()=>{if(!STORE.linked()||hold)return;const h=location.hash.slice(1)
  if(key!==shown){scrollTo(0,0);if(key==='bags')$('bags').scrollIntoView?.();if(shown==='changes')see();shown=key;tell()}
  else if(was&&!$('sheet').open)document.querySelector(`[data-${was}="${CSS.escape(f[was])}"]`)?.focus({preventScroll:true});
  const n=$('net'),off=net!=='on';n.className='net'+(off||Q.length?' off':'');
- n.innerHTML='<i></i>'+(net==='denied'?'אין הרשאה לשמור. צריך קישור חדש.':full?'הזיכרון של הטלפון מלא. צריך להישאר עם קליטה.':off?'אין חיבור. '+(Q.length?`${many(Q.length,'שינוי אחד שמור בטלפון ויעלה','שינויים שמורים בטלפון ויעלו')} לבד.`:'אפשר לסמן, וזה יעלה כשתהיה קליטה.'):Q.length?'שומר…':'מחובר. שינויים של כולם מופיעים לבד.')};
+ n.innerHTML='<i></i>'+(net==='denied'?'אין הרשאה לשמור. צריך קישור חדש.':full?'הזיכרון של הטלפון מלא. צריך להישאר עם קליטה.':net==='wait'&&!Q.length?'מתחבר…':off?'אין חיבור. '+(Q.length?`${many(Q.length,'שינוי אחד שמור בטלפון ויעלה','שינויים שמורים בטלפון ויעלו')} לבד.`:'אפשר לסמן, וזה יעלה כשתהיה קליטה.'):Q.length?'שומר…':'מחובר. שינויים של כולם מופיעים לבד.')};
 // for the opening screen, which sits at ../ and shares this phone's storage: who is here, and what is waiting
 const tell=()=>{if(!STORE.code||!V.users[me])return;const h=shown?.slice(2),l=shown?.startsWith('l-')&&V.lists[h],at={...mem('last')};if(l)at[me]={go:shown,at:Date.now()};mem('last',at);
  const last={};for(const u in at){const i=at[u].go.slice(2),x=V.lists[i];if(x&&!x.x){const t=tally([{id:i}]);if(t.done<t.all)last[u]={...at[u],n:x.n,k:x.k,done:t.done,all:t.all}}}
@@ -703,16 +702,17 @@ addEventListener('online',()=>{STORE.wake();flush()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){STORE.wake();flush();render()}});
 
 // ---- other people's changes ----
-let soon;
+let soon,touch=false;for(const[e,v]of[['pointerdown',true],['pointerup',false],['pointercancel',false]])addEventListener(e,()=>{v?touch=true:setTimeout(()=>{touch=false},60)},true);
 $('up').hidden=!STORE.code; // only the real address sits beside the skipper checklist
-const begin=()=>{render();STORE.open({
+const begin=()=>{render();setTimeout(()=>{if(net==='wait'){net='off';render()}},8000);STORE.open({
  part(c,o,sure){const old=SV[c]||{};SV={...SV,[c]:o};if(sure)part.add(c);
   if(c==='st'&&got)for(const i in o)if(o[i]?.by!==me&&o[i]?.at>(old[i]?.at||0))fresh[i]=1;
-  clearTimeout(soon);soon=setTimeout(()=>{if(SV.base&&C.every(x=>SV[x]))got=true;mem('copy',SV);merge();render();tell();fresh={};flush();leave()},60)},
+  clearTimeout(soon);soon=setTimeout(function up(){if(touch){soon=setTimeout(up,120);return} // never redraw under a finger
+  if(SV.base&&C.every(x=>SV[x]))got=true;mem('copy',SV);merge();render();tell();fresh={};flush();leave()},60)},
  state(s){if(net!==s){net=s;render();if(s==='on')flush()}}})};
 // #update: load corrected starting lists from a file. Nothing in the page leads here.
 const update=()=>{open('<div class="sh"><h2>לעדכן את רשימות הפתיחה</h2><input type="file" id="uf" accept=".json"><p id="um" role="status"></p></div>');
- $('uf').onchange=async e=>{let m='הקובץ לא מתאים.';try{const o=JSON.parse(await e.target.files[0].text());if(o.clean==='test marks'){m=await STORE.clean()?'סימוני הניסיון נמחקו.':'לא נשמר.';$('um').textContent=m;return}if(Object.keys(o.check.items).length>200&&Object.keys(o.bags.items).length>200)m=await STORE.base(o)?'הרשימות עודכנו.':'לא נשמר.'}catch(x){}$('um').textContent=m}};
+ $('uf').onchange=async e=>{let m='הקובץ לא מתאים.';try{const o=JSON.parse(await e.target.files[0].text());if(Object.keys(o.check.items).length>200&&Object.keys(o.bags.items).length>200)m=await STORE.base(o)?'הרשימות עודכנו.':'לא נשמר.'}catch(x){}$('um').textContent=m}};
 if(STORE.base&&STORE.linked()&&location.hash==='#update')update();
 // A private link (#c=code&u=person) connects in one tap and goes on to the opening screen. An iPhone keeps the icon's
 // storage apart from the browser's, so there the page first offers the icon while the link is still in the address: the icon then opens connected.
