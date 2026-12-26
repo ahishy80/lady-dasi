@@ -51,6 +51,26 @@ svg{display:block}
 label{font-weight:700;font-size:16px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
 input{width:100%;height:50px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 12px;font-size:18px;font-weight:700}
 input::placeholder{color:var(--soft);opacity:.85;font-weight:400;font-size:15px}
+/* chain calculator */
+.calc{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:0 16px 22px;min-height:76px;padding:10px 16px;text-align:right;border-radius:14px;background:var(--ink);color:var(--bg)}
+.calc svg{width:38px;flex:none}.calc b{display:block;font-size:21px;font-weight:800;line-height:1.2}.calc small{display:block;font-size:16px;font-weight:500}
+.go{display:block;margin:0 16px 12px;width:calc(100% - 32px);min-height:52px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:800;font-size:18px}
+.c{padding:18px 16px 40px}.c h2{font-size:21px;font-weight:800;margin:26px 0 8px}.c p{max-width:60ch}
+.c .dep{font-size:20px;font-weight:800}.unit{display:flex;align-items:center;gap:10px}.unit input{flex:1}.dep .unit{font-size:24px}.dep input{height:70px;font-size:34px;font-weight:800;text-align:center;direction:ltr}
+.seg{display:grid;gap:10px;margin-top:16px}
+.seg button{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 14px;text-align:right;border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink)}
+.seg button b{font-size:23px;font-weight:800;flex:none;min-width:58px}.seg button span{font-size:16px;line-height:1.3}
+.seg [aria-checked=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.res{display:block;margin-top:16px;background:var(--gold);color:#0B2447;border-radius:14px;padding:14px 16px;text-align:center}
+.res b{display:block;font-size:40px;font-weight:800;line-height:1.1}.res span{display:block;font-size:17px;font-weight:700;margin-top:4px}
+.c .bad{border:3px solid var(--red);background:var(--redbg);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:18px}.c .bad b{color:var(--red);display:block;font-size:20px}
+.c .hey{background:var(--goldbg);color:var(--goldink);border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700}
+.c .good{margin-top:12px;font-weight:700}
+.boats{display:flex;flex-wrap:wrap;gap:10px}.boats button{min-height:50px;padding:6px 16px;border-radius:25px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700;overflow-wrap:anywhere}
+.boats [aria-checked=true]{background:var(--ink);color:var(--bg)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pair button{min-height:56px;padding:6px 10px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700;line-height:1.2}.pair [aria-checked=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.c .fields input{direction:ltr;text-align:right}.c .fields input[data-b=name]{direction:rtl}
+.c ul{padding-inline-start:20px}.c li{padding:3px 0}
 /* one stage */
 .head{position:sticky;top:0;z-index:2;background:var(--bar);color:var(--on)}
 .head .wrap{display:flex;align-items:center;min-height:60px;padding-inline-end:16px}
@@ -104,8 +124,9 @@ textarea{font:inherit;font-size:17px;width:100%;height:150px;border:2px solid va
 <div id="home">
  <header class="top"><div class="wrap brand"><span id="logo"></span><div><b>Lady Dasi</b><h1>צ׳קליסט לסקיפר</h1></div><button class="sun" id="mode" type="button">לילה</button></div></header>
  <main class="wrap">
-  <div class="hint" id="hint" hidden><h2>קודם שמים במסך הבית, ואז ממלאים</h2><ol id="how"></ol><button class="big" id="install" type="button" hidden>להתקין עכשיו</button><button class="plain" id="nohint" type="button">להמשיך בדפדפן</button></div>
+  <div class="hint" id="hint" hidden><h2>קודם מוסיפים למסך הבית, ואז ממלאים</h2><ol id="how"></ol><button class="big" id="install" type="button" hidden>להתקין עכשיו</button><button class="plain" id="nohint" type="button">להמשיך בדפדפן</button></div>
   <ul class="tiles" id="tiles"></ul>
+  <button class="calc" type="button" data-go="chain"><svg viewBox="0 0 38 38"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="7" r="3.6"/><path d="M19 11v21M12 16h14M5 22c1 7 7 10 14 10s13-3 14-10M5 22l-2 4M5 22l4 3M33 22l2 4M33 22l-4 3"/></g></svg><span><b>מחשבון שרשרת</b><small>כמה מטרים לשחרר, לפי העומק</small></span></button>
   <div class="box">
    <h2>הפרטים של הסירה</h2>
    <p>ממלאים פעם אחת. הם מופיעים ליד הסעיף המתאים, ונשארים רק בטלפון הזה.</p>
@@ -118,162 +139,172 @@ textarea{font:inherit;font-size:17px;width:100%;height:150px;border:2px solid va
   <div class="box">
    <h2>טוב לדעת</h2>
    <p id="mem" style="color:var(--ink);font-weight:700">הכול נשמר במכשיר הזה.</p>
-   <p style="margin-top:8px">שלב שלא נגעו בו שש שעות מתנקה לבד, כדי שוי של אתמול לא ייחשב להיום. עצירת שחייה מתנקה מוקדם יותר, והתדריך הראשון אחרי יום.</p>
+   <p style="margin-top:8px">שלב שלא נגעתם בו שש שעות מתנקה לבד, כדי שהסימונים של אתמול לא יישארו להיום. עצירת שחייה מתנקה מוקדם יותר, והתדריך הראשון אחרי יום.</p>
    <p style="margin-top:8px">מי שמוחק את האייקון עלול למחוק גם את מה שמילא. אפשר להעתיק קודם את הפרטים.</p>
    <p id="net" style="margin-top:8px">בפעם הראשונה פותחים עם קליטה, כדי שהצ׳קליסט יישמר בטלפון.</p>
-   <p style="margin-top:8px">זה עזר לזיכרון. הוא לא מחליף את ספר הסירה ואת שיקול הדעת של הסקיפר.</p>
+   <p style="margin-top:8px">זו רק תזכורת. היא לא מחליפה את ספר הסירה ואת שיקול הדעת של הסקיפר.</p>
    <p id="nosave" hidden style="margin-top:8px;color:var(--red);font-weight:700">הדפדפן הזה לא שומר סימונים. הם יימחקו כשהדף ייסגר.</p>
   </div>
  </main>
 </div>
 <div id="stage" hidden></div>
+<div id="calc" hidden></div>
 <div class="undo" id="undo" role="status" hidden><div class="wrap"><span></span><button type="button">להחזיר</button></div></div>
 <script>
 {
+const DASI={"name":"ליידי דאסי","length":12.35,"beam":6.72,"draft":1.2,"bow_height":null,"chain":100,"depth_gauge_from":"keel","max_people":12};
 // Text of the checklist, shared by the phone page and the print sheet.
 // item: [id, who, what, why/how, boat-detail field shown beside it]
 const STAGES=[
 {id:'first',n:'תדריך ראשון לצוות',s:'פעם אחת, כשעולים על הסירה',h:24,g:[
  ['הסקיפר בודק לפני התדריך',[
-  ['people','skip','מספר האנשים מתאים לסירה','לרישיון, לביטוח ולאסדה. האסדה בתוקף.','people'],
-  ['vests','skip','יש אפודה לכל אחד, במידה הנכונה','מודדים עכשיו, לא כשצריך אותה.'],
-  ['radio','skip','דף חירום תלוי ליד הקשר','אות קריאה ו־MMSI. הנמל עונה בערוץ 16 או 12?','call'],
-  ['chain','bow','השרשרת, מפסק הכננת והשפם מוכרים','כמה מטרים, איפה המפסק, ולאן השפם מתחבר.','chain'],
-  ['ropes','stern','שני חבלים צהובים, 50 מטר, בלי שחיקה','צפים, אחד לכל צד.'],
-  ['props','skip','בניוטרל, שני המדחפים באמת עומדים','בודקים לפני ששחיין לוקח חבל לחוף.'],
-  ['dinghy','shore','כמה אנשים מותר בדינגי','כתוב על התווית שלו.'],
-  ['boom','skip','עד איפה מגיע המנור מעל הגג','ואיך החלוץ עובר צד: לבד, או עם שני מיתרים.']]],
+  ['people','skip','מספר האנשים מתאים לסירה','לפי הרישיון, הביטוח ורפסודת ההצלה. הרפסודה בתוקף.','people'],
+  ['vests','skip','יש אפוד הצלה לכל אחד, במידה הנכונה','מודדים עכשיו, לא ברגע שצריך.'],
+  ['radio','skip','דף חירום תלוי ליד הקשר','רשומים בו אות הקריאה, ה־MMSI וערוץ הנמל, 16 או 12.','call'],
+  ['chain','bow','בדקנו שרשרת, מפסק כננת וברידל','כמה מטרים יש, איפה המפסק, ולאן הברידל מתחבר.','chain'],
+  ['ropes','stern','שני חבלים צהובים של 50 מטר, בלי שחיקה','חבלים צפים, אחד לכל צד.'],
+  ['props','skip','בניוטרל, שני המדחפים לא מסתובבים','בודקים לפני ששחיין לוקח חבל לחוף.'],
+  ['dinghy','shore','יודעים כמה אנשים מותר בדינגי','כתוב על לוחית היצרן שלו.'],
+  ['boom','skip','יודעים איפה המנור עובר מעל הגג','החלוץ עובר צד לבד.']]],
  ['התדריך',[
-  ['tour','all','סיור: כל אחד מוצא שמונה דברים','מטף ושמיכת כיבוי, ברז גז, אפודות, עזרה ראשונה, אסדה, פתח מילוט, עצירת מנועים, מתג סוללות.'],
-  ['stations','all','לכל אחד יש עמדה, וקול אחד מחליט','הסקיפר נותן פקודות, וכל השאר חוזרים ומדווחים.'],
-  ['signals','bow','סימני הידיים סוכמו','כולם משתמשים באותם סימנים.'],
-  ['toilet','all','כולם יודעים איך משתמשים בשירותים','הנייר לפח או לאסלה, ומתי מרוקנים את המכל.']]]],
+  ['tour','all','סיור: כל אחד מוצא שמונה דברים','מטף ושמיכת כיבוי, ברז גז, אפודי הצלה, עזרה ראשונה, רפסודת הצלה, פתח מילוט, כיבוי מנועים, מפסק סוללות.'],
+  ['stations','all','לכל אחד יש תפקיד ועמדה','הסקיפר נותן פקודות. כל השאר חוזרים עליהן ומדווחים.'],
+  ['signals','bow','סיכמנו סימני ידיים','כולם משתמשים באותם סימנים.'],
+  ['toilet','all','כולם יודעים איך משתמשים בשירותים','לאן זורקים נייר, ומתי מרוקנים את מכל הביוב.']]]],
  gate:'הסירה מוכנה? מתחילים את התדריך.',
- stop:['יש יותר אנשים ממה שמותר','אין אפודה מתאימה לכל אחד','האסדה לא בתוקף']},
+ stop:['יש יותר אנשים ממה שמותר','אין אפוד הצלה מתאים לכל אחד','רפסודת ההצלה לא בתוקף']},
 
 {id:'ready',n:'לפני יציאה לשיט',s:'בבוקר, כשהסירה עוד קשורה',g:[
  ['התוכנית',[
-  ['weather','skip','מזג האוויר נבדק','רוח, משבים וגלים, לכל היום וללילה.'],
-  ['route','skip','יש יעד, ויש מקום חלופי','עומקים וסכנות בדרך נבדקו במפה. מגיעים באור יום.'],
-  ['reef','skip','החלטנו אם מצמצמים מפרש','לפי מד הרוח והטבלה, לא לפי ההרגשה. קטמרן כמעט לא נוטה.','reef']]],
+  ['weather','skip','בדקנו תחזית','רוח, משבים וגלים, לכל היום וגם ללילה.'],
+  ['route','skip','יש יעד, ויש מקום חלופי','בדקנו במפה עומקים וסכנות בדרך. מגיעים באור יום.'],
+  ['reef','skip','החלטנו אם עושים ריף','לפי מד הרוח והטבלה, לא לפי ההרגשה. קטמרן כמעט לא נוטה.','reef']]],
  ['הסירה',[
-  ['engines','skip','מנועים: שמן, מי קירור ורצועות','בשניהם. אין נזילה, ותחתית שני הגופים יבשה.'],
-  ['tanks','skip','מספיק דלק, מים וסוללות','גם עד המקום החלופי.','batt'],
-  ['nav','skip','מפה, עומק, רוח וקשר עובדים','הקשר על ערוץ 16. אורות ניווט נבדקו.'],
-  ['windlass','bow','העוגן מוכן, הכננת נבדקה','זה הבלם שלנו אם מנוע נכבה.','breaker'],
-  ['stow','all','הכול סגור וקשור','ברז גז, פתחים וחלונות, ציוד רופף בפנים ובחוץ.']]],
+  ['engines','skip','מנועים: שמן, מי קירור ורצועות','בשניהם. אין נזילות, והבילג׳ יבש בשני הגופים.'],
+  ['tanks','skip','מספיק דלק ומים, והסוללות טעונות','כולל הדרך למקום החלופי.','batt'],
+  ['nav','skip','מפה, מד עומק, מד רוח וקשר עובדים','הקשר על ערוץ 16. גם אורות הניווט עובדים.'],
+  ['windlass','bow','העוגן מוכן, והכננת נבדקה','אם מנוע נכבה, העוגן הוא הבלם שלנו.','breaker'],
+  ['stow','all','הכול סגור וקשור','ברז הגז, פתחים וחלונות, וציוד רופף בפנים ובחוץ.']]],
  ['הצוות',[
-  ['brief','all','תדריך של דקה','לאן, מאיפה הרוח, ומי באיזו עמדה. מי שחדש מקבל קודם תדריך ראשון.']]]],
- stop:['אזהרת מזג אוויר למסלול שלנו','מים בתחתית הסירה, או נורת אזהרה במנוע','הסקיפר עייף מדי']},
+  ['brief','all','תדריך של דקה','לאן, מאיפה הרוח, ומי באיזו עמדה. מי שחדש עובר קודם תדריך ראשון.']]]],
+ stop:['אזהרת מזג אוויר במסלול שלנו','מים בבילג׳, או נורת אזהרה במנוע','הסקיפר עייף מדי']},
 
 {id:'leave-marina',n:'יציאה ממרינה',s:'מהתנעה ועד מים פתוחים',g:[
  ['לפני שמשחררים חבל',[
-  ['cool','skip','שני המנועים פועלים, ומים יוצאים מהאגזוז','מסתכלים על שני הצדדים.'],
-  ['gear','skip','קדימה ואחורה, בכל מנוע','בדיקה קצרה, כשהחבלים עוד קשורים.'],
+  ['cool','skip','שני המנועים פועלים, ויוצאים מים מהאגזוז','בודקים בשני הצדדים.'],
+  ['gear','skip','בדקנו קדימה ואחורה, בכל מנוע','בדיקה קצרה, כשהסירה עוד קשורה.'],
   ['wheel','skip','ההגה ישר ונעול','מתמרנים רק עם שני המנועים.'],
-  ['shore','stern','חשמל ומים מהרציף מנותקים','הכבל והצינור בפנים.'],
-  ['count','all','הגשר בפנים, וסופרים אנשים','הדינגי למעלה, או קשור קצר.'],
-  ['fend','stern','פנדרים משני הצדדים, ואחד נייד ביד','אין שום חבל במים.'],
-  ['last','skip','הדרך פנויה, והחלטנו איזה חבל אחרון','מודיעים למרינה בקשר, אם נהוג שם.']]],
+  ['shore','stern','חשמל ומים מהרציף מנותקים','הכבל והצינור על הסירה.'],
+  ['count','all','הכבש בפנים, וספרנו אנשים','הכבש הוא הגשר לרציף. הדינגי למעלה, או קשור קצר.'],
+  ['fend','stern','פנדרים משני הצדדים, ואחד נייד ביד','אין אף חבל במים.'],
+  ['last','skip','הדרך פנויה, והחלטנו איזה חבל אחרון','מודיעים למרינה בקשר, אם כך נהוג שם.']]],
  ['יוצאים',[
-  ['lee','stern','קודם הצד השני, צד הרוח אחרון','״חופשי!״ רק כשכל החבל על הסיפון.'],
-  ['prop','bow','העוגן למעלה, או חבל המרינה שקע','נותנים גז רק כשהמדחפים פנויים.'],
-  ['clear','all','במים פתוחים: ההגה משוחרר','פנדרים וחבלים נכנסים למקום.']]]],
+  ['lee','stern','קודם הצד המוגן, צד הרוח אחרון','״חופשי!״ רק כשכל החבל על הסיפון.'],
+  ['prop','bow','העוגן למעלה, או שהמורינג שקע','נותנים גז רק כשאין חבל ליד המדחפים.'],
+  ['clear','all','במים פתוחים משחררים את ההגה','פנדרים וחבלים חוזרים למקום.']]]],
  gate:'״מוכן״ מכל עמדה? יוצאים.',
- stop:['לא יוצאים מים מאחד האגזוזים','סירה עוברת במעבר','עמדה אחת לא אמרה ״מוכן״']},
+ stop:['מאחד האגזוזים לא יוצאים מים','סירה עוברת בדרך שלנו','מעמדה אחת לא שמענו ״מוכן״']},
 
 {id:'enter-bay',n:'כניסה למפרץ',s:'עוגן מלפנים, שני חבלים לחוף',g:[
  ['עוד בחוץ, רחוק מהחוף',[
-  ['spot','skip','בחרנו מקום','חול ולא עשב. עומק, מרחק מסירות, ורוח עכשיו ובלילה.'],
-  ['plan','all','תדריך: איזה חבל ראשון, ומי לחוף','בחרנו שני סלעים. לא מסתדר? ״יוצאים!״'],
-  ['anchor','bow','העוגן מוכן לרדת','מנוע פועל, כננת דולקת, אבטחה פתוחה, שלט ביד.'],
-  ['line1','shore','חבל צהוב ראשון בתוך הדינגי','כולו, בזיגזג. זה החבל של צד הרוח.'],
-  ['line2','stern','חבל צהוב שני מחכה בירכתיים','פרוס ומוכן. פנדרים בחוץ, אם יש שכנים.'],
-  ['dinghy','shore','הדינגי קשור קצר, והמנוע שלו נבדק','אפודות, משוטים, וחוט ביטחון על הנהג.']]],
+  ['spot','skip','בחרנו מקום','חול ולא עשב. בדקנו עומק, מרחק מסירות, ורוח עכשיו ובלילה.'],
+  ['plan','all','תדריך: איזה חבל ראשון, ומי יוצא לחוף','בחרנו שני סלעים. לא מסתדר? ״יוצאים!״, ומנסים שוב.'],
+  ['anchor','bow','העוגן מוכן לרדת','מנוע וכננת פועלים, האבטחה משוחררת, מד השרשרת מאופס, והשלט ביד.'],
+  ['line1','shore','החבל הצהוב הראשון בתוך הדינגי','כולו, מסודר בזיגזג. זה החבל של צד הרוח.'],
+  ['line2','stern','החבל הצהוב השני מוכן בירכתיים','פרוס על הסיפון. פנדרים בחוץ, אם יש שכנים.'],
+  ['dinghy','shore','הדינגי קשור קצר, והמנוע שלו נבדק','אפודי הצלה, משוטים, וחוט הבטיחות על הנהג.']]],
  ['העוגן',[
-  ['bottom','bow','״עוגן בקרקעית!״ ורק אז נסוגים','שרשרת: לפחות פי 5 מהעומק. ברוח חזקה יותר.','chain'],
-  ['holds','skip','רוורס עדין, והעוגן מחזיק','שני דברים בחוף נשארים בקו אחד.']]],
+  ['bottom','bow','״העוגן בקרקעית!״, ורק אז נסוגים','שרשרת פי 5 מהעומק, כולל גובה החרטום. ברוח חזקה פי 7.','chain'],
+  ['holds','skip','רוורס עדין, והעוגן תפס','שתי נקודות על החוף נשארות בקו אחד.']]],
  ['החבלים לחוף',[
-  ['neutral','skip','שחיין במים? שני המנועים בניוטרל','ידיים רחוק מהגז עד ״השחיין על החוף״.'],
-  ['wind1','shore','צד הרוח ראשון: סלע, סירה, ״קשור!״','רק אחריו יוצא החבל השני.'],
-  ['tight','all','הכול מתוח, ויש עומק מתחת להגאים','מכבים כננת, ורק בסוף מנועים.']]]],
+  ['neutral','skip','שחיין במים? שני המנועים בניוטרל','הידיים רחוק מהגז עד ״השחיין על החוף!״'],
+  ['wind1','shore','קודם צד הרוח: לסלע, חזרה לסירה, ״קשור!״','רק אחריו יוצא החבל השני.'],
+  ['tight','all','הכול מתוח, ויש עומק מתחת להגאים','מכבים את הכננת, ורק בסוף את המנועים.']]]],
  gate:'״מוכן״ מכל עמדה? נכנסים.',
- stop:['העוגן לא תפס פעמיים: עוברים מקום','חבל ליד המדחפים: ניוטרל מיד','מחשיך, ועוד לא התחלנו']},
+ stop:['העוגן לא תפס פעמיים: עוברים למקום אחר','חבל ליד המדחפים: ניוטרל מיד','מחשיך, ועוד לא התחלנו']},
 
 {id:'swim-stop',n:'עצירת שחייה',s:'שוחים להנאה, ליד הסירה',h:2,full:.5,g:[
  ['לפני שמישהו נכנס למים',[
-  ['holds','skip','העוגן מחזיק','שני דברים בחוף נשארים בקו אחד.'],
-  ['off','skip','שני המנועים כבויים','וגם הגנרטור, אם יש. המדחפים ליד הסולם.'],
-  ['ladder','stern','הסולם למטה, והדינגי במים','הדינגי קשור קצר, ומוכן לאסוף מי שהתרחק.'],
-  ['watch','all','אדם אחד רק מסתכל על השוחים','הוא לא עושה שום דבר אחר.']]],
+  ['holds','skip','העוגן תפס','שתי נקודות על החוף נשארות בקו אחד.'],
+  ['off','skip','שני המנועים כבויים','וגם הגנרטור, אם יש. המדחפים קרובים לסולם.'],
+  ['ladder','stern','הסולם למטה, והדינגי במים','הדינגי קשור קצר, ומוכן לאסוף את מי שהתרחק.'],
+  ['watch','all','מישהו אחד רק משגיח על השוחים','הוא לא עושה שום דבר אחר.']]],
  ['אחרי השחייה',[
-  ['count','all','כולם על הסירה, וסופרים','הסולם למעלה, ורק אז מתניעים.']]]],
+  ['count','all','כולם על הסירה, וספרנו','מרימים את הסולם, ורק אז מתניעים.']]]],
  gate:'הסקיפר אומר ״אפשר״, ורק אז נכנסים.',
- note:'שחיין שלוקח חבל לחוף הוא מקרה אחר: שם המנועים פועלים בניוטרל.',
+ note:'שחיין שלוקח חבל לחוף הוא מקרה אחר: אז המנועים פועלים, בניוטרל.',
  stop:['הרוח או הזרם מרחיקים את השוחים','סירה מתקרבת','לא רואים את כולם']},
 
 {id:'night',n:'לילה בעוגן',s:'לפני שהולכים לישון',g:[
  ['סיבוב אחרון על הסיפון',[
-  ['bridle','bow','השפם מחובר, והשרשרת עד הכננת רפויה','העומס לא על הכננת. מכבים אותה.'],
-  ['transit','skip','העוגן לא זז','שני דברים בחוף עדיין בקו. אזעקת עוגן פועלת.'],
-  ['nightwx','skip','התחזית ללילה נבדקה שוב','יודעים מה עושים אם הרוח מסתובבת.'],
-  ['lines','stern','חבלי החוף מתוחים ונעולים','ולא מתחככים בסלע או בדופן.'],
+  ['bridle','bow','הברידל מחובר ונושא את העומס','השרשרת בינו לבין הכננת רפויה. מכבים את הכננת.'],
+  ['transit','skip','העוגן לא זז','שתי נקודות על החוף עדיין בקו אחד. אזעקת העוגן מופעלת.'],
+  ['nightwx','skip','בדקנו שוב את התחזית ללילה','יודעים מה עושים אם הרוח משנה כיוון.'],
+  ['lines','stern','חבלי החוף מתוחים וקשורים היטב','ולא מתחככים בסלע או בדופן.'],
   ['light','bow','אור העוגן דולק','לבן, בראש התורן. ביום מרימים כדור שחור.'],
-  ['tender','shore','הדינגי למעלה, או קשור קצר','חוט הביטחון שלו בפנים.'],
-  ['exit','all','הגז סגור, והסירה מוכנה לזוז','סיפון פנוי, ופנס ליד ההגה.']]]],
+  ['tender','shore','הדינגי למעלה, או קשור קצר','חוט הבטיחות שלו בתוך הסירה.'],
+  ['exit','all','הגז סגור, והסירה מוכנה לזוז','הסיפון פנוי, ויש פנס ליד ההגה.']]]],
  stopT:'מעירים את הסקיפר אם',
- stop:['הנקודות בחוף זזות, או שיש אזעקה','הרוח התחזקה או החליפה כיוון','סירה אחרת מתקרבת']},
+ stop:['הנקודות על החוף זזו, או שיש אזעקה','הרוח התחזקה או שינתה כיוון','סירה אחרת מתקרבת']},
 
 {id:'leave-bay',n:'יציאה ממפרץ',s:'חבלים, עוגן, ואז מפרשים',g:[
  ['לפני שמשחררים',[
-  ['swim','all','אין איש במים, וסופרים אנשים','רק אז מתניעים. סולם הרחצה למעלה.'],
-  ['cool','skip','שני המנועים פועלים, ומים יוצאים מהאגזוז','מסתכלים על שני הצדדים.'],
+  ['swim','all','אין אף אחד במים, וספרנו אנשים','רק אז מתניעים. סולם הרחצה למעלה.'],
+  ['cool','skip','שני המנועים פועלים, ויוצאים מים מהאגזוז','בודקים בשני הצדדים.'],
   ['way','skip','הדרך החוצה ברורה','רוח, עומק, שכנים, והשרשראות שלהם.'],
-  ['who','all','תדריך: מי משחרר ובאיזה סדר','הדינגי מוכן, והכננת דולקת.']]],
+  ['who','all','תדריך: מי משחרר, ובאיזה סדר','הדינגי מוכן, והכננת מופעלת.']]],
  ['החבלים',[
-  ['lee','shore','קודם הצד השני. ״חופשי!״','ניוטרל, כל זמן שהדינגי או חבל מאחור.'],
-  ['wind','shore','חבל צד הרוח אחרון','רק כשהסקיפר מבקש.'],
-  ['back','shore','הדינגי חזר, למעלה או קשור קצר','החבל שלו רחוק מהמדחפים.']]],
+  ['lee','shore','קודם הצד המוגן מהרוח. ״חופשי!״','המנועים בניוטרל כל עוד הדינגי או חבל מאחור.'],
+  ['wind','shore','החבל של צד הרוח אחרון','רק כשהסקיפר מבקש.'],
+  ['back','shore','הדינגי חזר: למעלה, או קשור קצר','החבל שלו רחוק מהמדחפים.']]],
  ['העוגן',[
-  ['bridle','bow','השפם מנותק','כשהכננת עצורה.'],
-  ['up','bow','נוסעים אל העוגן, והיד מראה לאן','הכננת מרימה שרשרת. היא לא גוררת סירה.'],
-  ['pin','bow','העוגן למעלה ומאובטח','כננת כבויה.'],
+  ['bridle','bow','הברידל מנותק','מנתקים כשהכננת עצורה.'],
+  ['up','bow','מתקדמים לאט אל העוגן, והיד מראה לאן','הכננת רק מרימה שרשרת. היא לא מושכת את הסירה.'],
+  ['pin','bow','העוגן למעלה ומאובטח','הכננת כבויה.'],
   ['sails','skip','אין חבל במים, ויוצאים לאט','מפרשים רק אחרי שהתרחקנו.']]]],
  gate:'״מוכן״ מכל עמדה? משחררים.',
- stop:['העוגן עלה עם שרשרת של שכן: ניוטרל, לא מושכים','חבל ליד המדחפים: ניוטרל מיד','לא יודעים איפה כל האנשים']},
+ stop:['העוגן עלה עם שרשרת של שכן: ניוטרל, לא מושכים','חבל ליד המדחפים: ניוטרל מיד','לא יודעים איפה כולם']},
 
 {id:'enter-marina',n:'כניסה למרינה',s:'ירכתיים לרציף',g:[
  ['עוד בחוץ',[
-  ['call','skip','דיברנו עם המרינה','איזה מקום, מה העומק, עוגן שלנו או חבל שלהם.','vhf'],
-  ['brief','all','תדריך, ומוזיקה כבויה','איזה חבל ראשון. לא מסתדר? ״יוצאים!״'],
-  ['ready','skip','מפרשים למטה, קדימה ואחורה נבדקו','בשני המנועים.'],
+  ['call','skip','דיברנו עם המרינה','איזה מקום, מה העומק, ואם עוגן שלנו או מורינג שלהם.','vhf'],
+  ['brief','all','תדריך, והמוזיקה כבויה','איזה חבל ראשון. לא מסתדר? ״יוצאים!״, ומנסים שוב.'],
+  ['ready','skip','המפרשים למטה, ובדקנו קדימה ואחורה','בשני המנועים.'],
   ['fend','stern','פנדרים משני הצדדים ומאחור','ואחד נייד ביד.'],
-  ['ropes','stern','שני חבלי ירכתיים מוכנים','קשורים לברווז, יוצאים מתחת למעקה, וחוזרים ליד.'],
-  ['bow','bow','העוגן מוכן לרדת','או מקל סירה, לחבל של המרינה.'],
-  ['tender','shore','הדינגי למעלה, לא מאחור במים','החבל שלו רחוק מהמדחפים.'],
+  ['ropes','stern','שני חבלי ירכתיים מוכנים','קשורים לברווז, עוברים מתחת למעקה וחוזרים מעליו ליד.'],
+  ['bow','bow','העוגן מוכן לרדת','או גאנץ, כדי לתפוס את המורינג.'],
+  ['tender','shore','הדינגי למעלה, לא במים מאחור','החבל שלו רחוק מהמדחפים.'],
   ['wheel','skip','ההגה ישר ונעול','מתמרנים רק עם שני המנועים.']]],
  ['נכנסים',[
-  ['drop','bow','עוגן, ארבעה אורכי סירה מהרציף','מול המקום שלנו. ברוח צד חזקה, מעט במעלה הרוח.'],
-  ['throw','stern','״זרוק!״ צד הרוח ראשון','החבל ביד עד הפקודה. ואז הצד השני.']]],
+  ['drop','bow','עוגן, ארבעה אורכי סירה מהרציף','מול המקום שלנו. ברוח צד חזקה, קצת לכיוון הרוח.'],
+  ['throw','stern','״זרוק!״ צד הרוח ראשון','החבל נשאר ביד עד הפקודה. אחר כך הצד השני.']]],
  ['אחרי שקשורים',[
-  ['tight','bow','השרשרת מתוחה, והסירה רחוקה מהרציף','רק כשהכול קשור מכבים מנועים וכננת.'],
-  ['cleats','skip','הסקיפר עובר בעצמו על כל ברווז','כל חבל נעול, והפנדרים במקום.'],
-  ['plug','stern','גשר, ואז חשמל ומים','יורדים בידיים פנויות.']]]],
+  ['tight','bow','השרשרת מתוחה, והסירה לא נוגעת ברציף','רק כשהכול קשור מכבים מנועים וכננת.'],
+  ['cleats','skip','הסקיפר עובר בעצמו על כל ברווז','כל חבל קשור היטב, והפנדרים במקום.'],
+  ['plug','stern','קודם הכבש, ואז חשמל ומים','יורדים עם ידיים פנויות.']]]],
  gate:'״מוכן״ מכל עמדה? נכנסים.',
- note:'נשארים לישון? מתרחקים עוד קצת מהרציף ומותחים שרשרת, בגלל גלים ומעבורות. קושרים לצד הרציף? פנדרים בגובה הקיר, וספרינג ראשון.',
- stop:['נסחפים לשכן: יוצאים ומנסים שוב','חבל במים מאחור: ניוטרל מיד','העוגן לא מחזיק: יוצאים ומתחילים שוב']}
+ note:'נשארים ללילה? מתרחקים עוד קצת מהרציף ומותחים את השרשרת, בגלל גלים ומעבורות. קושרים לאורך הרציף? פנדרים בגובה הרציף, וספרינג ראשון.',
+ stop:['נסחפים לשכן: יוצאים ומנסים שוב','חבל במים מאחור: ניוטרל מיד','העוגן לא תפס: יוצאים ומתחילים שוב']}
 ];
-const WHO={skip:'הגה',bow:'חרטום',stern:'ירכתיים',shore:'דינגי וחוף',all:'כולם'};
+const WHO={skip:'סקיפר',bow:'חרטום',stern:'ירכתיים',shore:'דינגי וחוף',all:'כולם'};
+// [id, name, hint, earlier names: lines copied from an older version are still read]
 const FIELDS=[
  ['chain','אורך השרשרת','מטרים, וסימני הצבע'],
- ['reef','מצמצמים מפרש מ־','רוח בקשרים'],
- ['batt','מתח סוללות מזערי','וולט'],
- ['breaker','מפסק הכננת נמצא','איפה על הסירה'],
- ['vhf','המרינה בקשר','ערוץ'],
- ['phone','טלפון של הבסיס','למקרה תקלה'],
- ['people','מותר על הסירה','מספר אנשים'],
+ ['reef','עושים ריף מ־','רוח בקשרים','מצמצמים מפרש מ־'],
+ ['batt','מתח סוללות מינימלי','וולט','מתח סוללות מזערי'],
+ ['breaker','איפה מפסק הכננת','המקום בסירה','מפסק הכננת נמצא'],
+ ['vhf','ערוץ המרינה','בקשר','המרינה בקשר'],
+ ['phone','טלפון של הבסיס','למקרה של תקלה'],
+ ['people','כמה אנשים מותר','לפי הרישיון','מותר על הסירה'],
  ['call','אות קריאה ו־MMSI','לקשר']];
-const KNOWN='רוחב 6.72 מ׳ · שוקע 1.12 מ׳, לפי מפרט באלי 4.1';
+const KNOWN=`אורך ${DASI.length} מ׳ · רוחב ${DASI.beam} מ׳ · שוקע ${DASI.draft} מ׳`;
+// shown until the skipper types something else
+const GIVEN={chain:DASI.chain+' מ׳',people:String(DASI.max_people)};
+// Anchor chain. Depth counts from the sea floor to the bow roller, at high water (Rocna, NauticEd, BoatUS, yachtmastertheory).
+// times 3: the lowest any source gives, for calm (Rocna, Western Australia transport department); 5: usual; 7: strong wind.
+const TIMES=[[3,'עצירה קצרה ביום, ים רגוע, ומישהו נשאר על הסירה'],[5,'הרגיל, וגם ללילה'],[7,'רוח חזקה או גלים']];
+const SHALLOW=30; // metres; the least an Israeli sailing school (bwt.co.il) teaches to let out
+// DASI, the boat's own record, comes from ../../boat-shared/boats.json (build.js puts it here).
 
 // Top-view drawings. Boat, dinghy, neighbour boat and trees come from the game "חבל ראשון".
 const hull='M31-75C38-60 42-30 42 0V66Q42 74 36 75H26Q20 74 20 66V-30C20-50 25-68 31-75Z';
@@ -330,8 +361,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const CHECK='<svg viewBox="0 0 30 30"><path d="M5 16l7 7L25 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // state: t = ticks {stage:{item:time}}, f = boat details, night, c = stages cleared because they were old
 // st, ft = when each stage and each detail last changed, so two devices can be joined
-let S={t:{},f:{},night:false,c:{},st:{},ft:{}},canSave=true,last=null,timer;
-const valid=o=>{if(!o||typeof o!=='object')return null;const r=JSON.parse(JSON.stringify({t:o.t||{},f:o.f||{},night:!!o.night,c:o.c||{},st:o.st||{},ft:o.ft||{}}));
+// b, bt = the boats of the chain calculator {sel, list:{id:{name,chain,bow,from,draft}}}, and when they last changed
+let S={t:{},f:{},night:false,c:{},st:{},ft:{},b:{sel:'dasi',list:{}},bt:0},canSave=true,last=null,timer;
+const valid=o=>{if(!o||typeof o!=='object')return null;const r=JSON.parse(JSON.stringify({t:o.t||{},f:o.f||{},night:!!o.night,c:o.c||{},st:o.st||{},ft:o.ft||{},b:o.b?.list?o.b:{sel:'dasi',list:{}},bt:+o.bt||0}));
  for(const k in r.t)r.st[k]??=Math.max(0,...Object.values(r.t[k]));for(const k in r.f)r.ft[k]??=r.f[k]?1:0;return r};
 try{S=valid(JSON.parse(localStorage.getItem(KEY)))||S}catch(e){}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false}$('nosave').hidden=canSave||!!known};
@@ -346,57 +378,104 @@ const cur=()=>STAGES.find(s=>'#'+s.id===location.hash);
 
 const home=()=>{$('tiles').innerHTML=STAGES.map(s=>{const n=count(s),a=items(s).length;
  return`<li><button class="tile${n===a?' full':''}" type="button" data-go="${s.id}">${scene(s.id,s.id==='ready'?130:150)}<i class="bar"><i style="width:${n/a*100}%"></i></i><span>${s.n}</span><small>${n===a?'הכול מסומן':n?`${n} מתוך ${a}`:`${a} סעיפים`}</small></button></li>`}).join('')};
-const extra=f=>{const v=(S.f[f]||'').trim();return f&&v?` <strong>אצלנו: ${esc(v)}</strong>`:''};
+const chainGo='<button class="go" type="button" data-go="chain">מחשבון שרשרת</button>';
+const extra=f=>{const v=(S.f[f]||'').trim()||GIVEN[f];return f&&v?` <strong>אצלנו: ${esc(v)}</strong>`:''};
 const view=s=>{const t=S.t[s.id]||{},n=count(s),a=items(s).length,i=STAGES.indexOf(s),nx=STAGES[i+1];
  $('stage').innerHTML=`<header class="head"><div class="wrap"><button class="back" type="button" data-go="" aria-label="חזרה לכל השלבים"><svg viewBox="0 0 26 26"><path d="M9 3l10 10L9 23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>${s.n}</h1><output id="cnt"></output></div><i class="bar"><i id="pr"></i></i></header>
  <main class="wrap"><div class="pic">${scene(s.id,132)}</div>
- ${S.c[s.id]&&!n?`<p class="msg">הרשימה נקייה. הסימונים הקודמים היו ${when(S.c[s.id])}.</p>`:''}
- ${s.g.map((g,k)=>`${k===1&&s.gate?`<p class="gate">${s.gate}</p>`:''}<section><h2>${g[0]}</h2>${g[1].map(([id,w,b,d,f])=>`<button class="item" type="button" role="checkbox" aria-checked="${!!t[id]}" data-tick="${id}"><span class="tick">${CHECK}</span><span class="txt"><b>${b}</b>${d||extra(f)?`<em>${d}${extra(f)}</em>`:''}</span><span class="who ${w}">${WHO[w]}</span></button>`).join('')}</section>`).join('')}
+ ${S.c[s.id]&&!n?`<p class="msg">הרשימה התנקתה. הסימון האחרון היה ${when(S.c[s.id])}.</p>`:''}
+ ${s.g.map((g,k)=>`${k===1&&s.gate?`<p class="gate">${s.gate}</p>`:''}<section><h2>${g[0]}</h2>${s.id==='enter-bay'&&k===1?chainGo:''}${g[1].map(([id,w,b,d,f])=>`<button class="item" type="button" role="checkbox" aria-checked="${!!t[id]}" data-tick="${id}"><span class="tick">${CHECK}</span><span class="txt"><b>${b}</b>${d||extra(f)?`<em>${d}${extra(f)}</em>`:''}</span><span class="who ${w}">${WHO[w]}</span></button>`).join('')}</section>`).join('')}
  <p class="fin" id="fin" hidden></p>
  ${s.note?`<p class="note">${s.note}</p>`:''}
  <div class="stop"><h2>${s.stopT||'עוצרים אם'}</h2><ul>${s.stop.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class="foot">${nx?`<button class="big" type="button" data-go="${nx.id}">הבא: ${nx.n}</button>`:''}<button class="big o" type="button" data-clear>לנקות את השלב</button></div></main>`;progress(s)};
 const progress=s=>{const n=count(s),a=items(s).length;$('cnt').textContent=`${n} מתוך ${a}`;$('pr').style.width=n/a*100+'%';
  $('fin').hidden=n<a;if(n===a)$('fin').textContent=`הכול מסומן, ${when(newest(s.id))}.`};
-const render=top=>{expire();const s=cur();$('home').hidden=!!s;$('stage').hidden=!s;s?view(s):home();if(top)scrollTo(0,0)};
+/* Chain calculator. Boats are kept with the rest; the depth is not, so that yesterday's depth never stays. */
+const inCalc=()=>location.hash==='#chain';
+let from='',D={depth:'',times:5,tide:''};
+const toNum=x=>{const m=String(x??'').replace(/,/g,'.').match(/\d+(?:\.\d+)?|\.\d+/);return m?+m[0]:null};
+// the chain's length out of a free line such as "70 מטר, אדום כל 10": the largest number that is not a thickness
+const metres=x=>{const a=[...String(x||'').replace(/,(?=\d)/g,'.').matchAll(/(\d+(?:\.\d+)?)\s*(מ["״׳']?["״]?מ|מילימטר|mm)?/gi)].filter(m=>!m[2]).map(m=>+m[1]).filter(n=>n>=10&&n<=300);return a.length?Math.max(...a):null};
+const theBoat=()=>{const id=S.b.list[S.b.sel]||S.b.sel==='dasi'?S.b.sel:'dasi',o=S.b.list[id]||{},d=id==='dasi';
+ return{id,d,name:d?DASI.name:o.name||'סירה בלי שם',chain:d?metres(S.f.chain)??DASI.chain:toNum(o.chain),bow:toNum(o.bow)??(d?DASI.bow_height:null),from:o.from||(d?DASI.depth_gauge_from:''),draft:d?DASI.draft:toNum(o.draft)}};
+const m1=n=>String(Math.round(n*100)/100);
+const sum=()=>{const b=theBoat(),w=toNum(D.depth),t=toNum(D.tide)||0,k=D.times,add=b.from==='keel'?b.draft||0:0,parts=[[w,b.from==='keel'?'מתחת לסירה':'מים']];
+ if(add)parts.push([add,'שוקע']);if(b.bow)parts.push([b.bow,'חרטום']);if(t)parts.push([t,'גאות']);
+ const rest=add+(b.bow||0)+t,all=(w||0)+rest;return{b,w,k,parts,all,rest,out:Math.ceil(Math.round(all*k*100)/100),max:b.chain==null?null:Math.floor((b.chain/k-rest)*2+1e-9)/2}};
+const result=()=>{const r=sum(),b=r.b;
+ if(r.w===null)return'<span class="res"><span>כותבים את העומק, וכאן יופיע כמה לשחרר.</span></span>';
+ if(r.w<=0||r.w>100)return'<span class="res"><span>העומק צריך להיות בין 0 ל־100 מטר.</span></span>';
+ const over=b.chain!=null&&r.out>b.chain,miss=b.bow===null||!b.from||b.from==='keel'&&!b.draft;
+ return`<span class="res"><b>${miss?'לפחות ':''}${r.out} מ׳</b><span>(${r.parts.map(p=>m1(p[0])+' '+p[1]).join(' + ')}) כפול ${r.k}</span></span>`+
+ (over?`<p class="bad"><b>אין מספיק שרשרת</b>יש ${m1(b.chain)} מ׳, וחסרים ${m1(r.out-b.chain)}. ${r.max>0?`כפול ${r.k} מספיק עד ${m1(r.max)} מ׳ במד העומק. `:''}מחפשים מקום רדוד יותר.</p>`:'')+
+ (b.bow===null?`<p class="hey">חסר גובה החרטום. מודדים פעם אחת מהגלגלת של העוגן עד המים, וממלאים למטה. כל מטר מוסיף ${r.k} מ׳ שרשרת.</p>`:'')+
+ (!b.from?'<p class="hey">לא סימנת ממה מודד מד העומק. אם הוא מראה כמה מים יש מתחת לסירה, צריך להוסיף את השוקע.</p>':b.from==='keel'&&!b.draft?'<p class="hey">חסר השוקע של הסירה. מד העומק מודד רק מתחתיה.</p>':'')+
+ (!over&&b.chain==null?'<p class="hey">חסר אורך השרשרת של הסירה, אז אי אפשר לדעת אם היא מספיקה.</p>':'')+
+ (!over&&b.chain!=null?`<p class="good">יש מספיק: על הסירה ${m1(b.chain)} מ׳.</p>`:'')+
+ (r.out<SHALLOW&&(b.chain==null||b.chain>=SHALLOW)?`<p class="good">במים רדודים נהוג לשחרר לפחות ${SHALLOW} מ׳, אם יש מקום להסתובב.</p>`:'')};
+const lead=()=>{const b=theBoat();return b.from==='keel'?'המספר שמד העומק מראה: כמה מים יש מתחת לסירה. את השוקע המחשבון מוסיף לבד.':b.from==='sea'?'העומק מפני המים ועד הקרקעית.':'המספר שמד העומק מראה.'};
+const fresh=()=>{$('res').innerHTML=result();$('lead').textContent=lead()};
+const calc=()=>{const b=theBoat(),o=S.b.list[b.id]||{},inp=(k,n,p,v,c='')=>`<label for="b-${k}">${n}<input id="b-${k}" data-b="${k}" ${k==='name'?'':'inputmode="decimal"'} maxlength="${k==='name'?24:c||7}" placeholder="${p}" autocomplete="off" value="${esc(v??'')}"></label>`;
+ $('calc').innerHTML=`<header class="head"><div class="wrap"><button class="back" type="button" data-go="${from}" aria-label="חזרה"><svg viewBox="0 0 26 26"><path d="M9 3l10 10L9 23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>מחשבון שרשרת</h1></div></header>
+ <main class="wrap c"><label class="dep" for="depth">מה העומק?<span class="unit"><input id="depth" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="0" value="${esc(D.depth)}"> מ׳</span></label><p id="lead" style="margin-top:8px"></p>
+ <div class="seg" role="radiogroup" aria-label="פי כמה">${TIMES.map(([k,t])=>`<button type="button" role="radio" aria-checked="${k===D.times}" data-times="${k}"><b>פי ${k}</b><span>${t}</span></button>`).join('')}</div>
+ <div id="res" role="status"></div>
+ <h2>הסירה</h2><div class="boats" role="radiogroup" aria-label="סירה">${[['dasi',DASI.name],...Object.entries(S.b.list).filter(x=>x[0]!=='dasi').map(([k,v])=>[k,v.name||'סירה בלי שם'])].map(([k,n])=>`<button type="button" role="radio" aria-checked="${k===b.id}" data-boat="${esc(k)}">${esc(n)}</button>`).join('')}<button type="button" data-boat="+">+ סירה נוספת</button></div>
+ <div class="fields">${b.d?'':inp('name','שם הסירה','שם',o.name)}${b.d?inp('chain','אורך השרשרת, מ׳',DASI.chain,S.f.chain,40):inp('chain','אורך השרשרת, מ׳','מטרים',o.chain)}${inp('bow','חרטום מעל המים, מ׳','מודדים פעם אחת',o.bow)}${b.d?'':inp('draft','שוקע, מ׳','מטרים',o.draft)}<label for="tide">גאות: כמה עוד יעלה, מ׳<input id="tide" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="אם אין, משאירים ריק" value="${esc(D.tide)}"></label></div>
+ <label id="fl">מד העומק מודד</label><div class="pair" role="radiogroup" aria-labelledby="fl" style="margin-top:6px">${[['keel','מתחתית הסירה'],['sea','מפני המים']].map(([k,n])=>`<button type="button" role="radio" aria-checked="${k===b.from}" data-from="${k}">${n}</button>`).join('')}</div>
+ ${b.d?`<p style="margin-top:12px">לפי בדיקת הקבלה של הסירה: ${DASI.chain} מ׳ שרשרת, ומד העומק מודד מתחתית הסירה. השוקע ${DASI.draft} מ׳, לפי דף הסירה.</p>`:'<button class="big o" type="button" data-drop style="width:100%;margin-top:16px">למחוק את הסירה הזאת</button>'}
+ <h2>איך זה מחושב</h2><ul><li>העומק נספר מהקרקעית ועד החרטום, בשעת הגאות.</li><li>כפול 3 הוא המינימום, ורק כשרגוע. ללילה כפול 5.</li><li>החישוב הוא התחלה. אם העוגן לא תפס, משחררים עוד או עוברים מקום.</li></ul></main>`;fresh()};
+const touch=(k,v)=>{(S.b.list[S.b.sel]??={})[k]=v;S.bt=Date.now();save()};
+const render=(top,soft)=>{expire();const s=cur(),k=inCalc();$('home').hidden=!!s||k;$('stage').hidden=!s;if(k){if(!soft||$('calc').hidden)calc()}else s?view(s):home();$('calc').hidden=!k;if(top)scrollTo(0,0)};
 const hideUndo=()=>{$('undo').hidden=true;last=null;clearTimeout(timer)};
 
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]'),k=e.target.closest('[data-tick]'),s=cur();
- if(g){hideUndo();const h=g.dataset.go;if(('#'+h)===location.hash)return;location.hash=h;return}
+ if(g){hideUndo();const h=g.dataset.go;if(h==='chain'){from=s?.id||'';D={depth:'',times:5,tide:''}}if(('#'+h)===location.hash)return;location.hash=h;return}
+ const x=e.target.closest('[data-times],[data-boat],[data-from],[data-drop]');
+ if(x&&inCalc()){const d=x.dataset,near=q=>$('calc').querySelector(q)?.focus();hideUndo();
+  if(d.times){D.times=+d.times;for(const y of $('calc').querySelectorAll('[data-times]'))y.setAttribute('aria-checked',y===x);fresh();return}
+  if(d.from){touch('from',d.from);for(const y of $('calc').querySelectorAll('[data-from]'))y.setAttribute('aria-checked',y===x);fresh();return}
+  if(d.boat){if(d.boat==='+'){const id='b'+Date.now().toString(36);S.b.list[id]={};S.b.sel=id}else S.b.sel=d.boat;S.bt=Date.now();save();calc();d.boat==='+'?near('#b-name'):near('[data-boat][aria-checked=true]');return}
+  const id=S.b.sel,old=S.b.list[id];delete S.b.list[id];S.b.sel='dasi';S.bt=Date.now();save();calc();last={boat:id,old};
+  $('undo').querySelector('span').textContent='הסירה נמחקה.';$('undo').hidden=false;timer=setTimeout(hideUndo,8000);return}
  if(k&&s){if(expire()){render();return}
   const t=S.t[s.id]??={},id=k.dataset.tick;t[id]?delete t[id]:t[id]=Date.now();if(!Object.keys(t).length)delete S.t[s.id];S.st[s.id]=Date.now();
   k.setAttribute('aria-checked',!!t[id]);hideUndo();save();progress(s);return}
  if(e.target.closest('[data-clear]')&&s){const old=S.t[s.id];if(!old)return;last={id:s.id,old};delete S.t[s.id];delete S.c[s.id];S.st[s.id]=Date.now();save();render(true);
   $('undo').querySelector('span').textContent='השלב נקי, ומתחילים מחדש.';$('undo').hidden=false;clearTimeout(timer);timer=setTimeout(hideUndo,8000)}
 });
-$('undo').querySelector('button').onclick=()=>{if(last?.f){for(const k in S.f)if(S.f[k]!==last.f[k]){S.f[k]=last.f[k]||'';S.ft[k]=Date.now()}save();show()}else if(last){S.t[last.id]=last.old;S.st[last.id]=Date.now();save()}hideUndo();render()};
+$('undo').querySelector('button').onclick=()=>{if(last?.f){for(const k in S.f)if(S.f[k]!==last.f[k]){S.f[k]=last.f[k]||'';S.ft[k]=Date.now()}save();show()}else if(last?.boat){S.b.list[last.boat]=last.old;S.b.sel=last.boat;S.bt=Date.now();save()}else if(last){S.t[last.id]=last.old;S.st[last.id]=Date.now();save()}hideUndo();render()};
 const mode=()=>{document.documentElement.classList.toggle('night',S.night);$('mode').textContent=S.night?'יום':'לילה'};
 $('mode').onclick=()=>{S.night=!S.night;mode();save()};
 $('fields').addEventListener('input',e=>{const k=e.target.dataset.f;S.f[k]=e.target.value;S.ft[k]=Date.now();save()});
+$('calc').addEventListener('input',e=>{const i=e.target,k=i.dataset.b;if(i.id==='depth'||i.id==='tide')D[i.id]=i.value;
+ else if(k==='chain'&&theBoat().d){S.f.chain=i.value;S.ft.chain=Date.now();$('f-chain').value=i.value;save()}
+ else if(k){touch(k,i.value);if(k==='name')$('calc').querySelector('[data-boat][aria-checked=true]').textContent=i.value.trim()||'סירה בלי שם'}fresh()});
 addEventListener('hashchange',()=>render(true));
-const wake=()=>{if(!document.hidden&&expire())render()};
+const wake=()=>{if(!document.hidden&&expire())render(false,true)};
 document.addEventListener('visibilitychange',wake);setInterval(wake,60000);
 
 // ---- only in the stand-alone app: everything stays on this phone ----
 const known=null,push=()=>{};
 const alone=()=>navigator.standalone===true||!!self.matchMedia?.('(display-mode: standalone)').matches;
-const show=()=>{for(const i of document.querySelectorAll('[data-f]'))if(i!==document.activeElement)i.value=S.f[i.dataset.f]||'';render()};
+const show=()=>{for(const i of document.querySelectorAll('[data-f]'))if(i!==document.activeElement)i.value=S.f[i.dataset.f]||'';render(false,!!$('calc').contains(document.activeElement))};
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Mac/.test(UA)&&navigator.maxTouchPoints>1,ANDROID=/Android/.test(UA);
 let ask=null;
 const hint=()=>{const el=$('hint');let off=false;try{off=localStorage.getItem(KEY+'-nohint')==='1'}catch(e){}
  el.hidden=alone()||off||!(IOS||ANDROID);if(el.hidden)return;
- $('how').innerHTML=(IOS?['פותחים את הדף הזה ב־Safari','לוחצים על שלוש הנקודות או על כפתור השיתוף, ואז שיתוף (<b>Share</b>)','גוללים ובוחרים הוספה למסך הבית (<b>Add to Home Screen</b>)','<b>Open as Web App</b> נשאר דלוק, ולוחצים <b>Add</b>']
+ $('how').innerHTML=(IOS?['פותחים את הדף הזה ב־Safari','לוחצים על שלוש הנקודות או על כפתור השיתוף, ואז שיתוף (<b>Share</b>)','גוללים ובוחרים הוספה למסך הבית (<b>Add to Home Screen</b>)','משאירים את <b>Open as Web App</b> דלוק, ולוחצים <b>Add</b>']
   :['פותחים את התפריט של Chrome, שלוש הנקודות','בוחרים הוספה למסך הבית, או התקנה (<b>Install app</b>)','מאשרים']).map(x=>`<li>${x}</li>`).join('')+'<li>נכנסים מהאייקון החדש פעם אחת עם קליטה, וממלאים שם</li>';
  $('install').hidden=!ask};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;hint()});
 addEventListener('appinstalled',()=>{ask=null;hint()});
 $('install').onclick=async()=>{const a=ask;ask=null;$('install').hidden=true;try{await a?.prompt()}catch(e){}};
 $('nohint').onclick=()=>{try{localStorage.setItem(KEY+'-nohint','1')}catch(e){}$('hint').hidden=true};
-$('mem').textContent=alone()?'הכול נשמר בטלפון הזה, וגם עדכון של הצ׳קליסט לא מוחק את זה.':'הכול נשמר כאן, בדפדפן הזה. מה שממלאים באייקון שבמסך הבית נשמר בנפרד.';
+$('mem').textContent=alone()?'הכול נשמר בטלפון הזה, וגם עדכון של הצ׳קליסט לא מוחק את זה.':'הכול נשמר כאן, בדפדפן הזה. מה שממלאים דרך האייקון במסך הבית נשמר בנפרד.';
 // copy the boat details as plain lines, and read such lines back
 const details=()=>FIELDS.filter(([id])=>(S.f[id]||'').trim()).map(([id,n])=>n+': '+S.f[id].trim()).join('\n');
-const readIn=x=>{const got={};for(const l of String(x).split(/\r?\n/))for(const[id,n]of FIELDS){const h=l.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim();if(h.startsWith(n+':')){const v=h.slice(n.length+1).trim().slice(0,40);if(v)got[id]=v}}return got};
+const readIn=x=>{const got={};for(const l of String(x).split(/\r?\n/))for(const[id,now,,old]of FIELDS)for(const n of[now,old])if(n){const h=l.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim();if(h.startsWith(n+':')){const v=h.slice(n.length+1).trim().slice(0,40);if(v)got[id]=v}}return got};
 const tell=x=>{$('moved').textContent=x};
 const put=x=>{const got=readIn(x),n=Object.keys(got).length;if(!n){tell('לא מצאתי פרטים בטקסט הזה. מעתיקים אותם מהצ׳קליסט בטלפון השני.');return false}
  const old={...S.f};for(const k in got){S.f[k]=got[k];S.ft[k]=Date.now()}keep();show();hideUndo();last={f:old};$('undo').querySelector('span').textContent=n===1?'נכנס פרט אחד.':`נכנסו ${n} פרטים.`;$('undo').hidden=false;timer=setTimeout(hideUndo,8000);tell('');return true};
@@ -413,7 +492,7 @@ try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 
 const start=d=>{const h=valid(d);if(h)join(h);
  $('logo').innerHTML=LOGO('#fff','#E2B24A');$('known').textContent=KNOWN+'.';
- $('fields').innerHTML=FIELDS.map(([id,n,p])=>`<label for="f-${id}">${n}<input id="f-${id}" data-f="${id}" placeholder="${p}" maxlength="40" autocomplete="off" value="${esc(S.f[id]||'')}"></label>`).join('');
+ $('fields').innerHTML=FIELDS.map(([id,n,p])=>`<label for="f-${id}">${n}<input id="f-${id}" data-f="${id}" placeholder="${GIVEN[id]||p}" maxlength="40" autocomplete="off" value="${esc(S.f[id]||'')}"></label>`).join('');
  mode();keep();render();hint()};
 start();
 }
