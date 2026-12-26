@@ -109,6 +109,9 @@ h1,h2,p{margin:0}
 #app::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s}
 #app[data-lv="2"]::after{opacity:1;background:linear-gradient(160deg,#FFB34766,#FF7A3D3d 45%,#7A2F6B4d)}
 #app[data-lv="3"]::after{opacity:1;background:repeating-linear-gradient(104deg,#ffffff00 0 26px,#ffffff2e 26px 27px,#ffffff00 27px 41px),linear-gradient(#0B1F45a6,#12305a66);background-size:auto;animation:rain .5s linear infinite}@keyframes rain{to{background-position:-9px 36px,0 0}}
+#foot button{padding:0 6px;font-size:15.500px}#foot .main{flex:1.25}.tp.gm{grid-column:span 3;min-height:58px;padding:6px 8px}.tp.gm small{min-height:17px}
+#scene.drag svg{touch-action:none;cursor:grab}
+.sup{position:absolute;top:26%;left:0;right:0;display:flex;justify-content:center;gap:10px;pointer-events:none;z-index:2;animation:popout .4s 2.200s ease-in forwards}.sup b{font-size:58px;line-height:1;color:#ffffff59;text-shadow:0 3px 10px #02303f;animation:medal .5s cubic-bezier(.2,1.7,.4,1) both}.sup .on{color:var(--sun)}@keyframes popout{to{opacity:0;transform:translateY(-20px)}}
 /* the trip map */
 #map{flex:1;display:flex;flex-direction:column;color:#fff}
 #sea{flex:1 1 0;min-height:200px;position:relative;background:#0C6078;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}#sea::-webkit-scrollbar{display:none}
@@ -151,7 +154,7 @@ h1,h2,p{margin:0}
 <pattern id="grain" width="70" height="70" patternUnits="userSpaceOnUse"><image href="data:image/png;base64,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" width="70" height="70"/></pattern>
 <linearGradient id="gWater" gradientUnits="userSpaceOnUse" x1="120" y1="-260" x2="200" y2="400"><stop offset="0" stop-color="#05364F"/><stop offset="0.45" stop-color="#0C6078"/><stop offset="0.8" stop-color="#15858F"/><stop offset="1" stop-color="#1E9A9E"/></linearGradient><linearGradient id="gBeach" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="0" y2="560"><stop offset="0" stop-color="#F6E4BB"/><stop offset="0.3" stop-color="#E9CC97"/><stop offset="1" stop-color="#C6A36E"/></linearGradient><linearGradient id="gStone" gradientUnits="userSpaceOnUse" x1="0" y1="280" x2="60" y2="520"><stop offset="0" stop-color="#F3E8D2"/><stop offset="1" stop-color="#D3BF9B"/></linearGradient><linearGradient id="gStoneR" gradientUnits="userSpaceOnUse" x1="236" y1="0" x2="430" y2="300"><stop offset="0" stop-color="#F3E8D2"/><stop offset="1" stop-color="#D3BF9B"/></linearGradient><linearGradient id="gHull" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#F4F2EC"/><stop offset="1" stop-color="#BAC4C9"/></linearGradient><linearGradient id="gDeck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#DAD9D1"/></linearGradient><linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#37C07A"/><stop offset="1" stop-color="#137044"/></linearGradient><linearGradient id="gRedH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE5A48"/><stop offset="1" stop-color="#A82A1C"/></linearGradient><linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB4C8"/><stop offset="0.4" stop-color="#1F4256"/><stop offset="1" stop-color="#0D2433"/></linearGradient><linearGradient id="gSolar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48698C"/><stop offset="1" stop-color="#152A47"/></linearGradient><linearGradient id="gRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5F8F9"/><stop offset="0.5" stop-color="#BECACF"/><stop offset="1" stop-color="#6E7F88"/></linearGradient><radialGradient id="gTree" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#A6BC72" stop-opacity="1"/><stop offset="0.5" stop-color="#5F8248" stop-opacity="1"/><stop offset="1" stop-color="#2A4A31" stop-opacity="1"/></radialGradient><radialGradient id="gRock" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#FFF6DE" stop-opacity="1"/><stop offset="0.5" stop-color="#DBC398" stop-opacity="1"/><stop offset="1" stop-color="#8E7350" stop-opacity="1"/></radialGradient><radialGradient id="gWeed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#04303C" stop-opacity="0.5"/><stop offset="0.6" stop-color="#063B45" stop-opacity="0.32"/><stop offset="1" stop-color="#063B45" stop-opacity="0"/></radialGradient><radialGradient id="gSandB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F8E9B8" stop-opacity="0.98"/><stop offset="0.6" stop-color="#EBD99F" stop-opacity="0.85"/><stop offset="1" stop-color="#CBE0B4" stop-opacity="0"/></radialGradient><radialGradient id="gSun" gradientUnits="userSpaceOnUse" cx="0" cy="-40" r="430"><stop offset="0" stop-color="#FFE7B0" stop-opacity="0.34"/><stop offset="0.4" stop-color="#FFD28A" stop-opacity="0.08"/><stop offset="1" stop-color="#FFD28A" stop-opacity="0"/></radialGradient><radialGradient id="gShine" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#02303f" stop-opacity="0.22"/></radialGradient><linearGradient id="pSky" gradientUnits="userSpaceOnUse" x1="0" y1="-160" x2="0" y2="270"><stop offset="0" stop-color="#5FB4CC"/><stop offset="0.6" stop-color="#BFE2E2"/><stop offset="1" stop-color="#FBE6BF"/></linearGradient><linearGradient id="pSea" gradientUnits="userSpaceOnUse" x1="0" y1="225" x2="0" y2="480"><stop offset="0" stop-color="#3BABB0"/><stop offset="0.35" stop-color="#15788A"/><stop offset="1" stop-color="#063F56"/></linearGradient><linearGradient id="pWhite" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D7DDDE"/></linearGradient><linearGradient id="pWall" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="330" y2="300"><stop offset="0" stop-color="#FFF5DF"/><stop offset="1" stop-color="#E3D3B4"/></linearGradient><linearGradient id="pFloor" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="470"><stop offset="0" stop-color="#C99B63"/><stop offset="1" stop-color="#7D5630"/></linearGradient><linearGradient id="pBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C87AE"/><stop offset="1" stop-color="#0F4C69"/></linearGradient><linearGradient id="pDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5868"/><stop offset="1" stop-color="#142530"/></linearGradient><linearGradient id="pOr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9142"/><stop offset="1" stop-color="#D9561A"/></linearGradient><linearGradient id="pSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDBB93"/><stop offset="1" stop-color="#C1855D"/></linearGradient><linearGradient id="pYel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDC74"/><stop offset="1" stop-color="#E5A827"/></linearGradient><linearGradient id="pRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EF5B48"/><stop offset="1" stop-color="#AE2A1C"/></linearGradient><linearGradient id="pMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6DEE1"/><stop offset="1" stop-color="#7E8F98"/></linearGradient><linearGradient id="pWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBDDBB"/><stop offset="1" stop-color="#C6B081"/></linearGradient><linearGradient id="pPane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9EBF2"/><stop offset="1" stop-color="#5CA5BE"/></linearGradient><linearGradient id="pLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFD9A6"/><stop offset="1" stop-color="#C09C62"/></linearGradient><linearGradient id="pHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C4AE"/><stop offset="1" stop-color="#6D9387"/></linearGradient></defs></svg>
 <main id="app">
-  <section id="map"><div id="sea"></div><div id="foot"><button data-m="prac" class="main">שאלות לתרגול</button><button data-m="more">לפי נושא</button><div id="low"><div id="mine"></div><button data-m="wipe">להתחיל מחדש</button></div><p class="ver" id="ver"></p></div></section>
+  <section id="map"><div id="sea"></div><div id="foot"><button data-m="prac" class="main">שאלות לתרגול</button><button data-m="more">לפי נושא</button><button data-m="games">משחקונים</button><div id="low"><div id="mine"></div><button data-m="wipe">להתחיל מחדש</button></div><p class="ver" id="ver"></p></div></section>
   <section id="home" hidden>
     <div id="scene2"><div id="art"></div><div id="title"><h1 id="h1"></h1><p id="sub"></p></div></div>
     <div id="menu"></div>
@@ -219,7 +222,7 @@ const cord=d=>`<path d="${d}" fill="none" stroke="#10293B" stroke-width="4.6" st
 const coil=(x,y,q=6)=>`<g fill="none"><circle cx="${x}" cy="${y}" r="${q}" stroke="#6E5200" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${q}" stroke="#FFD23C" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${q-3.2}" stroke="#FFD23C" stroke-width="1.6"/></g>`;
 const fend=(x,y)=>`<rect x="${x-2.5}" y="${y-8}" width="9" height="20" rx="4.5" fill="#02303f" opacity=".25"/><rect x="${x-4.5}" y="${y-10}" width="9" height="20" rx="4.5" fill="#FBFAF5" stroke="#2B4658" stroke-width="1"/><path d="M${x-4} ${y-4}h8M${x-4} ${y+4}h8" stroke="#1D6F96" stroke-width="2.6"/><path d="M${x-2} ${y-7}v13" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>`;
 /* things made ready on deck, in the boat's own coordinates */
-function gearArt(g){if(!g)return'';let o='';
+function gearArt(g){if(!g)return'';let o=g.hung?hungArt(g.hung):'';if(hasStern(g))o+=sfendArt(31)+sfendArt(-31);
   if(g.hatch)o+=g.hatch==='open'?`<rect x="-9" y="-43" width="18" height="15" rx="2" fill="#0a1a25" stroke="#8CA0AB" stroke-width="1.5"/><path d="M-9-43L-13-51H13L9-43Z" fill="#CFE3EA" stroke="#5F7580"/>`:`<rect x="-9" y="-43" width="18" height="15" rx="2" fill="#CFE3EA" stroke="#5F7580" stroke-width="1.5"/>`;
   for(const[k,q]of[['s',1],['p',-1]]){
     if(g['f'+k])o+=fend(q*47,-22)+fend(q*47,14)+fend(q*47,46);
@@ -262,8 +265,7 @@ function backdrop(s){
   if(s.scene==='quay')return w+far+`<path d="M-2000 292H2400" stroke="#02303f" stroke-width="70" opacity=".12"/><path d="M-2000 292H2400" stroke="#02303f" stroke-width="34" opacity=".16"/>`+net(.27)+`<rect x="-2000" y="298" width="4400" height="2200" fill="url(#gStone)"/><rect x="-2000" y="298" width="4400" height="2200" fill="url(#grain)"/><path d="M-2000 340H2400M-2000 384H2400M-2000 432H2400${[...Array(24)].map((_,i)=>`M${-540+i*62} 306V340M${-514+i*62} 340V384M${-548+i*62} 384V432M${-520+i*62} 432V490`).join('')}" stroke="#B49C74" stroke-width="1.3" opacity=".6"/><rect x="-2000" y="290" width="4400" height="16" fill="#FBF3E0"/><path d="M-2000 306H2400" stroke="#8F7850" stroke-width="2" opacity=".55"/><path d="M-2000 290H2400" stroke="#6E5C3C" stroke-width="3"/>`
     +umb(40,374,'#D9503A')+umb(362,372,'#1D7FA8')+umb(-40,372,'#F2A93B')+umb(446,380,'#D9503A')
     +['s','p'].map(k=>bol(...ROCK.quay[k])).join('')+man(200,326,'#8A4FD0')
-    +mono(88,222,'#2F6E95')+mono(312,222,'#B5533C')
-    +rope([80,278],[76,302])+rope([96,278],[100,302])+rope([304,278],[300,302])+rope([320,278],[324,302])+sun;
+    +[[88,'#2F6E95','p'],[312,'#B5533C','s']].map(([x,c,k])=>s.solo&&s.solo!==k?'':mono(x,222,c)+rope([x-8,278],[x-12,302])+rope([x+8,278],[x+12,302])+`<g transform="translate(${x} 205)">${sfendArt(0,.8)}</g>`).join('')+sun;
   if(s.scene==='sig')return lit(`<rect x="-2000" y="-2000" width="4400" height="2250" fill="#CFE9F2"/><path d="M-2000 214Q-300 150 -120 214T160 204 330 176 560 214H2400V250H-2000Z" fill="#9DBFB4"/><rect x="-2000" y="232" width="4400" height="2300" fill="#2E8FA6"/><path d="M-2000 262H2400M-2000 300H2400" stroke="#5FC7C2" stroke-width="4" opacity=".6"/><path d="M40 332L20 460H380L360 332Q200 306 40 332Z" fill="#FBFAF5" stroke="#8CA0AB" stroke-width="3"/><path d="M40 332Q200 306 360 332" fill="none" stroke="#8CA0AB" stroke-width="5"/><path d="M44 330V262M122 319V252M278 319V252M356 330V262M44 264Q200 236 356 264M44 296Q200 268 356 296" fill="none" stroke="#5F7580" stroke-width="4"/>`);
   if(s.scene==='dinghy')return lit(DINGHY)+sun;
   if(s.scene==='pic')return lit(s.pic)+sun;
@@ -318,7 +320,8 @@ function moving(s){
   if(s.al)for(const k of'beaf')if(s.al[k]!=null)g+=lineA(b,k,s.al[k]);
   for(const k of['s','p']){const l=s.L?.[k];if(l)g+=rope(l.from||cleat(b,k),l.to,l.slack||0)}
   const z=s.big?1.5:s.k||1;g+=`<g transform="translate(${b.x+13*z} ${b.y+15*z}) rotate(${b.r}) scale(${z})">${boatShade}</g>`;
-  g+=`<g transform="translate(${b.x} ${b.y}) rotate(${b.r})${s.big?' scale(1.5)':s.k?` scale(${s.k})`:''}">${s.noBoom?boatArt(s.tint,s.noBow).split('M0-14V43').join('M0-14V-13'):boatArt(s.tint,s.noBow)}${gearArt(s.gear)}${s.wind==null?'':s.own==='x'?FURL(0,-15,1.1):flag(0,-15,(s.own??s.wind)-b.r,1.1)}${s.fender?`<rect x="${s.fender==='s'?41:-53}" y="-12" width="12" height="34" rx="6" fill="#FBFAF5" stroke="#10293B" stroke-width="2"/><path d="M${s.fender==='s'?41:-53}-4h12M${s.fender==='s'?41:-53} 14h12" stroke="#17678C" stroke-width="4"/>`:''}</g>`;
+  g+=`<g transform="translate(${b.x} ${b.y}) rotate(${b.r})${s.big?' scale(1.5)':s.k?` scale(${s.k})`:''}">${s.noBoom?boatArt(s.tint,s.noBow).split('M0-14V43').join('M0-14V-13'):boatArt(s.tint,s.noBow)}${gearArt(s.gear)}${s.wind==null?'':s.own==='x'?FURL(0,-15,1.1):flag(0,-15,(s.own??s.wind)-b.r,1.1)}${s.fender==='e'?sfendArt(0,1.5):s.fender?`<rect x="${s.fender==='s'?41:-53}" y="-12" width="12" height="34" rx="6" fill="#FBFAF5" stroke="#10293B" stroke-width="2"/><path d="M${s.fender==='s'?41:-53}-4h12M${s.fender==='s'?41:-53} 14h12" stroke="#17678C" stroke-width="4"/>`:''}</g>`;
+  if(s.shore)g+=shoreArt(s);
   if(s.dinghy)g+=`<g transform="translate(${s.dinghy.x+7} ${s.dinghy.y+8}) rotate(${s.dinghy.r})${s.big?' scale(1.7)':''}">${soft(RIB,'#02303f',.13,[7,3,0])}</g><g transform="translate(${s.dinghy.x} ${s.dinghy.y}) rotate(${s.dinghy.r})${s.big?' scale(1.7)':''}">${dinghyArt}${s.dinghy.line==='zig'?zig(0,0,13):s.dinghy.line==='coil'?coil(0,0,6):''}${s.dinghy.empty?'':dinghyCrew}</g>`;
   if(s.bang)g+=`<path transform="translate(${s.bang})" d="M0-30L8-11 27-18 17 0 32 12 12 14 8 32-4 17-22 26-16 8-32-2-13-8-16-26-3-13Z" fill="#FFD23C" stroke="#C8301F" stroke-width="4"/>`;
   return g+(s.over||'');
@@ -521,9 +524,9 @@ function orderRound(kind){
 }
 /* preparation: find what is not ready */
 const BAYOK=()=>({scene:'open',rot:0,wind:null,big:1,L:{},boat:{x:200,y:150,r:0},gear:{hatch:'shut',zig:1},dinghy:{x:200,y:318,r:0,line:'zig',empty:1},under:cord('M200 262L200 292')});
-const MAROK=()=>({scene:'open',rot:0,wind:null,big:1,L:{},boat:{x:200,y:165,r:0},gear:{hatch:'shut',fs:1,fp:1,ls:'ok',lp:'ok'}});
+const MAROK=()=>({scene:'open',rot:0,wind:null,big:1,L:{},boat:{x:200,y:165,r:0},gear:{hatch:'shut',fs:1,fp:1,fe:1,ls:'ok',lp:'ok'}});
 const SPOTB={b:[322,58,222,63,'החרטום'],m:[72,96,184,96,'הסיפון הקדמי'],e:[328,238,238,238,'הירכתיים'],d:[84,318,178,318,'הדינגי']};
-const SPOTM={b:[322,64,222,77,'החרטום'],s:[352,170,276,172,'פנדרים בימין'],p:[48,170,124,172,'פנדרים בשמאל'],ls:[340,268,282,238,'חבל ימין'],lp:[60,268,118,238,'חבל שמאל']};
+const SPOTM={b:[322,64,222,77,'החרטום'],s:[352,170,276,172,'פנדרים בימין'],p:[48,170,124,172,'פנדרים בשמאל'],fe:[200,344,200,286,'פנדרים מאחור'],ls:[340,268,282,238,'חבל ימין'],lp:[60,268,118,238,'חבל שמאל']};
 const FAULTS={
  bay:[['b','אין אף אחד בחרטום. מישהו צריך לעמוד ליד העוגן, עם השלט ביד ושרשרת חופשית.','windlass',s=>{s.noBow=1}],
   ['m','הפתח בסיפון פתוח. פתח פתוח הוא בור, ומישהו עם חבל ביד לא מסתכל למטה.','deck',s=>{s.gear.hatch='open'}],
@@ -534,15 +537,16 @@ const FAULTS={
  marina:[['b','אין אף אחד בחרטום. מישהו צריך להוריד את העוגן כשהסקיפר מבקש.','drop',s=>{s.noBow=1}],
   ['s','אין פנדרים בצד ימין. ברציף יש שכנים משני הצדדים.','fenders',s=>{s.gear.fs=0}],
   ['p','אין פנדרים בצד שמאל. ברציף יש שכנים משני הצדדים.','fenders',s=>{s.gear.fp=0}],
+  ['fe','אין פנדרים מאחור. נכנסים אחורה, והירכתיים הן מה שהכי קרוב לרציף.','fenders',s=>{s.gear.fe=0}],
   ['ls','אין חבל מוכן בירכתיים, בצד ימין. מכינים בשני הצדדים, והרוח תחליט מי ראשון.','slines',s=>{s.gear.ls=0}],
   ['lp','אין חבל מוכן בירכתיים, בצד שמאל. מכינים בשני הצדדים, והרוח תחליט מי ראשון.','slines',s=>{s.gear.lp=0}],
   ['ls','החבל הימני צף במים, ליד המדחף. הוא מחכה ביד, לא בים.','slines',s=>{s.gear.ls='water'}],
   ['lp','החבל השמאלי צף במים, ליד המדחף. הוא מחכה ביד, לא בים.','slines',s=>{s.gear.lp='water'}],
   ['d','הדינגי עוד במים מאחור. לפני הנמל מעלים אותו, כי הירכתיים צריכות להגיע עד הרציף.','sternto',s=>{s.dinghy={x:200,y:340,r:0,empty:1};s.under=cord('M200 276L200 312');s.boat.y=165}]]};
 function faultRound(kind,f){
-  const bay=kind==='bay',P=bay?SPOTB:{...SPOTM,...(f[0]==='d'?{d:[96,340,178,340,'הדינגי']}:{})};
+  const bay=kind==='bay',P=bay?SPOTB:{...SPOTM,...(f[0]==='d'?{d:[96,340,178,340,'הדינגי'],fe:[312,340,240,290,'פנדרים מאחור']}:{})};
   return{q:bay?'רגע לפני המפרץ. מה לא מוכן?':'רגע לפני המרינה. מה לא מוכן?',hint:'נוגעים במקום של הבעיה',ok:f[0],en:f[2],
-    more:bay?'מה שצריך להיות: מישהו בחרטום, פתחים סגורים, חבל אחד פרוס בדינגי, השני על הירכתיים, והדינגי קשור קצר.':'מה שצריך להיות: מישהו בחרטום, פנדרים משני הצדדים, חבל מוכן בכל פינה מאחור, והדינגי למעלה.',
+    more:bay?'מה שצריך להיות: מישהו בחרטום, פתחים סגורים, חבל אחד פרוס בדינגי, השני על הירכתיים, והדינגי קשור קצר.':'מה שצריך להיות: מישהו בחרטום, פנדרים בצדדים ומאחור, חבל מוכן בכל פינה מאחור, והדינגי למעלה.',
     setup(){S=bay?BAYOK():MAROK();f[3](S);S.handles=Object.entries(P).map(([id,h])=>({id,x:h[0],y:h[1],t:h[4],to:[h[2],h[3]]}))},
     play(){const h=P[f[0]],e={b:206,d:200}[f[0]]||h[2];S.over=`<circle cx="${e}" cy="${h[3]}" r="34" fill="none" stroke="#C8301F" stroke-width="6"/>`;repaint()},
     good:()=>f[1],bad:id=>`${P[id][4]}: שם הכול מוכן. ${f[1]}`}
@@ -822,6 +826,8 @@ const TF=[
  ['מרימים את המפרש הראשי כשהחרטום מול הרוח.',1,'ככה הוא רפוי, ועולה בקלות.'],
  ['נייר טואלט הולך לאסלה, כמו בבית.',0,'הצינור דק ונסתם. הנייר הולך לפח הקטן.'],
  ['חוט הביטחון של הדינגי נמצא על הנהג.',1,'אם הוא נופל, המנוע נכבה.'],
+ ['פנדרים תולים רק בצדדים.',0,'כשהירכתיים פונות לרציף, תולים גם מאחור.'],
+ ['קודם מכניסים את הכבש, ורק אז משחררים חבלים.',1,'גם את כבל החשמל. כל מה שמחבר אותנו לרציף נכנס קודם.'],
  ['רגל היא דרך טובה לעצור סירה לפני הרציף.',0,'סירה של כמה טונות חזקה מכל רגל. לשם זה יש פנדר.'],
  ['הרוח באה מהצד שאליו הדגל מתנופף.',0,'הפוך. הבד מתנופף הלאה מהרוח, והיא באה מהצד השני.'],
  ['״סירה בשעה 9״ נמצאת משמאל.',1,'החרטום הוא 12, ימין הוא 3, ושמאל 9.'],
@@ -931,7 +937,7 @@ const LEVELS=[
  {id:2,n:'מפרץ עמוס, מפרץ ריק',t:'חבל נגד הרוח, פנדר לכיוון השכן',d:'הרוח דוחפת אותנו אל אחד השכנים. הצד הזה הוא <bdi>Leeward</bdi>, ושם שמים פנדר.',k:'חבל ראשון בצד הרוח. פנדר נייד בצד שאליו היא דוחפת.',w:['wind','lee','drop'],
   demo(){S={scene:'crowd',rot:0,wind:60,boat:{...HOME},chain:ANCHOR,L:{s:{to:ROCK.crowd.s}},fender:'p',marks:[{x:300,y:368,t:'חבל',c:'#177A46'},{x:122,y:240,t:'פנדר'}]}},
   make:()=>{const a=randWind();return[spotRound(false),lieRound(),lineRound(0,a,'crowd',false),fenderRound(0,a),spotRound(true),swingRound(),fenderRound(180,randWind(),true)]}},
- {id:7,n:'מכינים למרינה',t:'במרינה אין זמן לחפש חבל',d:'פנדרים משני הצדדים, ובכל פינה מאחור חבל שיוצא מתחת למעקה וחוזר אל היד. ירכתיים לרציף זה <bdi>Stern-to</bdi>.',k:'פנדרים, שני חבלים, ״מוכן״ מכולם. ורק אז נכנסים.',w:['fenders','slines','sternto','astern'],
+ {id:7,n:'מכינים למרינה',t:'במרינה אין זמן לחפש חבל',d:'פנדרים בצדדים ומאחור, ובכל פינה מאחור חבל שיוצא מתחת למעקה וחוזר אל היד. ירכתיים לרציף זה <bdi>Stern-to</bdi>.',k:'פנדרים, שני חבלים, ״מוכן״ מכולם. ורק אז נכנסים.',w:['fenders','slines','sternto','astern'],
   demo(){S=MAROK();S.marks=[{x:316,y:66,t:'עוגן מוכן'},{x:340,y:170,t:'פנדרים'},{x:60,y:170,t:'פנדרים'},{x:330,y:258,t:'חבל ימין',c:'#177A46'},{x:70,y:258,t:'חבל שמאל',c:'#C8301F'}].map(m=>({...m,z:15}))},
   make:()=>{const f=shuffle(FAULTS.marina),x=f[0],y=f.find(z=>z[0]!==x[0]),z=f.find(q=>q[0]!==x[0]&&q[0]!==y[0]);return[orderRound('marina'),faultRound('marina',x),orderRound('sline'),faultRound('marina',y),faultRound('marina',z),orderRound('enter')]}},
  {id:3,n:'זורקים בפקודה',t:'החבל ביד, עד ששומעים ״זרוק״',d:'נכנסים אחורה לרציף. רק הסקיפר נותן פקודה, ו״היכון״ זה עוד לא ״זרוק״. בסיבוב השלישי הוא אומר <bdi>Port</bdi> ו־<bdi>Starboard</bdi>.',k:'רק קול אחד: הסקיפר. לא מי שעומד ברציף.',w:['p','s','fast'],
@@ -1049,7 +1055,8 @@ const STOPS=[
    alt:[{t:'המנור עומד לעבור לצד השני. מה עושים?',opts:['מתכופפים עד שהוא עבר','עוצרים אותו ביד'],n:'יד לא עוצרת אותו. הרוח חזקה מכולנו.'}]},
  ]}},
  {id:'marina',tp:'marina',n:'נכנסים למרינה',k:'מכינים בחוץ, מחכים ל״זרוק״, ויורדים בידיים פנויות.',make:c=>[
-  {pre:async()=>{sc({scene:'quay',wind:c.a,boat:{x:200,y:-190,r:0},gear:{},marks:[]});cam(200,60,470);await moveBoat({y:-6},1700,1)},t:'המרינה לפנינו. מכינים עוד בחוץ.',go:'פנדרים וחבלים',act:async()=>{await cam(200,0,260,700);for(const g of[{fs:1},{fp:1},{ls:'ok'},{lp:'ok'}]){S.gear={...S.gear,...g};repaint();await wait(420)}},why:'בפנים צפוף, והכול קורה מהר. פנדרים משני הצדדים, וחבל מוכן בכל פינה מאחור.'},
+  {pre:async()=>{sc({scene:'quay',wind:c.a,boat:{x:200,y:-190,r:0},gear:{},marks:[]});cam(200,60,470);await moveBoat({y:-6},1700,1)},t:'המרינה לפנינו. מכינים עוד בחוץ.',go:'פנדרים וחבלים',act:async()=>{await cam(200,0,260,700);for(const g of[{fs:1,fe:0},{fp:1},{ls:'ok'},{lp:'ok'}]){S.gear={...S.gear,...g};repaint();await wait(420)}},why:'בפנים צפוף, והכול קורה מהר. פנדרים משני הצדדים, וחבל מוכן בכל פינה מאחור.'},
+  sternBeat(),
   {pre:()=>{S.marks=[say(120,-46,'♪ ♫','#8A4FD0',22),say(284,-20,'♫ ♪','#8A4FD0',22)];touch()},t:'רגע לפני שנכנסים. מה עם המוזיקה?',opts:['מכבים','מנמיכים קצת'],act:async i=>{S.marks=i?[...S.marks,say(200,30,'״מה הוא אמר?״','#C8301F')]:[say(200,30,'״כולם מוכנים!״','#177A46')];touch();await wait(700)},y:'עכשיו שומעים כל מילה של הסקיפר.',n:'גם כשהיא חלשה היא בולעת מילים. פקודה שלא שמענו, לא ביצענו.',why:'בכניסה כל שנייה חשובה, והסקיפר רחוק מכם. מדליקים אותה שוב כשקשורים.',tw:'music',
    alt:[{t:'השיר הזה ממש טוב, ואנחנו כבר בפתח המרינה.',opts:['מכבים, ונמשיך אותו כשנהיה קשורים','מחכים שייגמר'],n:'עד שהוא ייגמר כבר נהיה ליד הרציף, ולא נשמע את הסקיפר.'}]},
   {pre:async()=>{S.marks=[];touch();await cam(200,60,470,700)},t:'עוגן למים, רחוק מהרציף. ונסוגים.',hold:'אחורה, לאט',ms:3600,f:k=>{S.chain=[200,-60];S.wash=1;S.boat={x:200,y:-6+218*k,r:0};setView([200-(235-35*k),60+110*k-(235-35*k),470-70*k,470-70*k]);const m=k<.45?'10 מטר':k<.65?'5':k<.8?'3':k<.93?'1':'עצור!';S.marks=[say(200,S.boat.y+100>262?262:S.boat.y+100,m,k<.93?'#10293B':'#C8301F',22)];touch()},rest:()=>{S.wash=0},act:async()=>{S.wash=0;repaint();await wait(500);S.marks=[];touch()},why:'מההגה לא רואים את פינות הירכתיים. מי שעומד מאחור סופר מטרים בקול, עד ״עצור!״.'},
@@ -1188,13 +1195,16 @@ const MORE=[
   {t:'ואותו דבר בצד השני.',go:'קושרים',act:async()=>{S.over='';await tieQ(l);S.mo[l]={m:'up',to:[200-g*62,272]};repaint();await walkMo(l,1300);await tween(600,k=>{S.mo[l]={m:'bow',sl:1.1*(1-k)}});S.over='';repaint();await wait(400)},why:'עכשיו ארבעה חבלים: שניים מושכים קדימה, ושניים אחורה. הסירה עומדת באמצע, ולא נוגעת ברציף.'},
  ]}},
  {id:'out',tp:'marina',n:'מורינג: יוצאים',k:'קודם מאחור. המורינג מושך קדימה, יורד, שוקע, ורק אז גז.',make:c=>{const w=c.w,l=c.l,g=c.g;return[
+  {pre:async()=>{moScene({wind:c.a,shore:{c:1,g:1}});await wait(400)},t:'רגע לפני שיוצאים. מה הדבר הראשון?',opts:['מנתקים חשמל ומכניסים את הכבש','משחררים את החבלים מאחור'],act:async i=>{if(!i)return shoreIn();S.L={};const b={...S.boat};await tween(900,k=>{S.boat={...b,y:b.y-44*k};S.shore={c:1,g:1-.5*k}});S.shore={c:0,g:.3};S.bang=[176,276];S.marks=[say(200,120,'הכבל נקרע',RD)];repaint();touch();buzz(120)},y:'עכשיו רק החבלים מחזיקים אותנו.',n:'הסירה זזה מיד, והכבל עוד היה מחובר.',why:'הכבש הוא הגשר הקטן שעולים בו מהרציף לסירה. ברגע שמשחררים מאחור הסירה זזה קדימה, ולכן הם קודם.',tw:'shore'},
   {pre:async()=>{moScene({wind:c.a});await wait(300)},t:'קשורים במורינג. מי מושך אותנו קדימה?',tap:{bow:[200,40,'המורינגים, מלפנים'],st:[200,322,'החבלים לרציף']},ok:'bow',act:async(id,ok)=>{S.marks=[ok?say(200,96,'קדימה',GN):say(200,266,'אלה מושכים אחורה',RD)];touch();await wait(700)},y:'הם מתוחים כל הזמן, כמו קפיץ.',n:'אלה מושכים אל הרציף. חפשו מי מושך לצד השני.',en:'lazy',why:'הסירה עומדת כי שני הכיוונים מושכים. אם מרפים צד אחד, היא תזוז אל השני. עוד רגע נשתמש בזה.',tw:'pull'},
   {pre:()=>{S.marks=[];touch()},t:'המנוע דולק, בניוטרל. מי משתחרר ראשון?',opts:['החבלים מאחור','המורינגים מלפנים'],act:async i=>{if(!i){S.marks=[say(200,340,'מתחילים כאן',GN)];touch();return wait(500)}S.mo=moAll({m:'low'});repaint();const b={...S.boat};await tween(1000,k=>{S.boat={...b,y:b.y+22*k}});S.bang=[200,300];repaint()},y:'קודם מאחור. המורינג עוד מחזיק את החרטום.',n:'אין מי שמושך קדימה, והירכתיים פוגשות את הרציף.',en:'rel',why:'ככה יוצאים בשיטה שלנו. לפעמים הסקיפר יבחר הפוך, לפי הרוח, ואז המנוע מושך קדימה במקום המורינג.',tw:'order'},
   {side:1,pre:()=>{S.marks=[];touch()},t:'מאחור, איזה חבל קודם?',tap:{s:[284,330,'ימין',ROCK.quay.s],p:[116,330,'שמאל',ROCK.quay.p]},ok:l,act:async(id,ok)=>{const to=ROCK.quay[id];await tween(600,k=>{S.L[id]={to:mix(to,cleat(S.boat,id),k),slack:1-k}});S.L[id]=null;repaint();if(ok){S.marks=[say(200,110,`״${c.E} חופשי!״`,GN)];touch();return wait(500)}const b={...S.boat};await tween(1000,k=>{S.boat={x:b.x-g*30*k,y:b.y-4*k,r:-g*7*k}});S.bang=[200-g*84,190];repaint()},y:'צד הרוח נשאר אחרון, גם כאן.',n:`הרוח באה מ${c.W}, והוא זה שהחזיק מולה.`,en:'lee',why:'החבל שמול הרוח עובד הכי קשה. השני רפוי ממילא, אז הוא יוצא ראשון.',tw:'last'},
   {pre:()=>{S.marks=[];touch()},t:'עכשיו האחרון מאחור. תסתכלו על הסירה.',go:'משחררים',act:async()=>{const to=ROCK.quay[w];await tween(500,k=>{S.L[w]={to:mix(to,cleat(S.boat,w),k),slack:1-k}});S.L[w]=null;S.marks=[say(200,340,'״ירכתיים חופשי!״',GN)];repaint();touch();await wait(350);const b={...S.boat};await tween(2200,k=>{S.boat={x:200,y:b.y-62*k,r:0};S.mo=moAll({m:'bow',sl:.55*k})});S.marks=[say(200,340,'לבד, בלי מנוע',GN)];touch();await wait(1100);S.marks=[];touch()},why:'המורינגים היו מתוחים. ברגע שאין מי שמושך אחורה, הם לוקחים את הסירה קדימה, רחוק מהרציף.'},
-  {t:'המורינגים רפויים. איך נפרדים מהם?',opts:['מורידים למים את כל החבל','משאירים קצה קשור, ליתר ביטחון'],act:async i=>{if(i){S.marks=[say(200,40,'מושך אותנו חזרה',RD)];touch();const b={...S.boat};await tween(600,k=>{S.boat={...b,y:b.y-14*k}});await tween(500,k=>{S.boat={...b,y:b.y-14+18*k}});return}const f={s:bowCleat(S.boat,'s'),p:bowCleat(S.boat,'p')};await tween(700,k=>{for(const q of'sp')S.mo[q]={m:'sink',k:.35*k,from:f[q]}});await wait(200)},y:'את כולו, מהחרטום, ורחוק מהסירה.',n:'קצה אחד קשור, והסירה לא הולכת לשום מקום.',why:'מורידים חבל, לא זורקים אותו קדימה. שיירד ישר למטה ולא יתקרב לירכתיים.'},
+  keepBeat(c),
+  {pre:()=>{S.marks=[];S.bang=0;S.gear={fs:1,fp:1};repaint();touch()},t:'המורינגים רפויים. איך נפרדים מהם?',opts:['מורידים למים את כל החבל','משאירים קצה קשור, ליתר ביטחון'],act:async i=>{if(i){S.marks=[say(200,40,'מושך אותנו חזרה',RD)];touch();const b={...S.boat};await tween(600,k=>{S.boat={...b,y:b.y-14*k}});await tween(500,k=>{S.boat={...b,y:b.y-14+18*k}});return}const f={s:bowCleat(S.boat,'s'),p:bowCleat(S.boat,'p')};await tween(700,k=>{for(const q of'sp')S.mo[q]={m:'sink',k:.35*k,from:f[q]}});await wait(200)},y:'את כולו, מהחרטום, ורחוק מהסירה.',n:'קצה אחד קשור, והסירה לא הולכת לשום מקום.',why:'מורידים חבל, לא זורקים אותו קדימה. שיירד ישר למטה ולא יתקרב לירכתיים.'},
   {t:'החבל שוקע לאט. מתי מותר גז?',cue:{t:'כבר לא רואים אותו.',btn:'״חופשי!״',ms:2600},act:async(id,ok)=>{const f={s:bowCleat(S.boat,'s'),p:bowCleat(S.boat,'p')};if(!ok){S.over=prop(169,S.boat.y+74,1)+prop(231,S.boat.y+74,1);S.bang=[231,S.boat.y+70];S.marks=[say(200,40,'נכרך על המדחף',RD)];repaint();touch();return wait(500)}await tween(400,k=>{for(const q of'sp')S.mo[q]={m:'sink',k:1,from:f[q]}});S.mo=moAll({m:'low'});S.marks=[say(200,40,'״חופשי!״',GN)];repaint();touch();await wait(600)},y:'רק עכשיו המדחפים מסתובבים.',n:'מוקדם מדי. הוא עוד צף, בדיוק מתחתינו.',en:'clear',why:'חבל יבש שוקע לאט. מסתכלים עליו עד שהוא נעלם, ורק אז אומרים ״חופשי״.',tw:'sink'},
   {pre:()=>{S.marks=[];S.over='';touch();repaint()},t:'ישר קדימה, לאט.',go:'יוצאים',act:async()=>{const b={...S.boat};S.wash=1;await tween(2400,k=>{S.boat={x:200,y:b.y-430*k*k,r:0}});S.wash=0},why:'לא מסתובבים מיד. גם לשכנים יש מורינג מתחת למים, משני הצדדים.'},
+  stowBeat(),
  ]}},
  {id:'help',tp:'safe',n:'כשמשהו משתבש',k:'אומרים מוקדם. הכפתור האדום רק בסכנה אמיתית.',make:()=>[
   {pre:async()=>{sc({scene:'pic',pic:galley({f:1})});cam(200,200,420)},t:'שמן בוער במחבת.',opts:['סוגרים גז ומכסים','שופכים מים'],act:async i=>{if(!i){S.pic=galley({c:1,v:1});paint();return wait(500)}S.over='<g transform="translate(-200 -120) scale(2)"><path d="M172 194C160 160 184 150 182 118C204 132 200 148 208 156C214 146 212 138 216 130C236 152 238 176 228 194Z" fill="#F07C1E"/></g>';S.marks=[say(200,60,'פווווש!',RD,24)];repaint();touch();await wait(600)},y:'בלי אוויר אין אש. ולא מציצים.',n:'מים על שמן בוער מעיפים את האש לכל הכיוונים.',why:'שמיכת כיבוי או מכסה, ומחכים שיתקרר. כדאי לדעת מראש איפה השמיכה והמטף.',tw:'fire'},
@@ -1205,6 +1215,35 @@ const MORE=[
   {pre:()=>{S.marks=[];touch()},t:'סיימתם משפט, ואין תשובה. למה?',opts:['הלחצן עוד לחוץ. עוזבים אותו','הם לא שמעו. לוחצים חזק יותר'],act:async i=>{if(!i){S.marks=[say(200,60,'״שומעים אתכם״',GN)];touch()}await wait(600)},y:'לוחצים כדי לדבר, עוזבים כדי לשמוע.',n:'כל עוד לוחצים, המכשיר לא מקבל.',en:'over',why:'בקשר רק אחד מדבר בכל רגע. מסיימים ב־<bdi>Over</bdi>, עוזבים, ומחכים.'},
  ]},
 ];
+/* ================= stern fenders, the gangway and the power cable, and leaving a quay with an anchor ================= */
+/* a fender across each transom. it hangs there whenever fenders hang on both sides; gear.fe = 0 takes it away */
+const sfendArt=(x,k=1)=>`<g transform="translate(${x} 80) scale(${k*1.16} ${k*1.3})"><rect x="-10" y="-2.500" width="24" height="11" rx="5.500" fill="#02303f" opacity=".25"/><rect x="-12" y="-5" width="24" height="10" rx="5" fill="#FBFAF5" stroke="#1B3646" stroke-width="1.500"/><path d="M-5-4.500v9M5-4.500v9" stroke="#1D6F96" stroke-width="2.600"/><path d="M-8-2h16" stroke="#fff" stroke-width="1.400" stroke-linecap="round" opacity=".8"/></g>`;
+const hasStern=g=>g.fe??(g.fs&&g.fp);
+/* shore = {c:1 the cable is plugged in, g:1 the gangway is out}; between 0 and 1 while they come in */
+function shoreArt(s){const q=s.shore,b=s.boat,c=onBoat(b,-18,48),post=[166,322];let o='';
+  o+=`<g transform="translate(${post})"><rect x="-6" y="-9" width="18" height="24" rx="4" fill="#3b2c14" opacity=".3"/><rect x="-9" y="-13" width="18" height="24" rx="4" fill="#F4F1E6" stroke="#5F7580" stroke-width="1.600"/><rect x="-5.500" y="-9" width="11" height="7" rx="1.500" fill="#2F7FE0"/><path d="M1-9.500l-4 4.500h3l-1.500 4 4.500-5h-3z" fill="#fff"/></g>`;
+  if(q.c>0)o+=rope(c,mix(c,[post[0],post[1]+4],q.c),.7*q.c,'#4C9BF0','#123A66');
+  if(q.g>0){const p=onBoat(b,12,46),L=Math.max(0,318-p[1])*q.g;o+=`<g transform="translate(${p}) rotate(${b.r})"><rect x="-3" y="4" width="14" height="${L}" rx="2" fill="#02303f" opacity=".25"/><rect x="-7" y="0" width="14" height="${L}" rx="2" fill="#D9B985" stroke="#6E5C3C" stroke-width="1.500"/>${[...Array(Math.max(0,Math.floor(L/9)))].map((_,i)=>`<path d="M-6 ${7+i*9}H6" stroke="#8C6B40" stroke-width="1.600"/>`).join('')}</g>`}
+  return o}
+const quayOut=(c,o={})=>{sc({scene:'quay',wind:c.a,boat:{...QUAY},chain:[200,-60],gear:{fs:1,fp:1},L:sternTied(),...o});cam(200,170,410)};
+const shoreIn=async()=>{await tween(700,k=>{S.shore={...S.shore,c:1-k}});S.marks=[say(110,250,'״כבל בפנים!״',GN,16)];touch();await wait(300);await tween(700,k=>{S.shore={...S.shore,g:1-k}});S.shore=null;S.marks=[say(200,120,'״כבל וכבש בפנים!״',GN,17)];repaint();touch();await wait(600)};
+/* the beat that ends the way out of every marina */
+const stowBeat=()=>({pre:async()=>{sc({scene:'open',big:1,boat:{x:200,y:330,r:0},gear:{fs:1,fp:1,ls:'ok',lp:'ok'},under:wake});cam(200,200,420);await moveBoat({y:190},1200,1)},t:'יצאנו למים פתוחים. ומה עם הפנדרים והחבלים?',opts:['אוספים הכול, וסופרים','משאירים בחוץ עד הערב'],act:async i=>{if(i){S.gear={fs:1,fp:1,fe:0};S.over=`<g transform="translate(262 372) rotate(24)">${fend(0,0)}</g>`;S.marks=[say(300,340,'ביי!',RD)];repaint();touch();return wait(600)}for(const g of[{fe:0},{fs:0},{fp:0},{ls:0},{lp:0}]){S.gear={...S.gear,...g};repaint();await wait(260)}S.marks=[say(200,60,'״הכול בפנים!״',GN)];touch();await wait(500)},y:'כל פנדר נספר, וכל חבל מגולגל במקום שלו.',n:'גל אחד, ופנדר אחד כבר במים.',en:'fender',why:'בהפלגה פנדר תלוי נחבט ונופל, וחבל רפוי מגיע למדחף. אוספים במים פתוחים, כשכבר לא צפוף.',tw:'stowq'});
+const keepBeat=(c,y0)=>({pre:()=>{S.marks=[];S.over='';repaint();touch()},t:'הרציף מתחיל להתרחק. מרימים כבר את הפנדר שמאחור?',opts:['עוד לא, עד שרחוקים מכולם','כן, הוא סיים את העבודה'],act:async i=>{if(!i){S.marks=[say(200,S.boat.y+116,'נשאר בחוץ',GN,16)];touch();return wait(600)}S.gear={...S.gear,fe:0};S.marks=[say(200,S.boat.y-100,'משב!',RD,20)];repaint();touch();const b={...S.boat};await tween(900,k=>{S.boat={...b,y:b.y+(QUAY.y+3-b.y)*k}});S.bang=[200+c.g*31,292];repaint();buzz(120)},y:'משב אחד יכול להחזיר אותנו אחורה.',n:'משב אחד החזיר אותנו, ועכשיו אין שם כלום.',en:'fender',why:'הפנדרים נשארים בחוץ כל עוד יש קרוב סירה או רציף. גם אלה שבצדדים וגם אלה שמאחור.',tw:'sfend'});
+const crossArt=`<path d="M40 -8Q200 28 372 -30" fill="none" stroke="#02222e" stroke-width="7" opacity=".5"/><path d="M40 -8Q200 28 372 -30" fill="none" stroke="#F2A93B" stroke-width="4.600" stroke-dasharray="7 4"/>`;
+MORE.push({id:'depart',tp:'marina',n:'יוצאים מהמרינה',k:'כבל וכבש בפנים, חבל אחרון בצד הרוח, ופנדרים עד שרחוקים מכולם.',make:c=>{const w=c.w,l=c.l,g=c.g;return[
+  {pre:async()=>{quayOut(c,{shore:{c:1,g:1}});await wait(400)},t:'היום יוצאים. מה עוד מחבר אותנו לרציף, חוץ מהחבלים?',opts:['כבל החשמל והכבש','כלום, אפשר לצאת'],act:async i=>{if(!i)return shoreIn();const b={...S.boat};await tween(900,k=>{S.boat={...b,y:b.y-34*k};S.shore={c:1,g:1-.45*k}});S.bang=[176,286];S.marks=[say(200,120,'הכבל נקרע',RD)];S.shore={c:0,g:.3};repaint();touch();buzz(120)},y:'קודם הם בפנים, ורק אז נוגעים בחבלים.',n:'הכבל נמתח ונקרע, והכבש נופל למים.',why:'הכבש הוא הגשר הקטן שעולים בו מהרציף לסירה. מנתקים את החשמל, מכניסים את הכבש, ואומרים בקול שהם בפנים.',tw:'shore'},
+  {pre:()=>{S.marks=[];S.bang=0;S.shore=null;repaint();touch()},t:'המנוע עובד. לאן הולך כל אחד?',opts:['אחד לחרטום, ואחד לכל חבל מאחור','כולם מאחור, ליד החבלים'],act:async i=>{S.marks=i?[say(200,60,'ומי כאן?',RD)]:[say(200,104,'״חרטום מוכן!״',GN,16),say(290,262,'״ימין מוכן!״',GN,15),say(108,262,'״שמאל מוכן!״',GN,15)];touch();await wait(900)},y:'וכל עמדה אומרת ״מוכן״.',n:'בחרטום צריך מישהו שירים את העוגן ויסתכל קדימה.',why:'הסקיפר לא רואה את החרטום ואת הפינות מאחור. לכן יש בכל מקום מישהו, ופנדר אחד נשאר ביד.',tw:'posts'},
+  {side:1,pre:()=>{S.marks=[];touch()},t:'איזה חבל משחררים קודם?',tap:{s:[284,330,'ימין',ROCK.quay.s],p:[116,330,'שמאל',ROCK.quay.p]},ok:l,act:async(id,ok)=>{const to=ROCK.quay[id];await tween(600,k=>{S.L[id]={to:mix(to,cleat(S.boat,id),k),slack:1-k}});S.L[id]=null;repaint();if(ok){S.marks=[say(200,110,`״${c.E} חופשי!״`,GN)];touch();return wait(500)}const b={...S.boat};await tween(1200,k=>{S.boat=swing(b,200,-60,driftDir()*10*k)});S.bang=onBoat(S.boat,driftDir()>0?-42:42,20);repaint()},y:'החבל בצד הרוח נשאר אחרון.',n:`הרוח באה מ${c.W}, והחבל הזה החזיק מולה.`,en:'lee',why:'מסתכלים על הדגל. החבל שמול הרוח עובד קשה, והשני כבר רפוי. את הרפוי משחררים קודם.',tw:'last'},
+  {pre:()=>{S.marks=[];touch()},t:'עכשיו האחרון. העוגן ימשוך אותנו מהרציף.',go:'משחררים',act:async()=>{const to=ROCK.quay[w];await tween(500,k=>{S.L[w]={to:mix(to,cleat(S.boat,w),k),slack:1-k}});S.L[w]=null;S.marks=[say(200,340,'״ירכתיים חופשי!״',GN)];repaint();touch();await wait(300);const b={...S.boat};await tween(1900,k=>{S.boat={x:200,y:b.y-46*k,r:0}});S.marks=[];touch()},why:'הכננת אוספת קצת שרשרת, והסירה זזה קדימה, רחוק מהרציף. אוספים את החבלים מהר, לפני שהם מגיעים למדחף.'},
+  {pre:()=>{S.marks=[];S.over=thin(`M${200+g*36} ${S.boat.y+53}q${g*16} 26 ${-g*4} 44t${g*10} 30`);repaint();touch()},t:'קצה של חבל עוד נמצא במים. מתי מותר גז?',opts:['רק כשכולו על הסיפון','כבר עכשיו, הוא קצר'],act:async i=>{if(!i){S.over='';S.marks=[say(200,S.boat.y-104,'״חבלים בפנים!״',GN)];repaint();touch();return wait(600)}S.over+=prop(200+g*31,S.boat.y+92,1);S.bang=[200+g*31,S.boat.y+92];repaint();await wait(500)},y:'קודם אומרים ״חבלים בפנים״, ואז גז.',n:'גם חבל קצר נכרך על המדחף.',en:'clear',why:'המדחפים נמצאים ממש מתחת לירכתיים. כל חבל שבמים קרוב אליהם.',tw:'prop'},
+  keepBeat(c),
+  {pre:async()=>{S.marks=[];S.bang=0;S.gear={fs:1,fp:1};S.over='';const b={...S.boat};await Promise.all([tween(1500,k=>{S.boat={x:200,y:b.y+(56-b.y)*k,r:0}}),cam(200,60,410,1400)]);S.under=crossArt;repaint()},t:'העוגן עולה, ועליו שרשרת של שכן.',opts:['״עצור!״, ומספרים לסקיפר','ממשיכים להרים, הכננת חזקה'],act:async i=>{S.marks=i?[say(300,-40,'גם העוגן שלו עולה!',RD,16)]:[say(200,150,'״שרשרת עלינו!״',GN)];if(i)S.bang=[200,-20];repaint();touch();await wait(800)},y:'עוצרים, והסקיפר משחרר אותה בנחת.',n:'עכשיו הסירה שלו לא קשורה לכלום.',en:'windlass',why:'במרינה הרבה עוגנים מונחים קרוב זה לזה, ולפעמים שרשרת אחת מונחת על אחרת. זה קורה לכולם. עוצרים, ולא מושכים בכוח.',tw:'cross'},
+  {pre:async()=>{S.marks=[];S.bang=0;S.under='';repaint();touch()},t:'ונשאר העוגן שלנו.',hold:'מרימים שרשרת',ms:1900,f:k=>{const y=S.y0??=S.boat.y;S.boat={x:200,y:y+(-6-y)*k,r:0}},act:async()=>{S.y0=null;S.chain=null;S.marks=[say(200,-96,'״עוגן למעלה!״',GN)];repaint();touch();await cam(200,20,430,300);await wait(500);S.marks=[];touch();S.wash=1;await moveBoat({y:-250},1500,1);S.wash=0},why:'רק כשהעוגן למעלה הסירה באמת חופשית. יוצאים לאט וישר, בלי לעבור מעל השרשראות של השכנים.'},
+  stowBeat(),
+ ]}});
+/* where a stern fender is missing: a step of "going into a marina" */
+const sternBeat=()=>({pre:async()=>{S.marks=[];S.gear={...S.gear,fe:0};repaint();touch();await cam(200,10,330,600)},t:'עוד רגע נסוגים אל הרציף. איפה חסר פנדר?',tap:{st:[200,94,'מאחור'],bow:[200,-104,'מלפנים']},ok:'st',act:async(id,ok)=>{if(!ok){S.marks=[say(200,-60,'כאן רק מים',RD,16)];touch();return wait(600)}S.gear={...S.gear,fe:1};S.marks=[say(200,128,'פנדר בכל פינה',GN,16)];repaint();touch();await wait(800)},y:'מאחור. בין הירכתיים לרציף.',n:'לחרטום אין במה לגעת. הירכתיים הן אלה שמגיעות לרציף.',en:'stern',why:'נכנסים אחורה, אז הירכתיים הכי קרובות לרציף. גל של סירה שעוברת דוחף אותנו אליו, והפנדר סופג.',tw:'sfend'});
 /* ================= the whole manoeuvre: one arrival from outside to the last rope. another place, wind and surprise every time =================
    the steps are written like those of the stops, with two more fields: nm = what it is about, for the summary; to = the stop that teaches it.
    nothing changes in the middle: after a mistake the same moment comes back. the explanation is called a hint until the answer is given */
@@ -1256,7 +1295,7 @@ const RUN={
  quay:c=>[
   hello(c,{scene:'quay',boat:{x:200,y:-190,r:0},gear:{}},-6,'״נכנסים למרינה. כולם לעמדות!״',[200,60,470]),
   windQ(c,40),
-  {nm:'ההכנות',to:'marina',pre:()=>{no();return cam(200,0,300,700)},t:'מה מכינים לפני שנכנסים?',opts:['פנדרים וחבלים, בשני הצדדים','פנדר אחד, ואת השאר נראה בפנים'],act:async i=>{if(i)return wait(400);for(const q of[{fs:1},{fp:1},{ls:'ok'},{lp:'ok'}]){S.gear={...S.gear,...q};repaint();await wait(300)}},y:'מוכנים לכל צד.',n:'בפנים צפוף, ולא יודעים מראש לאן נזוז.',en:'fenders',why:'הרוח או השכן יכולים לשנות את התוכנית. מי שהכין את שני הצדדים לא מופתע.'},
+  {nm:'ההכנות',to:'marina',pre:()=>{no();return cam(200,0,300,700)},t:'מה מכינים לפני שנכנסים?',opts:['פנדרים בצדדים ומאחור, ושני חבלים','פנדר אחד, ואת השאר נראה בפנים'],act:async i=>{if(i)return wait(400);for(const q of[{fs:1,fe:0},{fp:1},{fe:1},{ls:'ok'},{lp:'ok'}]){S.gear={...S.gear,...q};repaint();await wait(300)}},y:'מוכנים לכל צד.',n:'בפנים צפוף, ולא יודעים מראש לאן נזוז.',en:'fenders',why:'הרוח או השכן יכולים לשנות את התוכנית. מי שהכין את שני הצדדים לא מופתע.'},
   talkQ(c),
   {t:'עוגן למים, ונסוגים. מישהו סופר מטרים.',pre:async()=>{no();await cam(200,60,470,700)},hold:'אחורה, לאט',ms:3200,f:k=>{S.chain=[200,-60];S.wash=1;S.boat={x:200,y:-6+218*k,r:0};setView([200-(235-35*k),60+110*k-(235-35*k),470-70*k,470-70*k]);const m=k<.45?'10 מטר':k<.65?'5':k<.8?'3':k<.93?'1':'עצור!';S.marks=[say(200,Math.min(262,S.boat.y+100),m,k<.93?undefined:RD,22)];touch()},rest:()=>{S.wash=0},act:async()=>{S.wash=0;repaint();await wait(500)},why:'מההגה לא רואים את הפינות מאחור. מי שעומד שם הוא העיניים.'},
   {nm:'החבל הראשון',to:'marina',pre:no,t:'איזה חבל קושרים ראשון?',tap:{s:[272,338,'ימין',ROCK.quay.s],p:[128,338,'שמאל',ROCK.quay.p]},ok:c.w,act:async(id,ok)=>{if(ok){S.marks=[say(200,130,'צד הרוח',GN)];touch();return wait(500)}await tieQ(id);S.L[id].slack=.5;const b={...S.boat};await tween(1200,k=>{S.boat=swing(b,200,-60,driftDir()*11*k)});S.bang=onBoat(S.boat,driftDir()>0?-42:42,20);repaint()},y:'צד הרוח ראשון.',n:`הרוח מ${c.W} דחפה אותנו אל השכן.`,en:'wind',why:'החבל בצד הרוח נמתח ומרחיק אותנו מהשכן בצד השני.'},
@@ -1269,7 +1308,7 @@ const RUN={
  moor:c=>{const w=c.w,g=c.g,l=c.l;return[
   hello(c,{scene:'quay',boat:{x:200,y:-190,r:0},gear:{},mo:moAll({m:'low'})},40,'״במרינה הזאת יש מורינג. כולם לעמדות!״',[200,90,470]),
   windQ(c,60),
-  {nm:'ההכנות',to:'moor',pre:no,t:'מה מכינים לכניסה למורינג?',opts:['פנדרים, חבלים מאחור וכפפות','עוגן, כמו תמיד'],act:async i=>{if(i)return wait(400);for(const q of[{fs:1},{fp:1},{ls:'ok'},{lp:'ok'}]){S.gear={...S.gear,...q};repaint();await wait(300)}},y:'הכפפות הן בשביל החבל עם הצדפים.',n:'כאן העוגן נשאר למעלה. אם נוריד אותו, הוא ייתפס בחבלים שעל הקרקעית.',en:'lazy',why:'במורינג את החרטום מחזיק חבל שכבר מחובר לבטון, ולכן לא צריך עוגן.'},
+  {nm:'ההכנות',to:'moor',pre:no,t:'מה מכינים לכניסה למורינג?',opts:['פנדרים גם מאחור, חבלים וכפפות','עוגן, כמו תמיד'],act:async i=>{if(i)return wait(400);for(const q of[{fs:1,fe:0},{fp:1},{fe:1},{ls:'ok'},{lp:'ok'}]){S.gear={...S.gear,...q};repaint();await wait(300)}},y:'הכפפות הן בשביל החבל עם הצדפים.',n:'כאן העוגן נשאר למעלה. אם נוריד אותו, הוא ייתפס בחבלים שעל הקרקעית.',en:'lazy',why:'במורינג את החרטום מחזיק חבל שכבר מחובר לבטון, ולכן לא צריך עוגן.'},
   talkQ(c),
   {pre:()=>{no();return cam(200,142,450,700)},t:'נסוגים לאט אל הרציף.',hold:'אחורה, לאט',ms:2600,f:k=>{S.wash=1;S.boat={x:200,y:40+172*k,r:0};const m=k<.4?'10 מטר':k<.62?'5':k<.8?'3':k<.93?'1':'עצור!';S.marks=[say(200,Math.min(262,S.boat.y+100),m,k<.93?undefined:RD,20)];touch()},rest:()=>{S.wash=0},act:async()=>{S.wash=0;repaint();await wait(400)},why:'לאט, ורחוק מחבלי המורינג של השכנים.'},
   {nm:'החבל הראשון',to:'moor',pre:no,t:'מה נקשר ראשון?',tap:{s:[284,330,'ימין',ROCK.quay.s],p:[116,330,'שמאל',ROCK.quay.p]},ok:w,act:async(id,ok)=>{await tieQ(id);if(ok)return cheer(`״${c.W} קשור!״`)();S.L[id].slack=.5;const b={...S.boat};await tween(1200,k=>{S.boat={x:b.x-g*42*k,y:b.y+4*k,r:-g*3*k}});S.bang=[200-g*90,180];repaint()},y:'צד הרוח, ורק אחר כך המורינג.',n:`הרוח מ${c.W} לקחה אותנו אל השכן.`,en:'wind',why:'חבל אחד מאחור, בצד הרוח, נותן לנו זמן לסדר את החרטום.'},
@@ -1327,8 +1366,8 @@ function endGame(s,st,line,score,low){
   run++;game=null;$('clock').hidden=true;$('score').hidden=true;trip[s.id]=Math.max(+trip[s.id]||0,st);visits[s.id]=(visits[s.id]||0)+1;
   const old=rec(s.id),better=score!=null&&(old==null||(low?score<old:score>old));if(better)seen['g-'+s.id]=score;save();S.handles=[];touch();
   bank(s.id,0,st*300,()=>{const nx=nextStop(),show=v=>s.unit?s.unit(v):v;
-  panel(`<p class="line">${line}</p><p class="stars" aria-label="${st} כוכבים מתוך 3">${starText(st)}</p>${score!=null?`<p class="gsub">${better&&old!=null?`<b>שיא חדש!</b> הקודם היה ${show(old)}`:old!=null?`השיא שלכם: ${show(rec(s.id))}`:`זה השיא שלכם: ${show(score)}`}</p>`:''}${rankBar()}<div class="acts">${btn('onward',nx?`הבאה: ${nx.n}`:'למפה','sun')}${btn('anew','עוד פעם','line')}</div>`,'step1 good');
-  if(st===3&&!still)confetti()})}
+  panel(`<p class="line">${line}</p><p class="stars" aria-label="${st} כוכבים מתוך 3">${starText(st)}</p>${score!=null?`<p class="gsub">${better&&old!=null?`<b>שיא חדש!</b> הקודם היה ${show(old)}`:old!=null?`השיא שלכם: ${show(rec(s.id))}`:`זה השיא שלכם: ${show(score)}`}</p>`:''}${rankBar()}<div class="acts">${btn('onward',nx?`הבאה: ${nx.n}`:'למפה','sun')}<div class="two">${btn('anew','עוד פעם','line')}${btn('games','עוד משחקונים','line')}</div></div>`,'step1 good');
+  starsUp(st);if(st===3&&!still)confetti()})}
 
 /* 1. the opening: seven seconds to choose a rock */
 async function rocks(s){
@@ -1407,18 +1446,18 @@ async function throwit(s){
   endGame(s,hit===5?3:hit>=3?2:1,hit===5?'חמש מחמש. הרציף מוחא כפיים.':hit>=3?`${hit} מתוך חמש. יש על מי לסמוך.`:`${hit} מתוך חמש. בגלל זה מתאמנים בבית.`,hit)
 }
 
-/* 5. one fender, two sides, three lives */
+/* 5. one fender, three lives. from the sides, and after a while from behind too */
 async function fendit(s){
-  sc({scene:'open',boat:{x:200,y:200,r:0},fender:'s'});cam(200,200,400);
-  gp('סירות נסחפות אליכם. יש לכם פנדר אחד.',btn('go','מתחילים','sun'),'','נוגעים בצד שבו עומדים לקבל מכה, והפנדר עובר לשם. שלוש מכות, ונגמר.');await waitBtn();
+  sc({scene:'open',boat:{x:200,y:190,r:0},fender:'s'});cam(200,205,420);
+  gp('סירות נסחפות אליכם. יש לכם פנדר אחד.',btn('go','מתחילים','sun'),'','נוגעים בצד שבו עומדים לקבל מכה, והפנדר עובר לשם. אחר כך יגיעו סירות גם מאחור. שלוש מכות, ונגמר.');await waitBtn();
   run++;const r=run;let n=0,life=3,o=null,gap=.5,last=0;points(0);
   const hearts=()=>gp(n?['יפה!','נקי!','גם זה!','בזמן!'][n%4]:'הנה זה בא...','','',life===1?'נשארה מכה אחת':`נשארו ${life} מכות`);hearts();
-  S.handles=[spot('s',318,200,'צד ימין'),spot('p',82,200,'צד שמאל')];touch();
-  game={press:id=>{if('sp'.includes(id)){S.fender=id;S.marks=[];repaint();touch()}}};
+  const HS=[spot('s',318,190,'צד ימין'),spot('p',82,190,'צד שמאל')];S.handles=HS;touch();
+  game={press:id=>{if('spe'.includes(id)){S.fender=id;S.marks=[];repaint();touch()}}};
   loop(dt=>{
-    if(!o){gap-=dt;if(gap<=0){const k=Math.random()<.68?(last==='s'?'p':'s'):pick(['s','p']);last=k;o={k,t:0,T:Math.max(.85,2.3-n*.085),c:pick(['#2F6E95','#B5533C','#3C7A57','#7A4B9A']),y:200+pick([-24,0,20])}}repaint();return}
-    o.t+=dt;const g=o.k==='s'?1:-1,q=Math.min(1,o.t/o.T),x=200+g*(262-190*q);S.over=mono(x,o.y,o.c);
-    if(q>=1){if(S.fender===o.k){n++;points(n);buzz(15);S.marks=[say(200,92,'פוף!',GN,20)]}else{life--;S.bang=[200+g*52,o.y];S.marks=[say(200,92,'בום!',RD,20)];buzz(140)}
+    if(!o){gap-=dt;if(gap<=0){const all=n<5?['s','p']:['s','p','e'],k=n===5?'e':Math.random()<.7?pick(all.filter(x=>x!==last)):pick(all);last=k;if(n===5&&S.handles.length<3){S.handles=[...HS,spot('e',200,322,'מאחור')];S.marks=[say(200,92,'ועכשיו גם מאחור!',undefined,18)];touch()}o={k,t:0,T:Math.max(.85,2.3-n*.085),c:pick(['#2F6E95','#B5533C','#3C7A57','#7A4B9A']),y:200+pick([-24,0,20])}}repaint();return}
+    o.t+=dt;const g=o.k==='s'?1:-1,q=Math.min(1,o.t/o.T),x=200+g*(262-190*q);S.over=o.k==='e'?mono(200,516-180*q,o.c):mono(x,o.y,o.c);
+    if(q>=1){if(S.fender===o.k){n++;points(n);buzz(15);S.marks=[say(200,92,'פוף!',GN,20)]}else{life--;S.bang=o.k==='e'?[200,280]:[200+g*52,o.y];S.marks=[say(200,92,'בום!',RD,20)];buzz(140)}
       const hitB=S.bang;o=null;gap=Math.max(.25,.7-n*.02);hearts();touch();repaint();setTimeout(()=>{if(r===run&&S.bang===hitB){S.bang=0;S.over='';repaint()}},380);
       if(life<=0||n>=30){setTimeout(()=>{if(r===run)endGame(s,n>=14?3:n>=7?2:1,n>=30?'30 סירות. אפשר לנוח.':n>=14?`${n} סירות, והדופן כמעט שלמה.`:n>=7?`${n} סירות. השכנים מודים לכם.`:`${one(n,'סירה אחת','סירות')}. זה מהיר, נכון?`,n)},700);return false}
       return}
@@ -1433,23 +1472,171 @@ const LITE={
  boat:()=>({0:()=>{sc({scene:'open',boat:{x:200,y:200,r:0}});cam(200,200,290)},4:0}),
  bay:c=>({0:async()=>{sc({scene:'bay',wind:c.a,boat:{x:200,y:-90,r:0},gear:{zig:1}});cam(200,170,430);await moveBoat({y:84},1300,1);S.dinghy={x:200,y:194,r:0,line:'zig',empty:1};repaint()},6:0}),
  leave:c=>({0:()=>{sc({scene:'bay',wind:c.a,boat:{...HOME},chain:ANCHOR,L:tied()});cam(200,200,400);S.L[c.l].slack=.35;repaint()}}),
- marina:c=>({0:async()=>{sc({scene:'quay',wind:c.a,boat:{x:200,y:-190,r:0},gear:{fs:1,fp:1,ls:'ok',lp:'ok'},marks:[]});cam(200,60,470);await moveBoat({y:-6},1300,1)},1:0,6:0}),
+ marina:c=>({0:async()=>{sc({scene:'quay',wind:c.a,boat:{x:200,y:-190,r:0},gear:{fs:1,fp:1,fe:0,ls:'ok',lp:'ok'},marks:[]});cam(200,60,470);await moveBoat({y:-6},1300,1)},2:0,7:0}),
+ depart:()=>({1:()=>{S.shore=null;S.bang=0;repaint()},4:0,6:async()=>{S.marks=[];S.bang=0;S.gear={fs:1,fp:1};touch();const b={...S.boat};await Promise.all([tween(1300,k=>{S.boat={x:200,y:b.y+(56-b.y)*k,r:0}}),cam(200,60,410,1200)])}}),
  along:()=>({3:()=>{S.al={f:0,a:0};repaint()}}),
  moor:c=>({2:()=>{S.L[c.w]={to:ROCK.quay[c.w]};repaint()},4:()=>{S.mo[c.w]={m:'bow',sl:1.1};S.over='';repaint()},7:0}),
- out:c=>({0:()=>{moScene({wind:c.a})},2:()=>{S.L[c.l]=null;S.marks=[];repaint();touch()}}),
+ out:c=>({1:0,3:()=>{S.L[c.l]=null;S.marks=[];repaint();touch()},5:0}),
 };
 function build(s,c){
   const all=s.make(c),L=level===1&&LITE[s.id]?.(c);if(!L)return withLesson(s,all);let was=[];const out=[];
   all.forEach((b,i)=>{if(i in L){if(L[i])was.push(L[i]);return}
     if(was.length){const w=was,o=b.pre;was=[];b={...b,pre:async()=>{for(const f of w)await f();await o?.()}}}out.push(b)});
   return withLesson(s,out)}
+/* ================= games with a finger. game.move(x, y, 'down' | 'move' | 'up') gets the finger in the picture's own units ================= */
+let onSvg=0;
+const inPic=e=>{const m=svg.getScreenCTM?.();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return[p.x,p.y]};
+for(const[n,ph]of[['pointerdown','down'],['pointermove','move'],['pointerup','up'],['pointercancel','up']])svg.addEventListener(n,e=>{
+  if(!game?.move)return;if(ph==='down'){onSvg=1;try{svg.setPointerCapture(e.pointerId)}catch{}}if(ph==='move'&&!onSvg)return;if(ph==='up')onSvg=0;const p=inPic(e);if(p){e.preventDefault();game.move(p[0],p[1],ph)}});
+const fingers=()=>{onSvg=0;$('scene').classList.add('drag')};
+const near=(p,q,d)=>Math.hypot(p[0]-q[0],p[1]-q[1])<d;
+const ringAt2=(x,y,on,r=20)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="${on?0:.18}" stroke="${on?'#7BE0A0':'#fff'}" stroke-width="3.400" stroke-dasharray="${on?'':'6 5'}"/>`;
+const starsUp=st=>{if(still)return;const e=document.createElement('div');e.className='sup';e.innerHTML=[0,1,2].map(i=>`<b class="${i<st?'on':''}" style="animation-delay:${.15+i*.28}s">★</b>`).join('');$('scene').append(e);for(let i=0;i<st;i++)setTimeout(()=>buzz(18),(150+i*280));setTimeout(()=>e.remove(),2600)};
+
+/* 6. hang the fenders before she touches, the stern too */
+const FPOS={s1:[48,-20],s2:[48,34],p1:[-48,-20],p2:[-48,34],e1:[31,81],e2:[-31,81],b1:[31,-84],b2:[-31,-84]};
+const hungArt=h=>Object.entries(h).map(([k,q])=>{const[x,y]=FPOS[k];return q<=0?'':k[0]==='e'?sfendArt(x,q):`<g transform="translate(${x} ${y}) scale(${q})">${fend(0,0)}</g>`}).join('');
+async function hang(s){
+  const R=[{sc:'quay',T:15,need:['s1','s2','p1','p2','e1','e2'],t:'נכנסים אחורה לרציף. איפה צריך פנדרים?',sub:'נוגעים בכל מקום שיכול לקבל מכה. הסירה כבר בדרך.'},
+    {sc:'along',T:12,need:['s1','s2'],t:'עכשיו נעמדים עם הצד לרציף.',sub:'איזה צד ייגע?'},
+    {sc:'quay',solo:'p',T:12,need:['p1','p2','e1','e2'],t:'שוב אחורה. ויש שכן רק מצד אחד.',sub:'ארבעה פנדרים יספיקו.'}];
+  let miss=0;
+  for(let i=0;i<R.length;i++){
+    run++;const r=run,q=R[i],z=q.sc==='along'?1.5:1,A=q.sc==='along'?{x:84,y:216,r:0}:{x:200,y:40,r:0},B=q.sc==='along'?{...LYING}:{x:200,y:207,r:0},h={};
+    sc({scene:q.sc,big:q.sc==='along'?1:0,solo:q.solo,boat:{...A},gear:{fe:0}});q.sc==='along'?cam(190,200,430):cam(200,165,450);fingers();
+    const at=k=>[S.boat.x+FPOS[k][0]*z,S.boat.y+FPOS[k][1]*z],draw=on=>{S.gear={fe:0,hung:h};S.over=on?Object.keys(FPOS).filter(k=>!h[k]).map(k=>ringAt2(...at(k),0,15)).join(''):'';repaint()};draw(1);
+    gp(q.t,btn('go',i?'תליתי, קדימה!':'מוכנים!','line'),'',q.sub);
+    await new Promise(ok=>{let t=0,fast=0;game={press:id=>{if(id==='go')fast=1},move:(x,y,ph)=>{if(ph!=='down')return;const k=Object.keys(FPOS).map(k=>[Math.hypot(at(k)[0]-x,at(k)[1]-y),k]).sort((a,b)=>a[0]-b[0])[0];if(k[0]>34)return;if(h[k[1]])delete h[k[1]];else{h[k[1]]=.4;buzz(12)}draw(1)}};
+      loop(dt=>{for(const k in h)if(h[k]<1)h[k]=Math.min(1,h[k]+dt*4);t+=dt*(fast?6:1);const m=Math.min(1,t/q.T);S.boat={x:A.x+(B.x-A.x)*m,y:A.y+(B.y-A.y)*m,r:0};S.wash=q.sc==='quay'&&m<.9?1:0;draw(m<.93);if(m>=1){ok();return false}})});
+    if(r!==run)return;game={press(){}};S.wash=0;const bad=q.need.filter(k=>!h[k]),extra=Object.keys(h).filter(k=>!q.need.includes(k));miss+=bad.length;
+    if(bad.length){const k=bad[0];S.bang=at(k);buzz(140);S.marks=[say(200,view[1]+42,'בום!',RD,22)]}else{S.marks=[say(200,view[1]+42,'פוף!',GN,22)];buzz(25)}draw(0);touch();
+    const e=bad.some(k=>k[0]==='e'),line=!bad.length?extra.length?'נגיעה רכה. אפילו נשארו לכם פנדרים מיותרים.':'נגיעה רכה, בדיוק איפה שצריך.':e?'בום! שכחתם פנדר מאחור.':'בום! חסר פנדר בצד.',why=bad.length?e?'נכנסים אחורה, אז הירכתיים מגיעות ראשונות לרציף.':q.sc==='along'?'הצד שפונה לרציף הוא זה שנוגע.':'בצד הזה יש שכן, במרחק נגיעה.':extra.some(k=>k[0]==='b')?'מלפנים יש רק מים. שם לא צריך.':'';
+    await wait(700);if(r!==run)return;
+    if(i<2){gp(line,btn('go','הלאה','sun'),bad.length?'bad':'good',why);await waitBtn();if(r!==run)return}
+    else return endGame(s,!miss?3:miss<=2?2:1,line)}
+}
+
+/* 7. leaving: what is let go first */
+async function letgo(s){
+  let bad=0;const first=pick(['s','p']);
+  for(let i=0;i<3;i++){
+    run++;const r=run,w=i%2?other(first):first,l=other(w),anc=i===2,a=w==='s'?pick([50,75]):pick([310,285]),g=w==='s'?1:-1;
+    sc({scene:'quay',wind:a,boat:{...QUAY},gear:{fs:1,fp:1},shore:{c:1,g:1},L:sternTied(),...(anc?{chain:[200,-60]}:{mo:moAll({m:'bow',sl:0})})});cam(200,150,420);fingers();
+    const left=new Set(['cab','gang','l','w','bow']),pos={cab:[150,300],gang:[212,308],l:l==='s'?[258,300]:[142,300],w:w==='s'?[258,300]:[142,300],bow:[200,anc?60:66]};
+    if(l==='p')pos.cab=[172,268];else pos.cab=[166,300];if(w==='p')pos.w=[128,296];else pos.w=[268,296];if(l==='p')pos.l=[128,296];else pos.l=[268,296];
+    const need=()=>left.has('cab')||left.has('gang')?['cab','gang'].filter(k=>left.has(k)):left.has('l')?['l']:left.has('w')?['w']:['bow'];
+    const TX=anc?'העוגן':'המורינגים',draw=()=>{S.over=[...left].map(k=>ringAt2(...pos[k],0,21)).join('');repaint()};draw();
+    gp(['יוצאים! במה נוגעים קודם?','מרינה אחרת, ורוח אחרת.','ועכשיו עם עוגן.'][i],'','',i?'מי יוצא ראשון?':'משחררים אחד אחד, בסדר הנכון. עין על הדגל.');
+    await new Promise(ok=>{let busy=0;game={press(){},move:async(x,y,ph)=>{if(ph!=='down'||busy)return;const k=[...left].map(k=>[Math.hypot(pos[k][0]-x,pos[k][1]-y),k]).sort((p,q)=>p[0]-q[0])[0];if(!k||k[0]>40)return;busy=1;const id=k[1],good=need().includes(id),B={...S.boat};S.marks=[];S.bang=0;touch();
+      if(good){buzz(15);left.delete(id);S.over='';
+        if(id==='cab'){await tween(500,q=>{S.shore={...S.shore,c:1-q}});gp('״כבל בפנים!״','','good')}
+        if(id==='gang'){await tween(500,q=>{S.shore={...S.shore,g:1-q}});gp('״כבש בפנים!״','','good')}
+        if(id==='l'){const to=ROCK.quay[l];await tween(500,q=>{S.L[l]={to:mix(to,cleat(S.boat,l),q),slack:1-q}});S.L[l]=null;repaint();gp(`״${SIDE[l]} חופשי!״`,'','good','החבל הרפוי יוצא קודם.')}
+        if(id==='w'){const to=ROCK.quay[w];await tween(400,q=>{S.L[w]={to:mix(to,cleat(S.boat,w),q),slack:1-q}});S.L[w]=null;await tween(1300,q=>{S.boat={x:200,y:B.y-52*q,r:0};if(!anc)S.mo=moAll({m:'bow',sl:.5*q})});pos.bow=[200,anc?20:40];gp('״ירכתיים חופשי!״','','good','והסירה זזה לבד קדימה.')}
+        if(id==='bow'){if(anc){await tween(1200,q=>{S.boat={x:200,y:B.y+(10-B.y)*q,r:0}});S.chain=null}else{const f={s:bowCleat(S.boat,'s'),p:bowCleat(S.boat,'p')};await tween(1500,q=>{for(const j of'sp')S.mo[j]={m:'sink',k:q,from:f[j]}});S.mo=moAll({m:'low'})}gp(anc?'״עוגן למעלה!״':'המורינג שקע. ״חופשי!״','','good');S.wash=1;await tween(1300,q=>{const y=anc?10:B.y;S.boat={x:200,y:y-330*q*q,r:0}});S.wash=0}
+        if(r!==run)return;busy=0;if(!left.size)return ok();draw()}
+      else{bad++;buzz(120);
+        const why={cab:'',gang:'',l:'הכבל והכבש עוד מחברים אותנו לרציף.',w:left.has('cab')||left.has('gang')?'הכבל והכבש עוד מחברים אותנו לרציף.':'הרוח באה מהצד הזה. החבל הזה מחזיק אותנו, ולכן הוא אחרון.',bow:`${TX} מחזיקים אותנו רחוק מהרציף. קודם מאחור.`}[id].replace('העוגן מחזיקים','העוגן מחזיק');
+        if(id==='bow'){await tween(600,q=>{S.boat={...B,y:B.y+7*q}});S.bang=[200+g*31,292]}else{const d=id==='w'&&!left.has('cab')&&!left.has('gang')?-g*9:0;await tween(600,q=>{S.boat=d?swing(B,200,anc?-60:40,-d*q):{...B,y:B.y-10*q}});if(d)S.bang=[200-g*64,200]}
+        repaint();gp('רגע, זה עוד מחזיק!','','bad',why);await wait(700);if(r!==run)return;const C={...S.boat};await tween(500,q=>{S.boat={x:C.x+(B.x-C.x)*q,y:C.y+(B.y-C.y)*q,r:C.r*(1-q)}});S.bang=0;busy=0;draw()}}}});
+    if(r!==run)return;await wait(300);if(r!==run)return}
+  endGame(s,!bad?3:bad<=2?2:1,!bad?'שלוש יציאות נקיות. הסקיפר מחפש מה לעשות.':bad<=2?'יצאתם יפה. עוד סיבוב, וזה יושב.':'יצאנו, והרציף כמעט שלם. עוד פעם?')
+}
+
+/* 8. the mooring line: catch it, walk it to the bow, pull */
+async function hook(s){
+  let slips=0;const f0=pick(['s','p']);
+  for(let i=0;i<2;i++){
+    run++;const r=run,w=i?other(f0):f0,g=w==='s'?1:-1,man0=[200+g*30,262];
+    moScene({wind:w==='s'?60:300,mo:moAll({m:'low'}),L:{[w]:{to:ROCK.quay[w]}}});cam(200+g*36,205,300);fingers();
+    const pole=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=[(b[0]-a[0])/d,(b[1]-a[1])/d];return`<path d="M${a}L${b}" stroke="#02303f" stroke-width="6" opacity=".25" transform="translate(5 6)"/><path d="M${a}L${b}" stroke="#E9EDF0" stroke-width="4.600" stroke-linecap="round"/><path d="M${b}l${-u[1]*7} ${u[0]*7}M${b}l${u[0]*6} ${u[1]*6}" stroke="#F2701D" stroke-width="5" stroke-linecap="round"/>`};
+    /* catch */
+    let tip=[200+g*58,190],t=0,on=0;const lp=()=>[200+g*(72+9*Math.sin(t*1.5)),240+26*Math.cos(t*1.1)];
+    gp(i?'ועכשיו מהצד השני.':'החבל הדק צף. דגים אותו!','','','גוררים את המקל אל החבל, ומחזיקים רגע.');
+    await new Promise(ok=>{game={press(){},move:(x,y)=>{const d=Math.hypot(x-man0[0],y-man0[1]),m=Math.min(1,96/d);tip=[man0[0]+(x-man0[0])*m,man0[1]+(y-man0[1])*m]}};
+      loop(dt=>{t+=dt;const p=lp(),hit=near(tip,p,17);on=hit?on+dt:Math.max(0,on-dt*2);S.mo[w]={m:'up',to:p};S.over=man(...man0,'#8A4FD0')+pole(man0,tip)+`<circle cx="${p[0]}" cy="${p[1]}" r="${19-on*14}" fill="none" stroke="${hit?'#7BE0A0':'#FFD23C'}" stroke-width="4"/>`;repaint();if(on>.55){ok();return false}})});
+    if(r!==run)return;buzz(30);S.marks=[say(200,120,'תפסתם!',GN)];touch();setTimeout(()=>{if(r===run&&!cut){S.marks=[];touch()}},900);
+    /* walk it forward, outside everything */
+    const A=[200+g*62,262],Z=[200+g*50,146];let k=0,hold=0,cut=0;gp('יד אחרי יד, עד החרטום.','','','גוררים את החבל קדימה, מחוץ למעקה ולפנדרים.');
+    const put=()=>{const p=mix(A,Z,k);S.mo[w]={m:'up',to:p};S.over=`<path d="M${A}L${Z}" stroke="#fff" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" opacity=".8"/>`+man(200+g*31,Math.max(156,p[1]+2),'#8A4FD0')+`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="#FFD23C" fill-opacity=".35" stroke="#FFD23C" stroke-width="4"/>`+(cut?`<path d="M${p}L${200+g*16} ${p[1]-10}" stroke="#C8301F" stroke-width="5" stroke-linecap="round"/>`:'');repaint()};
+    const fromTip=lp();await tween(350,q=>{S.mo[w]={m:'up',to:mix(fromTip,A,q)};S.over=man(...man0,'#8A4FD0')});put();
+    await new Promise(ok=>{game={press(){},move:(x,y,ph)=>{const p=mix(A,Z,k);if(ph==='down')hold=near([x,y],p,46)?1:0;if(ph==='up'){hold=0;return}if(!hold)return;
+        if((x-200)*g<34){if(!cut){cut=1;slips++;buzz(90);S.marks=[say(200,120,'נתפס במעקה!',RD,16)];touch();put()}return}if(cut){cut=0;S.marks=[];touch()}
+        const q=Math.max(0,Math.min(1,(A[1]-y)/(A[1]-Z[1])));if(q>k)k=Math.min(q,k+.07);put();if(k>=.985)ok()}}});
+    if(r!==run)return;game={press(){}};S.marks=[];touch();buzz(20);
+    /* the thick one: three pulls towards you */
+    let sl=1.2,y0=null,n=0;gp('הנה החבל העבה. מושכים!','','','מחליקים את האצבע למטה, שלוש פעמים.');
+    const pull=()=>{S.mo[w]={m:'bow',sl:Math.max(0,sl)};S.boat={x:200,y:212-6*(1.2-sl)/1.2,r:0};S.over=man(200+g*27,158,'#8A4FD0')+`<g opacity=".85" stroke="#FFD23C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M${200+g*84} 120V190M${200+g*84-12} 176L${200+g*84} 192L${200+g*84+12} 176"/></g>`;repaint()};pull();
+    await new Promise(ok=>{let base=0;game={press(){},move:(x,y,ph)=>{if(ph==='down'){y0=y;base=sl}else if(ph==='move'&&y0!=null){sl=Math.max(1.2-(n+1)*.4,base-Math.max(0,y-y0)/70*.4);pull()}else if(ph==='up'&&y0!=null){if(sl<=1.2-(n+1)*.4+.12){n++;sl=1.2-n*.4;buzz(25);pull()}y0=null;if(n>=3)ok()}}}});
+    if(r!==run)return;game={press(){}};S.over=man(200+g*27,158,'#8A4FD0');S.marks=[say(200,110,'״חרטום קשור!״',GN)];repaint();touch();buzz(30);await wait(900);if(r!==run)return}
+  endGame(s,!slips?3:slips<=2?2:1,!slips?'חלק לגמרי. עובד המרינה מרים אגודל.':slips<=2?'החרטום קשור, והחבל כמעט לא נתפס.':'בסוף הוא הגיע. בפעם הבאה מעבירים אותו רחוק יותר מהמעקה.')
+}
+
+/* 9. the bowline, with a finger. pieces along the rope: [points, layer, stage]. layer 0 goes under the standing part */
+const spl=(P,n=9)=>{const o=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],d=P[i+2]||c;for(let j=0;j<n;j++){const t=j/n,u=t*t,v=u*t;o.push([0,1].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*u+(3*b[q]-a[q]-3*c[q]+d[q])*v)))}}o.push(P[P.length-1]);return o};
+const BOWL=(()=>{const C=[200,150],R=52,arc=[...Array(37)].map((_,i)=>{const a=(-90-i*10)*D;return[C[0]+R*Math.cos(a),C[1]+R*Math.sin(a)]});
+  /* one smooth line, cut where it goes over or under */
+  const P=[[200,98],[150,104],[106,150],[88,232],[112,330],[200,372],[284,336],[304,274],[282,222],[244,196],[216,160],[218,124],[228,88],[232,54],[222,28],[200,18],[178,28],[168,56],[172,92],[182,130],[188,166],[184,214],[172,262]],L=spl(P),cut=(a,b)=>L.slice(a*9,b*9+1);
+  return[{p:arc,z:1,s:0},{p:cut(0,7),z:2,s:1},{p:cut(7,10),z:0,s:2},{p:cut(10,13),z:3,s:2},{p:cut(13,17),z:0,s:3},{p:cut(17,20),z:3,s:4},{p:cut(20,22),z:0,s:4}]})();
+const BPTS=BOWL.flatMap((q,i)=>q.p.map(p=>({p,i})));
+const tube=(P,w=16)=>{if(P.length<2)return'';const d='M'+P.map(p=>p.map(v=>v.toFixed(1))).join('L');return`<path d="${d}" fill="none" stroke="#02303f" stroke-width="${w+3}" opacity=".16" transform="translate(4 6)"/><path d="${d}" fill="none" stroke="#7A5200" stroke-width="${w+3}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#FFCF3F" stroke-width="${w-1}" stroke-linejoin="round" stroke-linecap="square"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 9" opacity=".55"/>`};
+/* n = how far the end has gone, tight 0..1 */
+function bowlArt(n,guide,tight=0){
+  const T=p=>{if(!tight)return p;const f=Math.max(0,Math.min(1,(300-p[1])/90))*tight;return[p[0]+(200+(p[0]-200)*.6-p[0])*f,p[1]+(128+(p[1]-128)*.68-p[1])*f]};
+  const lay=[[],[],[],[]];let c=0;for(const q of BOWL){const k=Math.min(q.p.length,Math.max(0,n-c));if(k>1){const next=BOWL[BOWL.indexOf(q)+1],over=k===q.p.length&&n>c+k?next.p.slice(1,3):[];lay[q.z].push(tube([...q.p.slice(0,k),...over].map(T)))}c+=q.p.length}
+  const end=T(BPTS[Math.min(BPTS.length-1,Math.max(0,n-1))].p),stand=tube([[200,-60],[200,60],[200,100]].map(T));
+  const post=`<circle cx="208" cy="318" r="33" fill="#02303f" opacity=".25" transform="translate(7 9)"/><circle cx="208" cy="318" r="33" fill="#8C6B40" stroke="#5B4322" stroke-width="3"/><circle cx="208" cy="318" r="23" fill="none" stroke="#B9976A" stroke-width="3"/><circle cx="208" cy="318" r="12" fill="none" stroke="#B9976A" stroke-width="3"/>`;
+  return big('#F4F0E4')+`<path d="M-2000 40H2400M-2000 150H2400M-2000 260H2400M-2000 370H2400" stroke="#D8CDB2" stroke-width="4"/>`+post+lay[0].join('')+stand+lay[1].join('')+lay[2].join('')+lay[3].join('')
+   +(guide?`<path d="M${BPTS.slice(Math.max(0,n-1),guide).map(q=>q.p.map(v=>v.toFixed(1))).join('L')}" fill="none" stroke="#C8301F" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round" opacity=".8"/>`:'')+(tight?'':`<circle cx="${end[0]}" cy="${end[1]}" r="13" fill="#C8301F" stroke="#fff" stroke-width="4"/>`)}
+const showPic=()=>{$('ly0').innerHTML=lit(S.pic)+sun};
+async function bowl(s){
+  const say5=['עושים לולאה קטנה. זאת הבאר.','ומסביב לעמוד.','הארנב יוצא מהבאר...','מסביב לעץ, מאחור...','...וחוזר לתוך הבאר.'];let slips=0;
+  const ends=say5.map((_,k)=>{let c=0;BOWL.forEach(q=>{if(q.s<=k)c+=q.p.length});return c});
+  for(let i=0;i<2;i++){
+    run++;const r=run;let n=2,st=0,hold=0,off=0;sc({scene:'pic',pic:bowlArt(n,ends[0])});cam(200,186,440);fingers();
+    const show2=()=>{S.pic=bowlArt(n,i?0:ends[st]);showPic()};
+    const tell=()=>gp(say5[st],'','',st===0?i?'שוב, הפעם בלי הקו. גוררים את הקצה האדום.':'קשר הצלה: גוררים את הקצה האדום לאורך הקו.':'');tell();show2();
+    await new Promise(ok=>{game={press(){},move:(x,y,ph)=>{const e=BPTS[n-1].p;if(ph==='down'){hold=near([x,y],e,52)?1:0;return}if(ph==='up'){hold=0;return}if(!hold)return;
+        let best=n,d=1e9;for(let j=n-1;j<Math.min(ends[st],n+9);j++){const q=Math.hypot(BPTS[j].p[0]-x,BPTS[j].p[1]-y);if(q<d){d=q;best=j+1}}
+        if(d>62){if(!off){off=1;hold=0;slips++;buzz(80);S.marks=[say(200,view[1]+34,'ברח מהיד. תופסים שוב את הקצה',RD,15)];touch()}return}
+        if(off){off=0;S.marks=[];touch()}
+        if(best>n){n=best;show2()}if(n>=ends[st]-1){n=ends[st];buzz(18);if(st===4){show2();return ok()}st++;tell();show2()}}}});
+    if(r!==run)return;S.marks=[];touch();
+    let y0=null,q0=0,k=0;gp('ועכשיו מותחים!','','','מחליקים את האצבע למעלה.');
+    await new Promise(ok=>{game={press(){},move:(x,y,ph)=>{if(ph==='down'){y0=y;q0=k}else if(ph==='move'&&y0!=null){k=Math.max(k,Math.min(1,q0+Math.max(0,y0-y)/110));S.pic=bowlArt(BPTS.length,0,k||.01);showPic();if(k>=1)ok()}else y0=null}}});
+    if(r!==run)return;game={press(){}};buzz(35);S.marks=[say(200,view[1]+40,'״קשור!״',GN,24)];touch();await wait(1100);if(r!==run)return;
+    if(!i){gp('קשר הצלה! הוא לא מחליק, ותמיד נפתח.',btn('go','ועכשיו בלי הקו','sun'),'good','הלולאה לא נסגרת גם כשמושכים חזק. ככה תופסים עמוד או טבעת ברציף.');await waitBtn();if(r!==run)return}}
+  endGame(s,slips<=1?3:slips<=4?2:1,slips<=1?'קשר הצלה, מהראש. עכשיו נסו עם חבל אמיתי.':slips<=4?'הקשר מחזיק. עוד פעם, והידיים יזכרו לבד.':'הארנב קצת הלך לאיבוד, אבל מצא את הבאר.')
+}
+
+/* 10. keep pointing at him, whatever the boat does */
+async function mob(s){
+  sc({scene:'open',k:.8,boat:{x:200,y:200,r:0},over:swimmer(290,110)});cam(200,200,420);fingers();
+  gp('אדם בים! היד שלכם מצביעה עליו.',btn('go','מתחילים','sun'),'','שמים אצבע על המים ומכוונים אליו. הסירה מסתובבת והגלים מסתירים, ואתם לא מאבדים אותו.');await waitBtn();
+  run++;fingers();const r=run,T=20;let t=0,good=0,a=-40,v=20,rad=140,aim=null,flip=2.2,hid=0,wv=1.6;const wave=(x,y,o)=>`<path d="M${x-52} ${y+6}q13-20 26 0t26 0 26 0 26 0" fill="none" stroke="#E4FBF5" stroke-width="9" stroke-linecap="round" opacity="${o}"/><path d="M${x-44} ${y+20}q11-14 22 0t22 0 22 0 22 0" fill="none" stroke="#7FDCC8" stroke-width="7" stroke-linecap="round" opacity="${o*.8}"/>`;
+  gp('לא מורידים ממנו את העיניים!','','','הסירה כבר חוזרת אליו.');
+  await new Promise(ok=>{game={press(){},move:(x,y,ph)=>{if(ph==='up')aim=null;else if(Math.hypot(x-200,y-200)>18)aim=Math.atan2(y-200,x-200)/D}};
+    loop(dt=>{t+=dt;flip-=dt;if(flip<=0){v=(Math.random()<.55?-1:1)*Math.sign(v)*(22+Math.random()*26+t*1.1);flip=1.4+Math.random()*1.8}a+=v*dt;rad+=(150-t*3.2-rad)*dt;wv-=dt;if(wv<=0){hid=hid>0?0:.9+Math.random()*.7;wv=hid?hid:1.3+Math.random()*1.4}
+      const p=[200+Math.cos(a*D)*rad,200+Math.sin(a*D)*rad],d=aim==null?180:Math.abs(((aim-a)%360+540)%360-180),on=d<13;if(on)good+=dt;S.boat={x:200,y:200,r:a*.6+90};bar(1-t/T);
+      const q=aim==null?null:[200+Math.cos(aim*D)*196,200+Math.sin(aim*D)*196],q0=aim==null?null:[200+Math.cos(aim*D)*70,200+Math.sin(aim*D)*70];
+      S.over=(q?`<path d="M${q0}L${q}" stroke="${on?'#7BE0A0':'#FFD23C'}" stroke-width="${on?9:6}" stroke-linecap="round" stroke-dasharray="${on?'':'10 9'}" opacity=".9"/>`:'')+`<g opacity="${hid?.16:1}">${swimmer(...p)}</g>`+(hid?wave(p[0],p[1],.95):'')+(on?`<circle cx="${p[0]}" cy="${p[1]}" r="27" fill="none" stroke="#7BE0A0" stroke-width="4"/>`:'');
+      S.marks=aim==null&&t>.8?[say(200,view[1]+40,'איפה הוא? אצבע על המים!',RD,16)]:[];touch();repaint();if(t>=T){ok();return false}})});
+  if(r!==run)return;game={press(){}};$('clock').hidden=true;S.marks=[];const p=[200+Math.cos(a*D)*rad,200+Math.sin(a*D)*rad],e=[200+Math.cos(a*D)*88,200+Math.sin(a*D)*88];await tween(700,k=>{S.over=ringAt(...mix([200,200],p,k))+swimmer(...p)});await tween(900,k=>{const m=mix(p,e,k);S.over=thin(`M200 200L${m}`)+ringAt(...m)+swimmer(...m)});S.marks=[say(200,view[1]+40,'״יש אותו!״',GN,22)];touch();await wait(800);if(r!==run)return;
+  const pc=Math.round(good/T*100);endGame(s,pc>=70?3:pc>=40?2:1,pc>=70?'לא איבדתם אותו לרגע. ככה מצילים.':pc>=40?'רוב הזמן ידעתם איפה הוא. עוד קצת.':'קשה, נכון? לכן מישהו אחד רק מצביע.',pc)
+}
+MORE.push({id:'hang',tp:'marina',play:1,n:'תולים פנדרים',g:'לפני שהסירה נוגעת',start:hang},{id:'letgo',tp:'marina',play:1,n:'משחררים ויוצאים',g:'מה יוצא ראשון?',start:letgo},{id:'hook',tp:'marina',play:1,n:'דגים את המורינג',g:'תופסים, הולכים, מושכים',start:hook},{id:'bowl',tp:'safe',play:1,n:'קשר הצלה',g:'עם האצבע',start:bowl},{id:'mob',tp:'safe',play:1,n:'מצביעים עליו',g:'אדם בים, ולא מאבדים אותו',start:mob,unit:v=>`${v}% מהזמן`});
+/* all of them in one place */
+const GDESC={rocks:'לאיזה סלע?',orders:'כמה תספיקו?',fendit:'סירות מכל הכיוונים',stopit:'אין בלמים',throwit:'מכוונים ומחכים'};
+function gamesMenu(){
+  toMenu();topic=null;head('משחקונים','כל אחד פחות מדקה וחצי. בלי שיעור, מתי שבא לכם.','sm');
+  $('menu').innerHTML=STOPS.filter(s=>s.play).map(s=>`<button class="tp gm" data-st="${s.id}">${s.n}<small>${trip[s.id]?`<span>${'★'.repeat(+trip[s.id])}</span>${rec(s.id)!=null&&s.unit?' '+s.unit(rec(s.id)):''}`:s.g||GDESC[s.id]||''}</small></button>`).join('')+`<button class="back" data-go="map">חזרה למפה</button>`}
 STOPS.push(...MORE);
 /* the map, in parts: name, stops in order */
-const PARTS=[['על הסירה',['boat','orders']],['במפרץ',['bay','rocks','fendit','swim','leave']],['במרינה',['marina','stopit','throwit','along','moor','out']],['האתגר',['full']],['רוצים עוד?',['safe','help','knot','dink','sail','deck','night','life']]];
+const PARTS=[['על הסירה',['boat','orders']],['במפרץ',['bay','rocks','fendit','swim','mob','leave']],['במרינה',['marina','hang','stopit','throwit','depart','along','moor','hook','out','letgo']],['האתגר',['full']],['רוצים עוד?',['safe','help','knot','bowl','dink','sail','deck','night','life']]];
 /* the way itself ends with the whole manoeuvre; the rest is for whoever wants more */
 const isMore=s=>PARTS[4][1].includes(s.id);
 /* one line that makes you want the next one */
-const HOOK={rocks:'שבע שניות להציל סירה.',boat:'קודם כל, איפה פה ימין?',orders:'הסקיפר צועק. כמה תספיקו בחצי דקה?',fendit:'סירות נסחפות אליכם, ויש לכם פנדר אחד.',stopit:'אין לסירה בלמים. כמה קרוב תעזו?',throwit:'חמש זריקות, ורציף שלם מסתכל.',bay:'הרוח דוחפת אתכם אל הסלעים. איזה חבל קודם?',swim:'המים מושלמים. מה עושים רגע לפני שקופצים?',leave:'לצאת זה כמעט כמו להיכנס, רק הפוך.',marina:'צפוף, יש קהל על הרציף, ומישהו צועק ״זרוק!״',along:'סירה של כמה טונות, ואין לה בלמים.',moor:'מישהו מושיט לכם חבל רטוב. לאן איתו?',out:'הסירה תצא מהרציף לבד, בלי מנוע. איך?',full:'כל מה שלמדתם, בכניסה אחת רצופה.',safe:'יש ריח גז במטבח. במה לא נוגעים?',help:'כפתור אדום אחד. מתי לוחצים עליו?',knot:'קשר אחד קטן, והוא מחזיק סירה שלמה.',dink:'הסירה הקטנה שתמיד מפילה מישהו למים.',sail:'הרגע שבו מכבים מנוע, ופתאום שקט.',deck:'איך מגיעים לחרטום בלי להירטב?',night:'שלוש בלילה, ורעש מוזר.',life:'מקלחת, שירותים, ומי שהשתתק פתאום.'};
+const HOOK={rocks:'שבע שניות להציל סירה.',boat:'קודם כל, איפה פה ימין?',orders:'הסקיפר צועק. כמה תספיקו בחצי דקה?',fendit:'סירות נסחפות אליכם, ויש לכם פנדר אחד.',stopit:'אין לסירה בלמים. כמה קרוב תעזו?',throwit:'חמש זריקות, ורציף שלם מסתכל.',bay:'הרוח דוחפת אתכם אל הסלעים. איזה חבל קודם?',swim:'המים מושלמים. מה עושים רגע לפני שקופצים?',leave:'לצאת זה כמעט כמו להיכנס, רק הפוך.',marina:'צפוף, יש קהל על הרציף, ומישהו צועק ״זרוק!״',along:'סירה של כמה טונות, ואין לה בלמים.',moor:'מישהו מושיט לכם חבל רטוב. לאן איתו?',out:'הסירה תצא מהרציף לבד, בלי מנוע. איך?',depart:'לצאת בלי לקחת איתנו את הרציף.',full:'כל מה שלמדתם, בכניסה אחת רצופה.',safe:'יש ריח גז במטבח. במה לא נוגעים?',help:'כפתור אדום אחד. מתי לוחצים עליו?',knot:'קשר אחד קטן, והוא מחזיק סירה שלמה.',dink:'הסירה הקטנה שתמיד מפילה מישהו למים.',sail:'הרגע שבו מכבים מנוע, ופתאום שקט.',deck:'איך מגיעים לחרטום בלי להירטב?',night:'שלוש בלילה, ורעש מוזר.',life:'מקלחת, שירותים, ומי שהשתתק פתאום.'};
 {const o=PARTS.flatMap(p=>p[1]);STOPS.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 /* similar questions: another place, another side, other words. each call builds a fresh one */
 let springTurn=false;
@@ -1597,6 +1784,27 @@ const OWNPIC=[
  ['שוחה ליד הדינגי',()=>{sc({scene:'open',over:DINB()+manB(200,262,'#E8542B')+manB(200,150,'#F7C948')+swimmer(318,170)});cam(210,200,400)}],
  ['לולאה סביב סלע',()=>{sc({scene:'bay',boat:{...HOME},chain:ANCHOR,L:{s:{to:ROCK.bay.s}}});cam(270,240,240)}],
 ];
+/* stern fenders, and leaving a marina */
+const sfendP=()=>{sc({scene:'quay',boat:{...QUAY,y:208},chain:[200,-60],gear:{fs:1,fp:1,ls:'ok',lp:'ok'}});cam(200,250,250)}, shoreP=()=>{sc({scene:'quay',boat:{...QUAY},chain:[200,-60],gear:{fs:1,fp:1},L:{s:{to:ROCK.quay.s},p:{to:ROCK.quay.p}},shore:{c:1,g:1}});cam(200,240,280)}, crossP=()=>{sc({scene:'quay',boat:{x:200,y:56,r:0},chain:[200,-60],gear:{fs:1,fp:1},under:crossArt});cam(200,60,400)}, stowP=()=>{sc({scene:'open',big:1,boat:{x:200,y:190,r:0},gear:{fs:1,fp:1,ls:'ok',lp:'ok'},under:wake});cam(200,200,420)};
+Object.assign(WORDS,{
+ sfend:[sfendP,Q('קשורים עם הירכתיים לרציף. למה צריך פנדר גם מאחור?','גל דוחף אותנו אל האבן','לא צריך, החבלים עוצרים אותנו','נכון. הוא סופג את המכה.','חבל עוצר רק כשהוא נמתח. כשנדחפים אחורה הוא מתרופף.','כל סירה שעוברת עושה גל, והגל מזיז אותנו אל הרציף. הפנדר הוא מה שנמצא ביניהם.'),
+  Q('הרציף נמוך מהסיפון. באיזה גובה הפנדר שמאחור?','מול שפת הרציף','מול המעקה','נכון. שם הסירה תיגע.','שם אין רציף, והפנדר סתם תלוי.','מסתכלים על הרציף לפני שנכנסים, ומאריכים או מקצרים את החבל של הפנדר.'),
+  Q('הרציף גבוה מהרגיל. מה עושים עם הפנדר שמאחור?','מרימים אותו לגובה השפה','משאירים אותו קרוב למים','נכון. הוא צריך להיות במקום שבו ניגע.','הירכתיים ייגעו בשפה, מעל הפנדר.','כל רציף בגובה אחר. את הפנדר מתאימים לרציף, ולא לסירה.'),
+  Q('יש פנדר אחד שלא קשור. מי מחזיק אותו?','מי שעומד מאחור ורואה את הרציף','הסקיפר, ליד ההגה','נכון. הוא רואה איפה עומדים לגעת.','הידיים שלו על ההגה ועל הגז.','פנדר אחד תמיד נשאר ביד. שמים אותו בדיוק במקום שבו הסירה עומדת לגעת.'),
+  Q('מתי מוציאים את הכבש אל הרציף?','כשקשורים, והפנדרים במקום','עוד בזמן שנסוגים','נכון. קודם עומדים, ואחר כך גשר.','הסירה עוד זזה, והכבש יפגע ברציף.','הכבש הוא הגשר הקטן לרציף. מוציאים אותו רק כשהסירה כבר לא מתקרבת, ומרימים אותו מעט מעל האבן.')],
+ shore:[shoreP,Q('הכבש עוד על הרציף, והסקיפר מתניע.','״רגע, הכבש בחוץ!״','הוא בטח רואה אותו','נכון. מההגה כמעט לא רואים אותו.','הוא מסתכל קדימה, על העוגן.','כל מה שמחבר אותנו לרציף צריך להיות בפנים לפני שזזים. מי שרואה, אומר.'),
+  Q('ניתקתם את כבל החשמל. ועכשיו?','מגלגלים אותו ואומרים ״כבל בפנים״','משאירים על הרציף עד שנחזור','נכון. עכשיו הסקיפר יודע.','הסירה יוצאת, והכבל נשאר מאחור.','את הכבל מנתקים קודם בצד של הרציף, אחרי שהסקיפר כיבה את החשמל, ואז מביאים את כולו לסירה.'),
+  Q('חבר עוד יושב בבית קפה על הרציף, וכולם כבר בעמדות.','סופרים את כולם לפני שמכניסים כבש','מכניסים כבש, הוא יקפוץ','נכון. קודם כולם על הסירה.','קפיצה לסירה שזזה נגמרת במים.','לפני שיוצאים סופרים אנשים בקול. הכבש נכנס אחרי האחרון.')],
+ posts:[inQuay,Q('אתם בעמדה, והחבל שלכם מסובך.','״לא מוכן!״, בקול','שותקים וממהרים','נכון. דקה של המתנה לא עולה כלום.','הסקיפר חושב שאתם מוכנים, ומשחרר.','״מוכן״ אומרים רק כשבאמת מוכנים. עד אז הסקיפר מחכה.'),
+  Q('מי מחליט מתי משחררים חבל?','הסקיפר, לפי השם של החבל','מי שהחבל אצלו ביד','נכון. ״לשחרר ימין!״, ואז משחררים.','הוא לא יודע מה קורה בחרטום.','הסקיפר רואה את הרוח ומרגיש את המנוע. מחכים למילה, ועונים ״ימין חופשי״.')],
+ cross:[crossP,Q('מרימים עוגן, והכננת פתאום מתאמצת.','עוצרים, ואומרים לסקיפר','לוחצים עוד קצת','נכון. אולי יש עלינו שרשרת אחרת.','הכננת מתחממת ונעצרת, או שהעוגן של השכן עולה.','כננת שמתאמצת אומרת שמשהו תפוס. עוצרים ומסתכלים למטה.'),
+  Q('השכן צועק שהעוגן שלו זז.','״עצור כננת!״, ומודיעים לסקיפר','מרימים מהר ומשחררים אחר כך','נכון. קודם מפסיקים למשוך.','ככל שמושכים יותר, העוגן שלו מחזיק פחות.','כנראה שהשרשרת שלו מונחת על שלנו. מורידים קצת, והסקיפר משחרר אותה.'),
+  Q('למה יוצאים מהמרינה ישר, ולא מסתובבים מיד?','יש שרשראות וחבלים של שכנים במים','ככה זה נראה יפה יותר','נכון. הם נמתחים קדימה, משני הצדדים.','יפה, אבל זו לא הסיבה.','לכל סירה ברציף יש עוגן או מורינג לפניה. יוצאים ישר עד שעוברים את כולם.')],
+ stowq:[stowP,Q('הסירה כבר מפליגה, ופנדר אחד עוד תלוי בחוץ.','אומרים לסקיפר, והוא מאט','מתכופפים החוצה ומושכים','נכון. בלי ריצות ובלי להתכופף.','גל אחד, ואתם במים ביחד עם הפנדר.','כשמאטים הכול קל. יד אחת מחזיקה בסירה, והשנייה מרימה.'),
+  Q('סיימתם עם החבלים. איפה הם גרים?','מגולגלים, במקום הקבוע שלהם','על הסיפון, שיהיו מוכנים','נכון. ובערב יודעים איפה למצוא.','הם נכנסים בין הרגליים, או נופלים למים.','לכל חבל ולכל פנדר יש מקום קבוע. ככה גם רואים אם משהו חסר.'),
+  Q('ספרתם שבעה פנדרים, ובבוקר היו שמונה.','אומרים לסקיפר מיד','מחפשים אותו בערב','נכון. אולי הוא צף ממש מאחורינו.','עד הערב הוא כבר רחוק.','פנדר שצף הוא מכשול לסירות אחרות, וגם תרגיל אדם בים מצוין.')],
+});
+
 for(const k in WORDS){const[pic,...q]=WORDS[k];let last=null;TWINS[k]=()=>{last=pick(q.filter(x=>x!==last));return{...last,pre:async()=>{((OWNPIC.find(o=>last.t.includes(o[0]))||[])[1]||pic)();await wait(300)}}}}
 
 /* ================= game ================= */
@@ -1692,7 +1900,7 @@ const nextLv=id=>{const d=doneLv(id);return level<3&&d>=level?level+1:0};
 function arrive(){
   if(stop.full)return fullEnd();
   run++;trip[stop.id]=1;visits[stop.id]=(visits[stop.id]||0)+1;S.handles=[];touch();tk=null;$('clock').hidden=true;
-  const id=stop.id,first=level===1;bank(id,level,sum,()=>{const nx=nextStop(),up=nextLv(id),st=starsOf(),g=STOPS.find(s=>s.play&&!trip[s.id]&&isOpen(s)),B=[...(first&&g?[btn('play-'+g.id,`משחק: ${g.n}`,'line')]:[]),...(poolOf(id).length?[btn('pr-'+id,'שאלות לתרגול','line')]:[]),...(up&&!first?[btn('lv-'+up,'עוד סיבוב','line')]:[])].slice(0,2);
+  const id=stop.id,first=level===1;bank(id,level,sum,()=>{const nx=nextStop(),up=nextLv(id),st=starsOf(),g=STOPS.find(s=>s.play&&!trip[s.id]&&AFTER[s.id]===id),B=[...(first&&g?[btn('play-'+g.id,`משחקון: ${g.n}`,'line')]:[]),...(poolOf(id).length?[btn('pr-'+id,'שאלות לתרגול','line')]:[]),...(up&&!first?[btn('lv-'+up,'עוד סיבוב','line')]:[])].slice(0,2);
     panel(`<p class="line">${stop.k}</p>${first?'':`<p class="stars" aria-label="${st} כוכבים מתוך 3">${starText(st)}</p>`}${rankBar()}<div class="acts">${btn('onward',nx?`הבאה: ${nx.n}`:'חזרה למפה','sun')}${B.length>1?`<div class="two">${B.join('')}</div>`:B.join('')}</div>`,'step1 good');
     if(!still)confetti()})}
 /* small flags on our boat on the map, from the third rank */
@@ -1767,9 +1975,13 @@ const LESSON={
   [()=>LB({marks:[say(258,40,'עוגן')]}),'ורק כשכל החבלים בפנים, מרימים עוגן.','העוגן מחזיק את החרטום עד הרגע האחרון. לכן הוא עולה בסוף.']]],
  marina:[0,[
   [()=>LQ({L:sternTied()}),'במרינה נכנסים אחורה, עם הירכתיים אל הרציף.','ככה נכנסות הרבה סירות לרציף אחד, וקל לרדת מהסירה ליבשה.'],
-  [()=>LQ({marks:[say(200,104,'פנדרים')]}),'פנדרים שומרים על הדופן, משני הצדדים.','פנדר הוא כרית מנופחת. הוא נמצא בין הסירה שלנו לסירה של השכנים.'],
+  [()=>LQ({marks:[say(200,104,'משני הצדדים'),say(200,330,'וגם מאחור',GN)]}),'פנדרים שומרים על הסירה: משני הצדדים, וגם מאחור.','פנדר הוא כרית מנופחת. בצדדים הוא בינינו לבין השכנים, ומאחור הוא בין הירכתיים לרציף.'],
   [()=>LQ({wind:60,L:{s:{to:ROCK.quay.s}},marks:[say(200,120,'צד הרוח ראשון',GN)]}),'גם כאן קושרים קודם את החבל בצד הרוח.','השכנים קרובים, והרוח דוחפת אותנו אליהם. החבל הזה עוצר אותנו.'],
   [()=>LQ({gear:{fs:1,fp:1,ls:'ok',lp:'ok'},marks:[say(200,72,'״היכון...״'),say(200,106,'״זרוק!״',GN)]}),'הסקיפר אומר ״היכון״, ואז ״זרוק״. זורקים רק ב״זרוק״.','חבל שנזרק מוקדם מדי נופל למים, קרוב למדחף.']]],
+ depart:[0,[
+  [()=>LQ({shore:{c:1,g:1},L:sternTied(),marks:[say(108,262,'כבל חשמל'),say(286,318,'כבש')]}),'לפני שיוצאים מנתקים את כבל החשמל ומכניסים את הכבש.','הכבש הוא הגשר הקטן שבין הסירה לרציף. שניהם צריכים להיות בפנים לפני שהסירה זזה.'],
+  [()=>LQ({wind:60,L:{s:{to:ROCK.quay.s},p:{to:ROCK.quay.p,slack:.5}},marks:[say(306,268,'אחרון',GN),say(96,268,'ראשון')]}),'גם כאן החבל בצד הרוח משתחרר אחרון.','הוא מחזיק אותנו מול הרוח. החבל בצד השני רפוי, והוא יוצא ראשון.'],
+  [()=>LQ({wind:60,boat:{x:200,y:150,r:0},marks:[say(200,262,'הפנדרים נשארים',GN)]},[200,170,400]),'הפנדרים נשארים בחוץ עד שרחוקים מכולם.','משב רוח יכול להחזיר אותנו אל הרציף או אל השכן. לכן הם האחרונים שנכנסים.']]],
  along:[0,[
   [()=>LA({b:0,e:0,f:0,a:0}),'לפעמים עומדים עם הצד לרציף. ארבעה חבלים מחזיקים את הסירה.','כל חבל עוצר תנועה אחרת. לכן צריך את כולם.'],
   [()=>LA({b:0,e:0}),'חבל חרטום וחבל ירכתיים: כדי שלא נתרחק מהרציף.','הם יוצאים משני הקצוות של הסירה, ומחזיקים אותה קרוב.'],
@@ -1821,8 +2033,8 @@ function withLesson(s,list){
   const nx=list[where],pre=nx.pre;const next={...nx,pre:async()=>{if(back){S=clone(back);const v=S.view;S.marks=[];paint();setView(v);windChip()}await pre?.()}};
   return[...list.slice(0,where),...L,next,...list.slice(where+1)]}
 /* the way: the next lesson. games are for whoever wants, after the lesson they belong to */
-const AFTER={orders:'boat',rocks:'bay',fendit:'bay',stopit:'marina',throwit:'marina'};
-const isOpen=s=>!s.play||!!trip[s.id]||!!trip[AFTER[s.id]];
+const AFTER={orders:'boat',rocks:'bay',fendit:'bay',mob:'swim',hang:'marina',stopit:'marina',throwit:'marina',hook:'moor',letgo:'out',bowl:'knot'};
+const isOpen=()=>true;
 const nextStop=()=>STOPS.find(s=>!s.play&&!trip[s.id]);
 
 /* ================= practice: plain questions, as many as they like. it gets harder by itself =================
@@ -1863,7 +2075,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='26.12, 13:07';
+const VER='26.12, 13:35';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -1938,7 +2150,7 @@ function storyPress(id){
   if(game)return game.press(id);
   if(id==='more'){const q=$('panel').querySelector('.ask'),f=stop.full&&beats[at]?.nm;if(q&&f)hint[at]=1;return toggleMore(q?f?'רמז':'הסבר':'למה?')}
   if(id.startsWith?.('learn-'))return openStory(id.slice(6),1);
-  if(id.startsWith?.('pr-'))return practice(id.slice(3));if(id.startsWith?.('play-'))return openStory(id.slice(5));if(id==='prac'||id==='race'||id==='calm')return practice(only,id==='race'||id==='prac'&&race?1:0);if(id==='tomap')return home();
+  if(id.startsWith?.('pr-'))return practice(id.slice(3));if(id.startsWith?.('play-'))return openStory(id.slice(5));if(id==='prac'||id==='race'||id==='calm')return practice(only,id==='race'||id==='prac'&&race?1:0);if(id==='tomap')return home();if(id==='games')return gamesMenu();
   if(id.startsWith?.('lv-'))return openStory(stop.id,+id.slice(3));
   if(id==='anew')return openStory(stop.id,level);
   if(id==='next')return forward();if(id==='again')return beat(extra?extra.key:true);if(id==='onward'){home();return stop.full?0:goOn()}if(id==='extraq')return openTopic(topic);
@@ -1966,7 +2178,7 @@ function home(){
   $('sea').innerHTML=`<div id="chart" style="height:${M.H}px"><svg viewBox="0 0 400 ${M.H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${coast(M.H)}</svg><svg viewBox="0 0 100 ${M.H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/></svg>
    <div id="maph"><h1>חבל ראשון</h1><p>לומדים צעד צעד, בלי שעון.</p></div>
    ${M.sign.map(([n,y])=>`<h2 class="part" style="top:${y}px">${n}</h2>`).join('')}
-   ${STOPS.map((s,i)=>`<button class="stop${s.play?' play':''}${isOpen(s)?'':' lock'}${trip[s.id]?' done':''}${i===un?' now':''}" ${isOpen(s)?'':'disabled'} data-st="${s.id}" style="top:${M.at[s.id][1]}px;right:${M.at[s.id][0]}%"><i>${s.play?BOLT:trip[s.id]?'✓':s.full?'★':isMore(s)?'+':num[s.id]}</i><span>${s.n}${i===un?`<small>${s.play?'משחק מהיר':got?'אתם כאן':'מתחילים כאן'}</small>`:s.play&&trip[s.id]?`<small class="new">${starText(+trip[s.id])}${rec(s.id)!=null&&s.unit?' '+s.unit(rec(s.id)):''}</small>`:s.play?`<small class="new">${isOpen(s)?'משחק, למי שרוצה':`נפתח אחרי ״${STOPS.find(x=>x.id===AFTER[s.id]).n}״`}</small>`:trip[s.id]?pips(s.id):fresh(s,i)?'<small class="new">חדש</small>':''}</span></button>`).join('')}
+   ${STOPS.map((s,i)=>`<button class="stop${s.play?' play':''}${isOpen(s)?'':' lock'}${trip[s.id]?' done':''}${i===un?' now':''}" ${isOpen(s)?'':'disabled'} data-st="${s.id}" style="top:${M.at[s.id][1]}px;right:${M.at[s.id][0]}%"><i>${s.play?BOLT:trip[s.id]?'✓':s.full?'★':isMore(s)?'+':num[s.id]}</i><span>${s.n}${i===un?`<small>${s.play?'משחק מהיר':got?'אתם כאן':'מתחילים כאן'}</small>`:s.play&&trip[s.id]?`<small class="new">${starText(+trip[s.id])}${rec(s.id)!=null&&s.unit?' '+s.unit(rec(s.id)):''}</small>`:s.play?`<small class="new">משחקון, למי שרוצה</small>`:trip[s.id]?pips(s.id):fresh(s,i)?'<small class="new">חדש</small>':''}</span></button>`).join('')}
    <div id="me" style="top:${M.at[was][1]}px;right:${M.at[was][0]}%"><svg viewBox="-60 -90 120 180" aria-hidden="true"><g transform="translate(13 15) rotate(-128)">${boatShade}</g><g transform="rotate(-128)">${boatArt()}${dress(rankOf(total()))}</g></svg></div></div>`;
   $('mine').innerHTML=rankChip();$('ver').textContent='עודכן '+VER;
   const sea=$('sea'),see=(id,smooth)=>{const y=Math.max(0,M.at[id][1]-sea.clientHeight*.45);smooth&&sea.scrollTo?sea.scrollTo({top:y,behavior:'smooth'}):sea.scrollTop=y};
@@ -2114,13 +2326,13 @@ function press(id){
   answer(id);
 }
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.tp)return openTopic(d.tp);if(d.lv)return open(d.lv==='s'?'s':+d.lv);
+  if(d.st)return openStory(d.st);if(d.tp)return openTopic(d.tp);if(d.lv)return open(d.lv==='s'?'s':+d.lv);
   if(d.go==='next')return follow(nextStep());if(d.go==='drills')return openDrills(0);if(d.go==='map')return home();if(d.go==='wipe')return askWipe();if(d.go==='wipe!')return wipe();if(d.go==='more')return moreMenu();if(d.go)openWhy(d.go.slice(4))});
 $('panel').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)press(b.dataset.id)});
 svg.addEventListener('click',e=>{const h=e.target.closest('.h');if(h)press(h.dataset.id)});
 svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const h=e.target.closest('.h');if(h){e.preventDefault();press(h.dataset.id)}});
 $('quit').addEventListener('click',back);
-$('map').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.m==='prac')return practice();if(d.m==='wipe')return toWipe();if(d.m==='more')return moreMenu();if(d.m==='drills')return openDrills(0);if(d.st)openStory(d.st)});
+$('map').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.m==='prac')return practice();if(d.m==='wipe')return toWipe();if(d.m==='games')return gamesMenu();if(d.m==='more')return moreMenu();if(d.m==='drills')return openDrills(0);if(d.st)openStory(d.st)});
 {const p=$('panel'),up=()=>{holding=false};
  p.addEventListener('pointerdown',e=>{if(e.target.closest('.hold')){e.preventDefault();holding=true;holdRun()}});
  for(const n of['pointerup','pointercancel','blur'])window.addEventListener(n,up);
@@ -2133,7 +2345,7 @@ $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin sl
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 }
-if('serviceWorker'in navigator){const BUILD='c2645c228f',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='47bb9c1a34',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm())return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
