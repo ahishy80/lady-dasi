@@ -1612,7 +1612,7 @@ function moreMenu(){
   toMenu();topic=null;head('עוד שאלות','לכל נושא שאלות נוספות, למי שרוצה להתחזק.','sm');
   const n=nextStep(),fresh=!Object.keys(stars).length&&!Object.keys(seen).length,d=Object.keys(drills).length;
   $('menu').innerHTML=TOPICS.map(t=>{const l=t.lv.filter(x=>x!=='s'),got=l.reduce((a,x)=>a+(stars[x]||0),0);return`<button class="tp${t.id==='fun'?' dr':''}" data-tp="${t.id}">${t.n}<small>${got?`<span>★</span> ${got} מ־${l.length*3}`:t.lv.length>1?t.lv.length+' שלבים':'שלב אחד'}</small></button>`}).join('')
-   +`<button class="tp dr" data-go="drills">תרגולים בסירה<small>${d?`<span>✓</span> ${d} מ־${DRILLS.length}`:DRILLS.length+' תרגולים לעשות יחד'}</small></button><button class="back" data-go="map">חזרה למסלול</button>`;
+   +`<button class="tp dr" data-go="drills">תרגולים בסירה<small>${d?`<span>✓</span> ${d} מ־${DRILLS.length}`:DRILLS.length+' תרגולים לעשות יחד'}</small></button>${kept()?'<button class="tp dr" data-go="wipe">להתחיל מחדש<small>מוחקים את ההתקדמות</small></button>':''}<button class="back" data-go="map">חזרה למסלול</button>`;
 }
 let topic=null;
 function openTopic(id){
@@ -1855,6 +1855,15 @@ async function welcome(){
   stop=PRAC;topic=null;lv='story';beats=[];at=0;extra=null;stage('חבל ראשון');sc({scene:'bay',wind:60,boat:{x:200,y:-90,r:0}});cam(200,200,400);$('scene').className='bob';
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line'),'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='q'?practice():openStory('boat')}
+/* start over: clears what this phone keeps of the game */
+const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
+function askWipe(){
+  toMenu();topic=null;head('להתחיל מחדש?','התחנות, הכוכבים והדרגה יימחקו מהטלפון הזה, ואי אפשר להחזיר אותם.','sm');
+  $('menu').innerHTML=`<button class="lv next" data-go="map"><span>לא, ממשיכים מאיפה שהיינו</span></button><button class="lv" data-go="wipe!"><span>כן, למחוק ולהתחיל מחדש</span></button>`}
+function wipe(){
+  try{localStorage.removeItem('first-line')}catch{}
+  stars={};best=0;seen={};drills={};trip={};know={};visits={};meAt=lastStop=null;race=0;
+  if(window.firstLineReload)window.firstLineReload();else{$('home').hidden=true;welcome()}}
 const stepPanel=(line,acts,cls='')=>panel(`<div class="bar" role="img" aria-label="צעד ${Math.min(at+1,beats.length)} מתוך ${beats.length}">${beats.map((_,i)=>`<i class="${i<at||(extra&&i===at)?'ok':i===at?'on':''}"></i>`).join('')}</div>${(extra||stop.prac&&step1().hard)&&!cls?`<p class="who${step1().hard?' hd':''}">${step1().hard?'ועכשיו משהו מסובך':'רגע, עוד שאלה דומה'}</p>`:''}<p class="line">${line}</p>${acts||''}`,'step1 '+cls);
 const tell=b=>b.why?`<p id="extra" hidden>${val(b.why)}</p>`:'';
 function openStory(id,L){
@@ -2096,7 +2105,7 @@ function press(id){
 }
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.tp)return openTopic(d.tp);if(d.lv)return open(d.lv==='s'?'s':+d.lv);
-  if(d.go==='next')return follow(nextStep());if(d.go==='drills')return openDrills(0);if(d.go==='map')return home();if(d.go==='more')return moreMenu();if(d.go)openWhy(d.go.slice(4))});
+  if(d.go==='next')return follow(nextStep());if(d.go==='drills')return openDrills(0);if(d.go==='map')return home();if(d.go==='wipe')return askWipe();if(d.go==='wipe!')return wipe();if(d.go==='more')return moreMenu();if(d.go)openWhy(d.go.slice(4))});
 $('panel').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)press(b.dataset.id)});
 svg.addEventListener('click',e=>{const h=e.target.closest('.h');if(h)press(h.dataset.id)});
 svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const h=e.target.closest('.h');if(h){e.preventDefault();press(h.dataset.id)}});
@@ -2114,11 +2123,12 @@ $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin sl
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 }
-if('serviceWorker'in navigator){const BUILD='191f60194d',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='d72579a3f3',map=document.getElementById('map');let next='';
  const go=()=>{if(!next||map.hidden)return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
  navigator.serviceWorker.addEventListener('message',e=>{const v=e.data&&e.data.game;if(v&&v!==BUILD){next=v;go()}});
  navigator.serviceWorker.register('./sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
+window.firstLineReload=()=>location.reload();
 </script>
 </body>
 </html>
