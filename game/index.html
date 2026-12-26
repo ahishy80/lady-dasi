@@ -1077,7 +1077,7 @@ const STOPS=[
  ]}},
 ];
 /* ================= more pictures: moorings, cleat, sails, tank, dinghy close up ================= */
-Object.assign(T,{lazy:['Lazy line','לייזי ליין','חבל מורינג'],bridle:['Bridle','','שפם'],main:['Main sail','','מפרש ראשי'],jib:['Genoa','גנואה','המפרש הקדמי, חלוץ'],clear:['All clear','','חופשי'],winch:['Winch','ווינץ׳','כננת מפרש'],alight:['Anchor light','','אור עוגן'],hatch:['Hatch','','פתח בסיפון'],kill:['Kill cord','','חוט ביטחון'],reef:['Reef','ריף','להקטין מפרש'],over:['Over','אובר','סיימתי, תורכם לדבר']});
+Object.assign(T,{lazy:['Lazy line','לייזי ליין','חבל מורינג'],bridle:['Bridle','','שפם'],main:['Main sail','','מפרש ראשי'],jib:['Genoa','גנואה','המפרש הקדמי, חלוץ'],clear:['All clear','','חופשי'],winch:['Winch','ווינץ׳','כננת מפרש'],alight:['Anchor light','','אור עוגן'],hatch:['Hatch','','פתח בסיפון'],kill:['Kill cord','','חוט ביטחון'],reef:['Reef','ריף','לצמצם מפרש'],over:['Over','אובר','סיימתי, תורכם לדבר']});
 /* moorings: a concrete block on the bottom, and a line for each bow. mo.s / mo.p = {m:'low'} on the bottom, {m:'up',to} in the hand, {m:'bow',sl} made fast, {m:'sink',k} going down */
 const BLOCK=[200,-44], MOC=['#C9E6A6','#24422A'];
 const bowCleat=(b,k)=>onBoat(b,k==='s'?31:-31,-62);
@@ -2114,7 +2114,11 @@ $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin sl
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 }
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'in navigator){const BUILD='191f60194d',map=document.getElementById('map');let next='';
+ const go=()=>{if(!next||map.hidden)return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
+ new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
+ navigator.serviceWorker.addEventListener('message',e=>{const v=e.data&&e.data.game;if(v&&v!==BUILD){next=v;go()}});
+ navigator.serviceWorker.register('./sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
 </script>
 </body>
 </html>
