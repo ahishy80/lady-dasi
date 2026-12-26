@@ -2801,7 +2801,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='26.12, 18:41';
+const VER='26.12, 18:56';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -3313,8 +3313,26 @@ const H={id:'w2',scene:'bay',rot:0,wind:60,quiet:true,boat:{...HOME},chain:ANCHO
 $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${layers(H).join('')}</svg>`;
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
+/* how many played and where they stopped. one small record under a random number, with no name, no place and no phone details. the switch in the settings turns it off and removes it */
+{const AT='https://first-line-game-default-rtdb.europe-west1.firebasedatabase.app',K='first-line-n',LIST=new Set(PARTS.flatMap(p=>p[1])),day=()=>Math.floor(Date.now()/864e5),MINE=()=>{try{return localStorage.getItem('first-line-me')==='1'}catch{return true}};
+ let me=null;try{me=JSON.parse(localStorage.getItem(K))}catch{}
+ const keep=()=>{try{localStorage.setItem(K,JSON.stringify(me));return true}catch{return false}},on=()=>SET.c!=='0'&&!MINE();
+ const look=()=>{if(!me||!on())return;const d=me.r.d||(me.r.d={});for(const i of Object.keys(trip))if(trip[i]&&LIST.has(i))d[i]=1;
+   if(!$('game').hidden&&stop&&LIST.has(stop.id)){if(me.r.s!==stop.id||me.o!==1){me.r.s=stop.id;me.r.b=0;me.o=1;me.z=visits[stop.id]||0}
+     if((visits[stop.id]||0)>me.z)me.r.b=100;else if(me.r.b<100)me.r.b=Math.max(me.r.b,beats.length?Math.min(99,Math.round(at/beats.length*100)):0)}
+   else if(!$('map').hidden&&me.o){if((visits[me.r.s]||0)>me.z)me.r.b=100;me.o=0}
+   const t=day();if(me.r.l!==t){me.r.l=t;me.r.v++}};
+ const send=()=>{look();if(!me||!on())return;const b=JSON.stringify(me.r);if(b===me.k)return;keep();fetch(`${AT}/p/${me.i}.json?print=silent`,{method:'PUT',body:b,keepalive:true}).then(r=>{if(r.ok){me.k=b;keep()}}).catch(()=>{})};
+ const off=()=>{if(!me)return;const i=me.i;me=null;try{localStorage.removeItem(K)}catch{}fetch(`${AT}/p/${i}.json?print=silent`,{method:'DELETE',keepalive:true}).catch(()=>{})};
+ /* nobody is counted for a page that was only opened by a machine: the first touch begins it */
+ const first=()=>{if(!me&&on()){const c='abcdefghijklmnopqrstuvwxyz0123456789',t=day();me={i:'p'+[...crypto.getRandomValues(new Uint8Array(20))].map(x=>c[x%36]).join(''),r:{f:t,l:t,v:1,s:'',b:0}};if(!keep())me=null;send()}};
+ addEventListener('pointerdown',first,{passive:true});if(me&&!on())off();
+ setInterval(()=>{if(!document.hidden)look()},4000);new MutationObserver(()=>setTimeout(send,300)).observe($('map'),{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)send()});addEventListener('pagehide',send);if(me)send();
+ SET.c=SET.c==='0'?'0':'1';SETS.push(['c','ספירת משחקים',[['1','פועלת'],['0','כבויה']]]);
+ const face=setFace;setFace=()=>{face();const p=document.createElement('p');p.textContent='סופרים כמה שיחקו ואיפה עצרו, בלי שמות.';$('setbody').querySelector('p').before(p);if(SET.c==='0')off()}}
 }
-if('serviceWorker'in navigator){const BUILD='5c819a3aeb',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='b29940f87f',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
