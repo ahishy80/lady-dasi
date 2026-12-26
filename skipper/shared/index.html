@@ -348,6 +348,7 @@ const STORE=(()=>{const CK='ld-shared-link';let L=null,es=[],beat=0,cb=null,time
   try{const r=await fetch(at('.json'),{method:'PATCH',body:JSON.stringify(b)});return r.ok?'ok':r.status>=500||r.status===429?'later':'no'}catch(e){return'later'}},
  // new starting lists, from a file: only d/base changes, never a tick
  async base(o){const r=await fetch(at('.json'),{method:'PATCH',body:JSON.stringify({'d/base/check':o.check,'d/base/bags':o.bags})});return r.ok},
+ async clean(){const r=await fetch(at('.json'),{method:'PATCH',body:JSON.stringify({'d/st':null,'d/notes':null,'d/ed':null,'d/items':null,'d/lists':null,'d/boats':null,log:null,pic:null})});return r.ok},
  async pic(i){const r=await fetch(at('/pic/'+i+'/d.json'));return r.ok?await r.json()||'':''},
  async log(){const r=await fetch(at('/log.json'));return Object.values(await r.json()||{})},
  async file(name,data){const type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',f=new File([data],name,{type});
@@ -711,7 +712,7 @@ const begin=()=>{render();STORE.open({
  state(s){if(net!==s){net=s;render();if(s==='on')flush()}}})};
 // #update: load corrected starting lists from a file. Nothing in the page leads here.
 const update=()=>{open('<div class="sh"><h2>לעדכן את רשימות הפתיחה</h2><input type="file" id="uf" accept=".json"><p id="um" role="status"></p></div>');
- $('uf').onchange=async e=>{let m='הקובץ לא מתאים.';try{const o=JSON.parse(await e.target.files[0].text());if(Object.keys(o.check.items).length>200&&Object.keys(o.bags.items).length>200)m=await STORE.base(o)?'הרשימות עודכנו.':'לא נשמר.'}catch(x){}$('um').textContent=m}};
+ $('uf').onchange=async e=>{let m='הקובץ לא מתאים.';try{const o=JSON.parse(await e.target.files[0].text());if(o.clean==='test marks'){m=await STORE.clean()?'סימוני הניסיון נמחקו.':'לא נשמר.';$('um').textContent=m;return}if(Object.keys(o.check.items).length>200&&Object.keys(o.bags.items).length>200)m=await STORE.base(o)?'הרשימות עודכנו.':'לא נשמר.'}catch(x){}$('um').textContent=m}};
 if(STORE.base&&STORE.linked()&&location.hash==='#update')update();
 // A private link (#c=code&u=person) connects in one tap and goes on to the opening screen. An iPhone keeps the icon's
 // storage apart from the browser's, so there the page first offers the icon while the link is still in the address: the icon then opens connected.
