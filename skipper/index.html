@@ -174,6 +174,10 @@ ul{margin:0;padding:0}
 .na{align-self:flex-start;min-height:46px;border-radius:23px;padding:4px 18px;background:var(--sk-paper);box-shadow:inset 0 0 0 2px var(--sk-line);color:var(--sk-sea);font-weight:800;font-size:17px}
 .nx,.sheet textarea,.sheet select{width:100%;border:2px solid var(--sk-line);border-radius:var(--sk-r-in);background:var(--sk-paper);color:inherit;padding:10px 14px;font-size:18px;font-weight:600;line-height:1.35}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ob>:last-child:nth-child(odd){grid-column:1/-1}.ob{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ob .sk-btn{width:100%;padding:6px 8px;min-height:48px}
+.off summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;cursor:pointer;list-style:none}.off summary::-webkit-details-marker{display:none}.off summary::after{content:"";width:10px;height:10px;border:solid var(--sk-sea);border-width:0 4px 4px 0;transform:rotate(45deg);margin-inline-start:auto;flex:none}.off[open] summary::after{transform:rotate(225deg)}
+.stage .off{padding:4px 16px 6px}.of{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:2px solid var(--sk-mist)}.of b{flex:1;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.off h3{font-size:17px;color:var(--sk-soft);margin-top:4px}.cp{justify-self:center}
+.kp{display:flex;align-items:center;gap:12px;min-height:50px;font-weight:700;font-size:18px}.kp input{flex:none;width:28px;height:28px;accent-color:var(--sk-teal)}
 /* editing */
 .pen{position:absolute;inset-inline-end:14px;bottom:12px;min-height:46px;border-radius:23px;background:#05364Fd9;color:#fff;font-weight:800;font-size:17px;padding:0 18px}
 .head .sk-btn.small{flex:none}.gh{display:flex;align-items:center;justify-content:space-between;gap:8px}.gh .sk-h{padding:0 16px;font-size:21px}.gh .sk-link{flex:none}
@@ -246,7 +250,8 @@ ul{margin:0;padding:0}
   <h2 class="sk-h">הפרטים של הסירה</h2>
   <p class="sk-small">ממלאים פעם אחת. הם מופיעים ליד הסעיף המתאים, ונשארים רק בטלפון הזה.</p>
   <div class="fields" id="fields"></div>
-  <div class="sk-row"><button class="sk-btn line" id="copy" type="button">להעתיק פרטים</button><button class="sk-btn line" id="paste" type="button">להדביק פרטים</button></div>
+  <a class="sk-btn green" id="wsend" target="_blank" rel="noopener" href="https://wa.me/">לשלוח את הפרטים בוואטסאפ</a>
+   <div class="sk-row"><button class="sk-btn line" id="copy" type="button">להעתיק פרטים</button><button class="sk-btn line" id="paste" type="button">להדביק פרטים</button></div>
    <p id="moved" role="status" style="font-weight:700"></p>
    <div id="bx" hidden><label style="font-weight:700" for="bxt" id="bxl"></label><textarea id="bxt"></textarea><button class="sk-btn" id="bxgo" type="button">להכניס לצ׳קליסט</button></div>
    <p id="known" class="sk-small"></p>
@@ -261,7 +266,7 @@ ul{margin:0;padding:0}
   <p class="sk-small">הערה נשארת עד שמוחקים אותה, גם אחרי שהסימונים מתנקים.</p>
   <p id="nosave" class="sk-warn" hidden>הדפדפן הזה לא שומר סימונים. הם יימחקו כשהדף ייסגר.</p>
  </section>
- <div class="foot"><button class="sk-btn line" type="button" data-edit>לערוך את הצ׳קליסט</button><button class="sk-btn line" type="button" data-print>להדפיס, עם הסימונים וההערות</button><p class="did" id="pmsg" role="status"></p></div>
+ <div class="foot"><button class="sk-btn line" type="button" data-edit>לערוך את הצ׳קליסט</button><button class="sk-btn line" type="button" data-print>להדפיס, עם הסימונים וההערות</button><p class="did" id="pmsg" role="status"></p><button class="sk-btn line del" type="button" data-reset>לאפס הכול</button></div>
  </div></main>
 </div>
 <div id="stage" hidden></div>
@@ -458,16 +463,50 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const many=(n,one,more)=>n===1?one:n+' '+more;
 const linesOf=id=>{const s=STAGES.find(x=>x.id===id),M={};if(s)s.g.forEach((g,k)=>g[1].forEach(([i,w,b,d,f])=>M[i]={w,b,d:d||'',f,g:k}));
  const o=S.e.it[id]||{};for(const i in o)if(M[i]||o[i].own)M[i]={...M[i],...o[i]};return M};
-const plan=()=>{const E=S.e,ids=[...STAGES.map(s=>s.id),...Object.keys(E.st).filter(i=>E.st[i].own)],so=(E.so||[]).filter(i=>ids.includes(i));
+const plan=()=>{oldMoves();const E=S.e,ids=[...STAGES.map(s=>s.id),...Object.keys(E.st).filter(i=>E.st[i].own)],so=(E.so||[]).filter(i=>ids.includes(i));
  LS=[...so,...ids.filter(i=>!so.includes(i))].map(id=>{const s=STAGES.find(x=>x.id===id)||{id,n:'',s:'',g:[],stop:[]},o=E.st[id]||{};if(o.x)return null;
   const T=o.g||s.g.map(g=>g[0]),M=linesOf(id),G=T.map(()=>[]),put={},first=Math.max(0,T.findIndex(t=>t!==null)),to=(k,i)=>{if(put[i]||!M[i]||M[i].x)return;put[i]=1;const m=M[i];G[T[k]==null?first:k]?.push([i,m.w,m.b,m.d,m.f])};
   (E.or[id]||[]).forEach((a,k)=>a.forEach(i=>to(k,i)));for(const i in M)to(M[i].g||0,i);
   return{...s,n:o.n??s.n,gate:o.gate??s.gate,note:o.note??s.note,stop:o.stop??s.stop,own:!!o.own,g:T.map((t,k)=>[t,G[k],k]).filter(g=>g[0]!==null)}}).filter(Boolean)};
 const edited=id=>!!(S.e.st[id]||S.e.or[id]||Object.keys(S.e.it[id]||{}).length),anyEdit=()=>!!(S.e.so||Object.keys(S.e.st).length||Object.keys(S.e.or).length||Object.keys(S.e.it).length);
 const saveE=()=>{S.et=Date.now();plan();save()};
-const offer=(text,back)=>{hideUndo();last={back};$('undo').querySelector('span').textContent=text;$('undo').hidden=false;timer=setTimeout(hideUndo,9000)};
+const offer=(text,back,ms=9000)=>{hideUndo();last={back};$('undo').querySelector('span').textContent=text;$('undo').hidden=false;timer=setTimeout(hideUndo,ms)};
 // change something in the lists; with a text, offer to undo it
-const alter=(f,text)=>{const e=clone(S.e),n=clone(S.n);f(S.e);saveE();render();if(text)offer(text,()=>{S.e=e;for(const k of new Set([...Object.keys(n),...Object.keys(S.n)]))if(JSON.stringify(n[k])!==JSON.stringify(S.n[k]))S.n[k]={x:n[k]?.x||'',at:Date.now()};saveE()})};
+// (undo puts back only what this change touched: a note or a tick made meanwhile on another line stays)
+const diff=(a,b)=>[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]));
+// an order that is the original one again is no change
+const tidy=e=>{for(const s in e.or){const z=STAGES.find(x=>x.id===s);if(z&&JSON.stringify(e.or[s].filter((g,k)=>g.length||k<z.g.length))===JSON.stringify(z.g.map(g=>g[1].map(i=>i[0]))))delete e.or[s]}};
+const alter=(f,text)=>{hideUndo();document.activeElement?.blur?.();const e=clone(S.e),n=clone(S.n),t=clone(S.t);f(S.e);tidy(S.e);const N=diff(n,S.n),T=diff(t,S.t);saveE();render();
+ if(text)offer(text,()=>{const z=Date.now();S.e=e;for(const k of N)S.n[k]={x:n[k]?.x||'',at:z};for(const k of T){t[k]?S.t[k]=t[k]:delete S.t[k];S.st[k]=z}saveE()})};
+// a line that moved to another stage is a line of its own there, with m = where it came from, and x:2 where it was. Its note and tick go with it
+const carry=(s,i,t,j)=>{const z=Date.now(),x=S.n[nk(s,i)]?.x;if(x){S.n[nk(t,j)]={x,at:z};S.n[nk(s,i)]={x:'',at:z}}
+ if(S.t[s]?.[i]){(S.t[t]??={})[j]=S.t[s][i];delete S.t[s][i];if(!Object.keys(S.t[s]).length)delete S.t[s];S.st[s]=S.st[t]=z}};
+const drop=(e,s,i)=>{delete e.it[s][i];if(!Object.keys(e.it[s]).length)delete e.it[s];if(e.or[s])e.or[s]=e.or[s].map(a=>a.filter(y=>y!==i))};
+const goHome=(e,s,i,v)=>{const o=v||e.it[s][i],[t,j]=o.m,z=STAGES.find(x=>x.id===t).g.flatMap(g=>g[1]).find(x=>x[0]===j),r={...e.it[t]?.[j]};for(const k of['x','b','d','w'])delete r[k];
+ if(o.x)r.x=1;if(z[2]!==o.b||(z[3]||'')!==(o.d||'')||z[1]!==o.w)Object.assign(r,{b:o.b,d:o.d,w:o.w});if(Object.keys(r).length)(e.it[t]??={})[j]=r;else if(e.it[t]){delete e.it[t][j];if(!Object.keys(e.it[t]).length)delete e.it[t]}
+ drop(e,s,i);carry(s,i,t,j);return j};
+const back1=id=>alter(e=>{for(const[i,o]of Object.entries(e.it[id]||{}))if(o.m)goHome(e,id,i);
+ for(const t of Object.keys(e.it))if(t!==id)for(const[i,o]of Object.entries(e.it[t]||{}))if(o.m?.[0]===id){carry(t,i,id,o.m[1]);drop(e,t,i)}
+ delete e.st[id];delete e.it[id];delete e.or[id]},'השלב חזר לנוסח המקורי.');
+const backAll=()=>alter(e=>{for(const t in e.it)for(const i in e.it[t])if(e.it[t][i].m)carry(t,i,...e.it[t][i].m);Object.assign(e,NOE())},'הצ׳קליסט המקורי חזר.');
+// edits made before m was kept: a line taken off here that stands with the same words in another stage has moved there
+const oldMoves=()=>{for(const id in S.e.it){const M=linesOf(id);for(const i in S.e.it[id]){const o=S.e.it[id][i];if(o.x!==1||o.own)continue;for(const t in S.e.it)if(t!==id)for(const y of Object.values(S.e.it[t]))if(o.x===1&&y.own&&!y.m&&!y.x&&y.b===M[i]?.b){y.m=[id,i];o.x=2}}}};
+// ---- reset: everything goes, but what they chose to keep; the shared lists are not touched ----
+const resetForm=()=>{const box=(i,t,on)=>`<label class="kp" for="${i}"><input type="checkbox" id="${i}"${on?' checked':''}><span>${t}</span></label>`;
+ sheet('לאפס הכול','<p>כל הסימונים יימחקו. מסמנים כאן מה להשאיר, וכל השאר יימחק.</p>'+box('kn','להשאיר את ההערות')+box('kf','להשאיר את פרטי הסירה והמחשבון')+(anyEdit()?box('ke','להשאיר את השינויים ברשימה',1):''),()=>{
+  const old=clone(S),z=Date.now(),kn=$('kn').checked,kf=$('kf').checked,ke=!$('ke')||$('ke').checked,N=Object.keys(S.n).filter(k=>S.n[k].x);
+  for(const k in S.t)S.st[k]=z;S.t={};S.c={};if(!kf){for(const k in S.f)if(S.f[k]){S.f[k]='';S.ft[k]=z}S.b={sel:'dasi',list:{}};S.bt=z}
+  if(!ke)backAll();if(!kn)for(const k of Object.keys(S.n))if(S.n[k].x)S.n[k]={x:'',at:z};save();shut();show();
+  offer('האיפוס הסתיים.',()=>{const y=Date.now();for(const k of diff(old.t,S.t)){old.t[k]?S.t[k]=old.t[k]:delete S.t[k];S.st[k]=y}S.c=old.c;if(!kf){for(const k in old.f)if(old.f[k]!==S.f[k]){S.f[k]=old.f[k];S.ft[k]=y}S.b=old.b;S.bt=y}
+   for(const k of new Set([...N,...Object.keys(S.n)]))if((S.n[k]?.x||'')!==(old.n[k]?.x||''))S.n[k]={x:old.n[k]?.x||'',at:y};if(!ke){S.e=old.e;S.et=y;plan()}save();show()},20000);return false});
+ const b=$('sheet').querySelector('.sk-btn');b.textContent='לאפס';b.classList.add('red')};
+// lines taken off: they wait at the end of their stage, and a tap brings them back. x:2 is a line that only moved to another stage
+const offOf=id=>{const M=linesOf(id);return Object.keys(M).filter(i=>M[i].x&&M[i].x!==2).map(i=>[i,M[i].b])};
+const takeOff=(id,i)=>alter(e=>{(e.it[id]??={})[i]={...e.it[id][i],x:1}},'הסעיף ירד מהרשימה.');
+const putBack=(id,i)=>{hideUndo();alter(e=>{const o=e.it[id][i];delete o.x;if(!Object.keys(o).length)delete e.it[id][i];if(!Object.keys(e.it[id]).length)delete e.it[id]})};
+let offOpen=false;const offN=n=>n===1?'ירד מהרשימה: סעיף אחד':`ירדו מהרשימה: ${n} סעיפים`;
+const offRows=id=>offOf(id).map(([i,b])=>`<div class="of"><b>${esc(b)}</b><button class="sk-btn line small" type="button" data-put="${esc(i)}" data-of="${esc(id)}" aria-label="להחזיר: ${esc(b)}">להחזיר</button></div>`).join('');
+const offBox=s=>{const n=offOf(s.id).length,o=offOpen;offOpen=false;return n?`<details class="sk-card off"${o?' open':''}><summary>${offN(n)}</summary>${offRows(s.id)}</details>`:''};
 const order=id=>{const s=LS.find(x=>x.id===id),n=(S.e.st[id]?.g||STAGES.find(x=>x.id===id)?.g||[]).length,a=Array.from({length:n},()=>[]);for(const g of s.g)a[g[2]]=g[1].map(i=>i[0]);return a};
 const moveLine=(id,i,d)=>{const a=order(id),ks=LS.find(x=>x.id===id).g.map(g=>g[2]),k=ks.find(k=>a[k].includes(i)),p=a[k].indexOf(i);
  if(p+d>=0&&p+d<a[k].length)[a[k][p],a[k][p+d]]=[a[k][p+d],a[k][p]];else{const to=ks[ks.indexOf(k)+d];if(to===undefined)return;a[k].splice(p,1);d>0?a[to].unshift(i):a[to].push(i)}
@@ -476,17 +515,22 @@ const moveStage=(id,d)=>{const a=LS.map(s=>s.id),p=a.indexOf(id);if(p+d<0||p+d>=
 
 // ---- notes: on every line, any time; they stay until someone deletes them ----
 const nk=(s,i)=>s+'/'+i,noteOf=(s,i)=>S.n[nk(s,i)]?.x||'';
-const noteBox=(s,i)=>{const x=noteOf(s,i),k=nk(s,i);return noting===k?`<label class="sr" for="nx">הערה</label><textarea id="nx" class="nx" data-nx="${esc(k)}" maxlength="400" rows="2" placeholder="מה לא עובד בדיוק? מה חשוב לזכור?">${esc(x)}</textarea><div class="sk-row"><button class="sk-btn small" type="button" data-nend>סיום</button>${x?'<button class="sk-btn line small" type="button" data-ndel>למחוק את ההערה</button>':''}</div>`
+const noteBox=(s,i)=>{const x=noteOf(s,i),k=nk(s,i);return noting===k?`<label class="sr" for="nx">הערה</label><textarea id="nx" class="nx" data-nx="${esc(k)}" maxlength="400" rows="2" placeholder="מה לא עובד בדיוק? מה חשוב לזכור?">${esc(x)}</textarea><div class="ob"><button class="sk-btn small" type="button" data-nend>סיום</button>${x?'<button class="sk-btn line small" type="button" data-ndel>למחוק את ההערה</button>':''}<button class="sk-btn line small" type="button" data-line="${esc(i)}">לשנות את הסעיף</button><button class="sk-btn line small" type="button" data-off="${esc(i)}">אין כזה אצלנו</button></div>`
  :x?`<button class="nq" type="button" data-note="${esc(i)}"><span>${esc(x)}</span><small>${when(S.n[k].at)}</small></button>`:justTicked===k?`<button class="na" type="button" data-note="${esc(i)}">+ להוסיף הערה</button>`:''};
 const noOffer=()=>{const k=justTicked;justTicked='';if(k&&k!==noting)paintNote(...k.split('/'))};
 const setNote=(k,x)=>{S.n[k]={x:x.slice(0,400),at:Date.now()};save()};
 const paintNote=(s,i)=>{const r=[...document.querySelectorAll('#stage .row')].find(r=>r.dataset.row===i);if(!r)return;r.querySelector('.nt').innerHTML=noteBox(s,i);r.querySelector('.nb')?.classList.toggle('has',!!noteOf(s,i))};
 const notesIn=s=>items(s).filter(i=>noteOf(s.id,i[0])),notesAll=()=>LS.flatMap(s=>notesIn(s).map(i=>[s,i]));
-const notesText=()=>LS.filter(s=>notesIn(s).length).map(s=>s.n+':\n'+notesIn(s).map(i=>`- ${i[2]}: ${noteOf(s.id,i[0])}`).join('\n')).join('\n\n');
+const withOff=()=>LS.filter(s=>offOf(s.id).length),offAll=()=>withOff().reduce((n,s)=>n+offOf(s.id).length,0);
+const notesText=()=>LS.filter(s=>notesIn(s).length||offOf(s.id).length).map(s=>s.n+':\n'+[...notesIn(s).map(i=>`- ${i[2]}: ${noteOf(s.id,i[0])}`),...offOf(s.id).map(i=>'- ירד מהרשימה: '+i[1])].join('\n')).join('\n\n');
+// WhatsApp opens with the text ready, and the person picks who gets it. A very long address may be refused, so long texts go in parts, cut at line ends
+const waParts=(x,max=6000)=>{const a=[''];for(const l of x.split('\n')){const y=a[a.length-1];if(y&&encodeURIComponent(y+'\n'+l).length>max)a.push(l);else a[a.length-1]=y?y+'\n'+l:l}return a.map(y=>y.trim()).filter(Boolean)};
+const wa=x=>'https://wa.me/?text='+encodeURIComponent(x);
+const waLinks=x=>waParts(x).map((p,k,a)=>`<a class="sk-btn green" target="_blank" rel="noopener" href="${wa(p)}">לשלוח בוואטסאפ${a.length>1?`, חלק ${k+1} מתוך ${a.length}`:''}</a>`).join('');
 const PEN='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 6h20v14H14l-6 5v-5H5z M10 11h10 M10 15.500h6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const headBar=(t,go,out)=>`<header class="head"><div><button class="sk-round back" type="button" data-go="${go}" aria-label="חזרה">${BACK}</button><h1>${esc(t)}</h1>${out||''}</div></header>`;
 const notesPage=()=>{const a=LS.filter(s=>notesIn(s).length);$('more').innerHTML=headBar('ההערות','list')+`<main class="sk-wrap c">${a.length?a.map(s=>`<section class="sk-card"><h2 class="sk-h">${esc(s.n)}</h2>${notesIn(s).map(i=>`<button class="nq" type="button" data-go="${esc(s.id)}"><b>${esc(i[2])}</b><span>${esc(noteOf(s.id,i[0]))}</span><small>${when(S.n[nk(s.id,i[0])].at)}</small></button>`).join('')}</section>`).join('')
- :'<section class="sk-card"><p>אין הערות. ליד כל סעיף בצ׳קליסט יש כפתור להוספת הערה.</p></section>'}${a.length?'<div class="foot"><button class="sk-btn line" type="button" data-ncopy>להעתיק את ההערות להודעה</button><p class="did" id="ncop" role="status"></p></div>':''}</main>`};
+ :'<section class="sk-card"><p>אין הערות. ליד כל סעיף בצ׳קליסט יש כפתור להוספת הערה.</p></section>'}${withOff().length?`<section class="sk-card off"><h2 class="sk-h">${offN(offAll())}</h2>${withOff().map(s=>`<h3>${esc(s.n)}</h3>${offRows(s.id)}`).join('')}</section>`:''}${a.length||withOff().length?`<div class="foot">${waLinks(notesText())}<button class="sk-btn line small cp" type="button" data-ncopy>להעתיק</button><p class="did" id="ncop" role="status"></p></div>`:''}</main>`};
 
 // ---- editing: one mode, "עריכה" until "סיום". In it a tap opens a line, and never ticks it ----
 const DONE='<button class="sk-btn sun small" type="button" data-edit>סיום</button>',UP='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 17l8-8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -494,7 +538,7 @@ const mv=(k,i,n)=>`<span class="mv"><button type="button" data-${k}="-1" data-id
 const WHERE='<p class="msg">לוחצים על סעיף כדי לשנות אותו, ועל החצים כדי להזיז. השינויים נשמרים רק בטלפון הזה.</p>';
 const editStage=s=>{$('stage').innerHTML=headBar(s.n,'list',DONE)+`<main class="sk-wrap stage">${WHERE}
  ${s.g.map(g=>`<section class="sk-card"><div class="gh"><h2 class="sk-h">${esc(g[0])}</h2><button class="sk-link" type="button" data-part="${g[2]}">לשנות שם</button></div>${g[1].map(([i,w,b,d])=>`<div class="er">${mv('mv',i,b)}<button class="et" type="button" data-line="${esc(i)}"><b>${esc(b)}</b>${d?`<em>${esc(d)}</em>`:''}<span class="who ${w}">${WHO[w]}</span></button></div>`).join('')}<button class="add" type="button" data-add="${g[2]}">+ להוסיף סעיף</button></section>`).join('')}
- <div class="foot"><button class="sk-btn" type="button" data-edit>סיום</button><button class="sk-btn line" type="button" data-addpart>להוסיף חלק לשלב</button><button class="sk-btn line" type="button" data-form="stage">לשנות את שם השלב ואת האזהרות</button>${!s.own&&edited(s.id)?'<button class="sk-btn line" type="button" data-back1>להחזיר את השלב לנוסח המקורי</button>':''}<button class="sk-btn line del" type="button" data-delstage>למחוק את השלב</button></div></main>`};
+ ${offBox(s)}<div class="foot"><button class="sk-btn" type="button" data-edit>סיום</button><button class="sk-btn line" type="button" data-addpart>להוסיף חלק לשלב</button><button class="sk-btn line" type="button" data-form="stage">לשנות את שם השלב ואת האזהרות</button>${!s.own&&edited(s.id)?'<button class="sk-btn line" type="button" data-back1>להחזיר את השלב לנוסח המקורי</button>':''}<button class="sk-btn line del" type="button" data-delstage>למחוק את השלב</button></div></main>`};
 const editList=()=>`${WHERE.replace('על סעיף','על שלב')}<section class="sk-card">${LS.map(s=>`<div class="er">${mv('ms',s.id,s.n)}<button class="et" type="button" data-go="${esc(s.id)}"><b>${esc(s.n)}</b><em>${many(items(s).length,'סעיף אחד','סעיפים')}</em></button></div>`).join('')}<button class="add" type="button" data-addstage>+ להוסיף שלב</button></section>
  <div class="foot"><button class="sk-btn" type="button" data-edit>סיום</button>${anyEdit()?'<button class="sk-btn line" type="button" data-backall>להחזיר את הצ׳קליסט המקורי</button>':''}</div>`;
 
@@ -509,12 +553,14 @@ const lineForm=(s,i,k)=>{const m=i?linesOf(s.id)[i]:{w:'all',b:'',d:''},at0=i?s.
  sheet(i?'עריכת סעיף':'סעיף חדש',F('fb','מה בודקים?',m.b,{r:2,m:120})+F('fd','הסבר קצר, לא חובה',m.d,{r:2})+`<label class="sk-field" for="fw">מי עושה?<select id="fw">${Object.entries(WHO).map(([w,n])=>`<option value="${w}"${w===m.w?' selected':''}>${n}</option>`).join('')}</select></label><label class="sk-field" for="fp">איפה ברשימה?<select id="fp">${LS.map(x=>`<optgroup label="${esc(x.n)}">${x.g.map(g=>`<option value="${esc(x.id+'|'+g[2])}"${x.id+'|'+g[2]===here?' selected':''}>${esc(g[0])}</option>`).join('')}</optgroup>`).join('')}</select></label>`,
   ()=>{const b=val('fb'),d=val('fd'),w=$('fw').value,[ts,tk]=$('fp').value.split('|');if(!b)return bad('צריך לכתוב מה בודקים.');
    alter(e=>{const same=ts===s.id;let id=i;
-    if(!i||!same){if(i){e.or[s.id]&&(e.or[s.id]=e.or[s.id].map(a=>a.filter(y=>y!==i)));(e.it[s.id]??={})[i]={...e.it[s.id][i],x:1}}
-     id=newId('u');const a=order(ts);(a[+tk]??=[]).push(id);e.or[ts]=a;(e.it[ts]??={})[id]={b,d,w,f:m.f,g:+tk,own:1};const x=i&&noteOf(s.id,i);if(x){S.n[nk(ts,id)]={x,at:Date.now()};S.n[nk(s.id,i)]={x:'',at:Date.now()}}}
+    if(!i||!same){const from=i&&(o?.own?o.m:[s.id,i]),a=order(ts);
+     if(from&&from[0]===ts)id=goHome(e,s.id,i,{b,d,w,m:from});
+     else{id=newId('u');(e.it[ts]??={})[id]={b,d,w,f:m.f,g:+tk,own:1,...(from&&{m:from})};if(i){carry(s.id,i,ts,id);if(o?.own)drop(e,s.id,i);else(e.it[s.id]??={})[i]={...e.it[s.id][i],x:2}}}
+     const b2=a.map(y=>y.filter(j=>j!==id));(b2[+tk]??=[]).push(id);e.or[ts]=b2}
     else{const z=STAGES.find(x=>x.id===s.id)?.g.flatMap(g=>g[1]).find(x=>x[0]===i),v={...o,b,d,w};if(z&&z[1]===w&&z[2]===b&&(z[3]||'')===d){if(e.it[s.id])delete e.it[s.id][i]}else(e.it[s.id]??={})[i]=v;
      if(+tk!==at0){const a=order(s.id).map(y=>y.filter(j=>j!==i));a[+tk].push(i);e.or[s.id]=a}}},
     i?(ts===s.id?'הסעיף השתנה.':'הסעיף עבר לשלב אחר.'):'הסעיף נוסף.');return true},
-  i?`${o&&!o.own?'<button class="sk-btn line" type="button" data-orig>להחזיר לנוסח המקורי</button>':''}<button class="sk-btn line del" type="button" data-delline>למחוק את הסעיף</button>`:'');$('sheet').dataset.i=i||''};
+  i?`${o&&!o.own?'<button class="sk-btn line" type="button" data-orig>להחזיר לנוסח המקורי</button>':''}<button class="sk-btn line del" type="button" data-delline>להוריד מהרשימה</button>`:'');$('sheet').dataset.i=i||''};
 const partForm=(s,k)=>{const g=s.g.find(x=>x[2]===k);sheet(g?'שם החלק':'חלק חדש בשלב',F('fn','שם',g?.[0]),()=>{const n=val('fn');if(!n)return bad('צריך לכתוב שם.');
   alter(e=>{const o=e.st[s.id]??={},T=o.g||(STAGES.find(x=>x.id===s.id)?.g||[]).map(x=>x[0]);g?T[k]=n:T.push(n);o.g=T},g?'':'החלק נוסף.');return true},
   g&&!g[1].length&&s.g.length>1?'<button class="sk-btn line del" type="button" data-delpart>למחוק את החלק הריק</button>':'');$('sheet').dataset.k=k??''};
@@ -533,22 +579,25 @@ const editClick=e=>{const b=e.target.closest('button');if(!b)return false;const 
  else if(d.note!==undefined&&s){const old=noting;noting=nk(s.id,d.note);noOffer();if(old&&old!==noting)paintNote(...old.split('/'));paintNote(s.id,d.note);const x=$('nx');x?.focus();x?.setSelectionRange?.(x.value.length,x.value.length)}
  else if(d.nend!==undefined){const k=noting;noting='';paintNote(...k.split('/'))}
  else if(d.ndel!==undefined){const k=noting,x=S.n[k]?.x;noting='';setNote(k,'');paintNote(...k.split('/'));offer('ההערה נמחקה.',()=>setNote(k,x))}
- else if(d.ncopy!==undefined){const x=notesText();(navigator.clipboard?.writeText(x)||Promise.reject()).then(()=>$('ncop').textContent='הועתק. אפשר להדביק בהודעה.',()=>$('ncop').textContent='ההעתקה לא הצליחה בדפדפן הזה.')}
+ else if(d.ncopy!==undefined){const x=notesText();(navigator.clipboard?.writeText(x)||Promise.reject()).then(()=>$('ncop').textContent='הועתק.',()=>$('ncop').textContent='ההעתקה לא הצליחה בדפדפן הזה.')}
  else if(d.print!==undefined)print();
  else if(d.mv&&s){moveLine(s.id,d.id,+d.mv);[...document.querySelectorAll('[data-mv]')].find(x=>x.dataset.id===d.id&&x.dataset.mv===d.mv)?.focus()}
  else if(d.ms){moveStage(d.id,+d.ms);[...document.querySelectorAll('[data-ms]')].find(x=>x.dataset.id===d.id&&x.dataset.ms===d.ms)?.focus()}
- else if(d.line!==undefined&&s)lineForm(s,d.line);
+ else if(d.line!==undefined&&s){const k=noting;noting='';if(k)paintNote(...k.split('/'));lineForm(s,d.line)}
  else if(d.add!==undefined&&s)lineForm(s,'',+d.add);
  else if(d.part!==undefined&&s)partForm(s,+d.part);
  else if(d.addpart!==undefined&&s)partForm(s);
  else if(d.form==='stage'&&s)stageForm(s);
  else if(d.addstage!==undefined)newStage();
  else if(d.orig!==undefined){const i=$('sheet').dataset.i;shut();alter(e=>{delete e.it[s.id][i]},'הנוסח המקורי חזר.')}
- else if(d.delline!==undefined){const i=$('sheet').dataset.i;shut();alter(e=>{(e.it[s.id]??={})[i]={...e.it[s.id][i],x:1}},'הסעיף נמחק.')}
+ else if(d.delline!==undefined){const i=$('sheet').dataset.i;shut();takeOff(s.id,i)}
+ else if(d.off!==undefined&&s){noting='';takeOff(s.id,d.off)}
+ else if(d.put!==undefined){offOpen=!!b.closest('details');putBack(d.of,d.put)}
  else if(d.delpart!==undefined){const k=+$('sheet').dataset.k;shut();alter(e=>{const o=e.st[s.id]??={};o.g=o.g||STAGES.find(x=>x.id===s.id).g.map(x=>x[0]);o.g[k]=null},'החלק נמחק.')}
- else if(d.back1!==undefined)alter(e=>{delete e.st[s.id];delete e.it[s.id];delete e.or[s.id]},'השלב חזר לנוסח המקורי.');
- else if(d.delstage!==undefined){alter(e=>{(e.st[s.id]??={}).x=1});const u=clone(S.e),id=s.id;location.hash='list';setTimeout(()=>offer('השלב נמחק.',()=>{delete S.e.st[id].x;if(!Object.keys(S.e.st[id]).length)delete S.e.st[id];saveE()}),80)}
- else if(d.backall!==undefined)alter(e=>{Object.assign(e,NOE())},'הצ׳קליסט המקורי חזר.');
+ else if(d.back1!==undefined)back1(s.id);
+ else if(d.delstage!==undefined){alter(e=>{(e.st[s.id]??={}).x=1});const id=s.id;ed=true;location.hash='list';setTimeout(()=>offer('השלב נמחק.',()=>{delete S.e.st[id].x;if(!Object.keys(S.e.st[id]).length)delete S.e.st[id];saveE()}),80)}
+ else if(d.backall!==undefined)backAll();
+ else if(d.reset!==undefined)resetForm();
  else return false;return true};
 
 // ---- the opening screen: who is here, and what they came to do ----
@@ -588,8 +637,8 @@ addEventListener('pageshow',()=>{if(LS.length&&!location.hash)opening()});
 
 const cur=()=>LS.find(s=>'#'+s.id===location.hash);
 
-const listPage=()=>{const a=notesAll().length;$('lhead').innerHTML=headBar('צ׳קליסט לסקיפר חפיף','',ed?DONE:`<button class="mode" type="button" data-mode>${S.night?'יום':'לילה'}</button>`);$('lb').innerHTML=ed?editList():'';$('lb').hidden=!ed;$('tiles').hidden=$('after').hidden=ed;if(ed)return;
- $('nbtn').innerHTML=a?`<button class="sk-go calc" type="button" data-go="notes">${PEN}<span class="x">ההערות<small>${many(a,'הערה אחת','הערות')}, במקום אחד</small></span></button>`:'';const at=LS.filter(s=>{const n=count(s);return n&&n<items(s).length}).sort((a,b)=>newest(b.id)-newest(a.id))[0];$('tiles').innerHTML=LS.map(s=>{const n=count(s),a=items(s).length;
+const listPage=()=>{const a=notesAll().length,z=offAll();$('lhead').innerHTML=headBar('צ׳קליסט לסקיפר חפיף','',ed?DONE:`<button class="mode" type="button" data-mode>${S.night?'יום':'לילה'}</button>`);$('lb').innerHTML=ed?editList():'';$('lb').hidden=!ed;$('tiles').hidden=$('after').hidden=ed;if(ed)return;
+ $('nbtn').innerHTML=a||z?`<button class="sk-go calc" type="button" data-go="notes">${PEN}<span class="x">ההערות<small>${[a&&many(a,'הערה אחת','הערות'),z&&offN(z)].filter(Boolean).join(', ')}</small></span></button>`:'';const at=LS.filter(s=>{const n=count(s);return n&&n<items(s).length}).sort((a,b)=>newest(b.id)-newest(a.id))[0];$('tiles').innerHTML=LS.map(s=>{const n=count(s),a=items(s).length;
  return`<li><button class="tile${a&&n===a?' full':s===at?' now':''}" type="button" data-go="${s.id}"><i class="pc">${pic(s.id)}${notesIn(s).length?`<em class="nn">${many(notesIn(s).length,'הערה אחת','הערות')}</em>`:''}</i><span>${esc(s.n)}</span><small>${a&&n===a?'הכול מסומן':n?`${n} מתוך ${a}`:many(a,'סעיף אחד','סעיפים')}</small><i class="bar"><i style="width:${a?n/a*100:0}%"></i></i></button></li>`}).join('')};
 const chainGo='<button class="sk-btn go" type="button" data-go="chain">מחשבון שרשרת</button>';
 const extra=f=>{const v=(S.f[f]||'').trim()||GIVEN[f];return f&&v?` <strong>אצלנו: ${esc(v)}</strong>`:''};
@@ -597,10 +646,11 @@ const view=s=>{if(ed)return editStage(s);const t=S.t[s.id]||{},n=count(s),a=item
  $('stage').innerHTML=`<header class="head"><div><button class="sk-round back" type="button" data-go="list" aria-label="חזרה לכל השלבים"><svg viewBox="0 0 26 26"><path d="M9 3l10 10L9 23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>${esc(s.n)}</h1><output id="cnt"></output></div><i class="bar"><i id="pr"></i></i></header>
  <main class="sk-wrap stage"><div class="pc">${pic(s.id,1)}<button class="pen" type="button" data-edit>עריכה</button></div>
  ${S.c[s.id]&&!n?`<p class="msg">הרשימה התנקתה. הסימון האחרון היה ${when(S.c[s.id])}.</p>`:''}
- ${s.g.map((g,k)=>`${k===1&&s.gate?`<p class="gate">${esc(s.gate)}</p>`:''}<section class="sk-card"><h2 class="sk-h">${esc(g[0])}</h2>${s.id==='enter-bay'&&g[1].some(x=>x[0]==='bottom')?chainGo:''}${g[1].map(([id,w,b,d,f])=>`<div class="row" data-row="${esc(id)}"><button class="item" type="button" role="checkbox" aria-checked="${!!t[id]}" data-tick="${esc(id)}"><span class="tick">${CHECK}</span><span class="txt"><span class="who ${w}">${WHO[w]}</span><b>${esc(b)}</b>${d||extra(f)?`<em>${esc(d||'')}${extra(f)}</em>`:''}</span></button><button class="nb${noteOf(s.id,id)?' has':''}" type="button" data-note="${esc(id)}" aria-label="הערה: ${esc(b)}">${PEN}</button><div class="nt">${noteBox(s.id,id)}</div></div>`).join('')}</section>`).join('')}
+ ${s.g.map((g,k)=>`${k===1&&s.gate?`<p class="gate">${esc(s.gate)}</p>`:''}${g[1].length?`<section class="sk-card"><h2 class="sk-h">${esc(g[0])}</h2>${s.id==='enter-bay'&&g[1].some(x=>x[0]==='bottom')?chainGo:''}${g[1].map(([id,w,b,d,f])=>`<div class="row" data-row="${esc(id)}"><button class="item" type="button" role="checkbox" aria-checked="${!!t[id]}" data-tick="${esc(id)}"><span class="tick">${CHECK}</span><span class="txt"><span class="who ${w}">${WHO[w]}</span><b>${esc(b)}</b>${d||extra(f)?`<em>${esc(d||'')}${extra(f)}</em>`:''}</span></button><button class="nb${noteOf(s.id,id)?' has':''}" type="button" data-note="${esc(id)}" aria-label="הערה או שינוי: ${esc(b)}">${PEN}</button><div class="nt">${noteBox(s.id,id)}</div></div>`).join('')}</section>`:''}`).join('')}
  <p class="fin" id="fin" hidden></p>
  ${s.note?`<p class="note">${esc(s.note)}</p>`:''}
  ${s.stop.length?`<div class="sk-card bad stop"><h2 class="sk-h">${s.stopT||'עוצרים אם'}</h2><ul>${s.stop.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${offBox(s)||'<p class="did">סעיף לא מתאים לסירה שלכם? לוחצים על כפתור ההערה שלידו, ואז על ״אין כזה אצלנו״.</p>'}
  <div class="foot">${nx?`<button class="sk-btn" type="button" data-go="${nx.id}">הבא: ${esc(nx.n)}</button>`:''}<button class="sk-btn line" type="button" data-clear>לנקות את השלב</button></div></main>`;progress(s)};
 const progress=s=>{const n=count(s),a=items(s).length;$('cnt').textContent=`${n} מתוך ${a}`;$('pr').style.width=(a?n/a*100:0)+'%';
  $('fin').hidden=!a||n<a;if(a&&n===a)$('fin').textContent=`הכול מסומן, ${when(newest(s.id))}.`};
@@ -669,7 +719,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-clear]')&&s){const old=S.t[s.id];if(!old)return;last={id:s.id,old};delete S.t[s.id];delete S.c[s.id];S.st[s.id]=Date.now();save();render(true);
   $('undo').querySelector('span').textContent='השלב נקי, ומתחילים מחדש.';$('undo').hidden=false;clearTimeout(timer);timer=setTimeout(hideUndo,8000)}
 });
-$('undo').querySelector('button').onclick=()=>{if(last?.back)last.back();else if(last?.f){for(const k in S.f)if(S.f[k]!==last.f[k]){S.f[k]=last.f[k]||'';S.ft[k]=Date.now()}save();show()}else if(last?.boat){S.b.list[last.boat]=last.old;S.b.sel=last.boat;S.bt=Date.now();save()}else if(last){S.t[last.id]=last.old;S.st[last.id]=Date.now();save()}hideUndo();render()};
+$('undo').querySelector('button').onclick=()=>{document.activeElement?.blur?.();if(last?.back)last.back();else if(last?.f){for(const k in S.f)if(S.f[k]!==last.f[k]){S.f[k]=last.f[k]||'';S.ft[k]=Date.now()}save();show()}else if(last?.boat){S.b.list[last.boat]=last.old;S.b.sel=last.boat;S.bt=Date.now();save()}else if(last){S.t[last.id]=last.old;S.st[last.id]=Date.now();save()}hideUndo();render()};
 const mode=()=>{document.documentElement.classList.toggle('night',S.night);};
 $('fields').addEventListener('input',e=>{const k=e.target.dataset.f;S.f[k]=e.target.value;S.ft[k]=Date.now();save()});
 $('calc').addEventListener('input',e=>{const i=e.target,k=i.dataset.b;if(i.id==='depth'||i.id==='tide')D[i.id]=i.value;
@@ -706,7 +756,8 @@ const put=x=>{const got=readIn(x),n=Object.keys(got).length;if(!n){tell('לא מ
  const old={...S.f};for(const k in got){S.f[k]=got[k];S.ft[k]=Date.now()}keep();show();hideUndo();last={f:old};$('undo').querySelector('span').textContent=n===1?'נוסף פרט אחד.':`נוספו ${n} פרטים.`;$('undo').hidden=false;timer=setTimeout(hideUndo,8000);tell('');return true};
 const box=(v,lead)=>{$('bx').hidden=false;$('bxt').value=v;$('bxl').textContent=lead;$('bxgo').hidden=!!v;$('bxt').focus();if(v)$('bxt').select()};
 $('copy').onclick=async()=>{const x=details();if(!x){tell('עוד לא מילאתם פרטים.');return}
- try{await navigator.clipboard.writeText(x);tell('הועתק. אפשר לשלוח בהודעה, ובטלפון השני ללחוץ ״להדביק״.')}catch(e){box(x,'מסמנים הכול ומעתיקים')}};
+ try{await navigator.clipboard.writeText(x);tell('הועתק. בטלפון השני לוחצים על ״להדביק פרטים״.')}catch(e){box(x,'מסמנים הכול ומעתיקים')}};
+$('wsend').onclick=e=>{const x=details();if(!x){e.preventDefault();tell('עוד לא מילאתם פרטים.');return}$('wsend').href=wa(x);tell('בטלפון השני מעתיקים את ההודעה, פותחים את הצ׳קליסט ולוחצים על ״להדביק פרטים״.')};
 $('paste').onclick=async()=>{let x='';try{x=await navigator.clipboard.readText()}catch(e){box('','מדביקים כאן את הפרטים');return}if(!put(x))box('','מדביקים כאן את הפרטים')};
 $('bxgo').onclick=()=>{if(put($('bxt').value))$('bx').hidden=true};
 // the shared boat checks live in ./shared/. The link shows only once that page is really there; without reception, by what was seen last
