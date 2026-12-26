@@ -988,7 +988,7 @@ const TOPICS=[
  {id:'boat',n:'הסירה',s:'ימין, שמאל וסימני ידיים',lv:[0,13]},
  {id:'bay',n:'עגינה במפרץ',s:'עוגן וחבלים לחוף',lv:[6,1,2]},
  {id:'marina',n:'עגינה במרינה',s:'ירכתיים לרציף <small class="eg">(<bdi>Stern-to</bdi>)</small>',lv:[7,10,3,14]},
- {id:'along',n:'לצד הרציף',s:'עם ספרינגים <small class="eg">(<bdi>Alongside</bdi>)</small>',lv:[9]},
+ {id:'along',n:'לצד הרציף',s:'הסירה צמודה לרציף <small class="eg">(<bdi>Alongside</bdi>)</small>, עם ספרינגים',lv:[9]},
  {id:'leave',n:'יוצאים ומפליגים',s:'משחררים חבלים, ומה קורה בדרך',lv:[4,15]},
  {id:'safe',n:'שחייה ובטיחות',s:'שוחים, דינגי, וכשמשהו משתבש',lv:[16,11,17,5]},
  {id:'fun',n:'אתגרים',s:'טריקי, סבב מהיר, רצף',lv:[8,12,'s']},
@@ -2148,7 +2148,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='26.12, 13:49';
+const VER='26.12, 13:53';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -2447,7 +2447,7 @@ $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin sl
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 }
-if('serviceWorker'in navigator){const BUILD='8e730e9bb9',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='b85c7b86c4',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm())return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
