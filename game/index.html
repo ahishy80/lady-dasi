@@ -1588,7 +1588,7 @@ function endGame(s,st,line,score,low){
   run++;game=null;$('clock').hidden=true;$('score').hidden=true;trip[s.id]=Math.max(+trip[s.id]||0,st);visits[s.id]=(visits[s.id]||0)+1;
   const old=rec(s.id),better=score!=null&&(old==null||(low?score<old:score>old));if(better)seen['g-'+s.id]=score;save();S.handles=[];touch();
   bank(s.id,0,st*300,()=>{const nx=nextFrom(s),show=v=>s.unit?s.unit(v):v;
-  panel(`<p class="line">${line}</p><p class="stars" aria-label="${st} כוכבים מתוך 3">${starText(st)}</p>${score!=null?`<p class="gsub">${better&&old!=null?`<b>שיא חדש!</b> הקודם היה ${show(old)}`:old!=null?`השיא שלכם: ${show(rec(s.id))}`:`זה השיא שלכם: ${show(score)}`}</p>`:''}${rankBar()}<div class="acts">${btn('onward',nx?`הבאה: ${nx.n}`:'למפה','sun')}<div class="two">${btn('anew','עוד פעם','line')}${btn('games','עוד משחקונים','line')}</div></div>${knotBtn({hang:'fender',shore:'bowline'}[s.id])}`,'step1 good');
+  panel(`<p class="line">${line}</p><p class="stars" aria-label="${st} כוכבים מתוך 3">${starText(st)}</p>${score!=null?`<p class="gsub">${better&&old!=null?`<b>שיא חדש!</b> הקודם היה ${show(old)}`:old!=null?`השיא שלכם: ${show(rec(s.id))}`:`זה השיא שלכם: ${show(score)}`}</p>`:''}${rankBar()}<div class="acts">${btn('onward',nx?`הבאה: ${nx.n}`:'למפה','sun')}<div class="two">${btn('anew','עוד פעם','line')}${btn('games','עוד משחקונים','line')}</div></div>${knotBtn({hang:'fender',shore:'bowline',stopit:'cleat',hook:'mooring'}[s.id])}`,'step1 good');
   starsUp(st);if(st===3&&!still)confetti()})}
 
 /* 1. the opening: seven seconds to choose a rock */
@@ -1916,36 +1916,42 @@ async function countGame(s){
   if(r!==run)return;run++;r=run;game={press(){}};L=0;if(end==='bump'){bad++;buzz(140)}shout('עוגן למעלה!');await tween(700,k=>{pop=1-k;draw(.016)});if(r!==run)return;
   endGame(s,bad?bad>2?1:2:3,bad?bad>2?'העוגן למעלה. סופרים בקול, והפעם לאט.':'העוגן למעלה, והסקיפר ידע כל הזמן כמה נשאר.':'ספירה מושלמת. הסקיפר לא היה צריך לשאול אפילו פעם אחת.')}
 MORE.push({id:'count',tp:'bay',play:1,n:'סופרים שרשרת',g:'עוגן למטה ועוגן למעלה',start:countGame});
-/* ================= the two knots, on a moving rope =================
-   the simulation is /mnt/project-files/knots/knots.js (one name, KNOTS), written by its own thread. on the site it is fetched only when someone opens it (the private page carries it inside), lies over the game, and leaves everything under it as it was */
+/* ================= the four knots, on a moving rope =================
+   the simulation is /mnt/project-files/knots/v2/knots.js, copied to knots-page.js (one name, KNOTS), written by its own thread. on the site it is fetched only when someone opens it (the private page carries it inside), lies over the game, and leaves everything under it as it was */
 const hasKnots=()=>typeof KNOTS!=='undefined';
 const loadKnots=()=>hasKnots()?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='./knots.js?'+encodeURIComponent(VER);e.onload=()=>hasKnots()?ok():no();e.onerror=()=>{e.remove();no()};document.head.append(e)});
-const KNOT={fender:'קשר פנדר',bowline:'קשר הצלה'};
+const KNOT={fender:'קשר פנדר',bowline:'קשר הצלה',cleat:'קשירה לברווז',mooring:'חבל מורינג'},KNB={cleat:'לברווז',mooring:'מורינג'};
+/* the game's own settings, inside the simulation too: larger letters, and a calm or slow player gets the slow rope from the start */
+const KNBIG='.say p{font-size:22px}.say .top b{font-size:26px}.say .top small,.stage .hint,.legend span{font-size:17px}.views button{font-size:18px}@media(min-width:360px){.ctl button{font-size:18px}}';
+const knotSet=q=>{if(!q||!q.root)return;const c=(SET.t==='big'?KNBIG:'')+(still?'*{transition:none!important;animation:none!important}':'');if(c){const e=document.createElement('style');e.textContent=c;q.root.append(e)}
+  if(still||SET.p==='slow')q.root.getElementById('slow')?.click()};
 /* answers when it is closed: {tied,watched,helped}, or null when it could not open */
 let knv=0;
 async function openKnots(k){
   if(knv)return null;knv=1;document.body.classList.add('knv');const done=a=>{knv=0;document.body.classList.remove('knv');return a};
   try{await loadKnots()}catch{return done(await new Promise(ok=>{const v=document.createElement('div');v.className='kno';v.innerHTML='<div><p>ההדמיה עוד לא ירדה לטלפון. אפשר לנסות שוב כשתהיה קליטה.</p><button class="btn sun">חזרה</button></div>';v.querySelector('button').onclick=()=>{v.remove();ok(null)};document.body.append(v)}))}
-  return done(await new Promise(ok=>KNOTS.open({knot:k,onClose:a=>ok(a||{})})))}
+  return done(await new Promise(ok=>knotSet(KNOTS.open({knot:k,onClose:a=>ok(a||{})}))))}
 /* where a knot comes up, the way to it: not while a question waits, so it gives nothing away */
 const knotOf=b=>{if(!b)return null;if(b.kn!==undefined)return b.kn;const x=[(b.opts&&typeof b.opts==='object'?b.opts[0]:''),typeof b.t==='string'?b.t:'',typeof b.y==='string'?b.y:'',typeof b.why==='string'?b.why:''].join(' ');
+  if(/מגיע החבל העבה|המורינג מהצד השני|^ ?מושכים וקושרים|ממשיכים למשוך, עד (שמגיע )?העבה/.test(x))return'mooring';
   if(/קשר הצלה|לולאה סביב|קשורים לסלעים|מכינים חבלים|איזה סלע|את החבל לסלע|הגיע לסלע|בנחת, לצד השני/.test(x))return'bowline';
-  if(/קשר מוט|קשר פנדר|כרית מנופחת|תולים.{0,16}פנדר|תולים אותם בגובה|מכינים עוד בחוץ|חסר פנדר|עוד פנדר|גובה הפנדר|עושים עם הפנדר|פנדרים בצדדים|פנדרים גם מאחור/.test(x))return'fender';return null};
-const knotBtn=k=>k?`<button class="kn" data-kn="${k}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 20C10 24 19 21 19 14S11 5 9 11s6 11 16 8" fill="none" stroke="#7A5200" stroke-width="6.500" stroke-linecap="round"/><path d="M3 20C10 24 19 21 19 14S11 5 9 11s6 11 16 8" fill="none" stroke="#FFCF3F" stroke-width="4" stroke-linecap="round"/></svg>איך קושרים? <b>${KNOT[k]}</b></button>`:'';
+  if(/קשר מוט|קשר פנדר|כרית מנופחת|תולים.{0,16}פנדר|תולים אותם בגובה|מכינים עוד בחוץ|חסר פנדר|עוד פנדר|גובה הפנדר|עושים עם הפנדר|פנדרים בצדדים|פנדרים גם מאחור/.test(x))return'fender';
+  if(/קושרים לברווז|קושרים עליו|שמיני|לאיזו קרן|סיבוב שלם|פותחים עד הסיבוב|הופכים לולאה|שני חבלים מאחור\. המנוע|חבלים מאחור, והסירה באמצע|ארבעה חבלים/.test(x))return'cleat';return null};
+const knotBtn=k=>k?`<button class="kn" data-kn="${k}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 20C10 24 19 21 19 14S11 5 9 11s6 11 16 8" fill="none" stroke="#7A5200" stroke-width="6.500" stroke-linecap="round"/><path d="M3 20C10 24 19 21 19 14S11 5 9 11s6 11 16 8" fill="none" stroke="#FFCF3F" stroke-width="4" stroke-linecap="round"/></svg><span>איך קושרים <b>${KNB[k]||KNOT[k]}</b>?</span></button>`:'';
 $('panel').addEventListener('click',e=>{const b=e.target.closest('[data-kn]');if(!b)return;e.stopPropagation();openKnots(b.dataset.kn)},true);
 /* on the map: watch it, then tie it with a finger */
 const knotGame=k=>async s=>{
   run++;const r=run;game={press(){}};sc({scene:'quay',boat:{...QUAY},chain:[200,-60],gear:{fs:1,fp:1},L:sternTied()});cam(200,200,400);gp(KNOT[k]+'.');
   const a=await openKnots(k);if(r!==run)return;if(!a||!a.watched&&!a.tied)return home();
-  endGame(s,a.tied?a.helped?2:3:1,a.tied?KNOT[k]+'! נסו גם עם חבל אמיתי.':'ראיתם איך קושרים. עכשיו נסו באצבע.')};
-MORE.push({id:'fknot',tp:'marina',play:1,kn:1,n:'קשר פנדר',g:'רואים, ואז קושרים באצבע',start:knotGame('fender')},{id:'bowl',tp:'safe',play:1,kn:1,n:'קשר הצלה',g:'רואים, ואז קושרים באצבע',start:knotGame('bowline')});
+  endGame(s,a.tied?a.helped?2:3:1,a.tied?(KNB[k]?'קשרתם '+KNB[k]:KNOT[k])+'! נסו גם עם חבל אמיתי.':'ראיתם איך קושרים. עכשיו נסו באצבע.')};
+MORE.push({id:'fknot',tp:'marina',play:1,kn:1,n:'קשר פנדר',g:'רואים, ואז קושרים באצבע',start:knotGame('fender')},{id:'bowl',tp:'safe',play:1,kn:1,n:'קשר הצלה',g:'רואים, ואז קושרים באצבע',start:knotGame('bowline')},{id:'cleat',tp:'marina',play:1,kn:1,n:'קשירה לברווז',g:'רואים, ואז קושרים באצבע',start:knotGame('cleat')},{id:'mline',tp:'moor',play:1,kn:1,n:'חבל מורינג',g:'רואים, ואז קושרים באצבע',start:knotGame('mooring')});
 STOPS.push(...MORE);
 /* the map, in parts: name, stops in order */
-const PARTS=[['על הסירה',['boat','orders']],['מפרץ',['bay','rocks','bowl','shore','swim','mob','leave','count','haul']],['מרינה, עם עוגן',['marina','fknot','hang','throwit','depart','fendit']],['לצד הרציף',['along','stopit','cast']],['מרינה, עם מורינג',['moor','hook','out','letgo']],['האתגר',['full']],['רוצים עוד?',['safe','help','knot','dink','sail','deck','night','life']]];
+const PARTS=[['על הסירה',['boat','orders']],['מפרץ',['bay','rocks','bowl','shore','swim','mob','leave','count','haul']],['מרינה, עם עוגן',['marina','fknot','hang','throwit','depart','fendit']],['לצד הרציף',['along','cleat','stopit','cast']],['מרינה, עם מורינג',['moor','mline','hook','out','letgo']],['האתגר',['full']],['רוצים עוד?',['safe','help','knot','dink','sail','deck','night','life']]];
 /* the way itself ends with the whole manoeuvre; the rest is for whoever wants more */
 const isMore=s=>PARTS[6][1].includes(s.id);
 /* one line that makes you want the next one */
-const HOOK={count:'כמה שרשרת צריך, ומי סופר?',fknot:'הפנדר תלוי על הקשר הזה.',bowl:'הקשר שלא מחליק, ותמיד נפתח.',shore:'שחיין, חבל וכמה מדוזות.',haul:'מושכים ועוצרים בזמן.',cast:'הרוח מצמידה אותנו לרציף. איך יוצאים?',rocks:'שבע שניות להציל סירה.',boat:'קודם כל, איפה פה ימין?',orders:'הסקיפר צועק. כמה תספיקו בחצי דקה?',fendit:'סירות נסחפות אליכם, ויש לכם פנדר אחד.',stopit:'אין לסירה בלמים. כמה קרוב תעזו?',throwit:'חמש זריקות, ורציף שלם מסתכל.',bay:'הרוח דוחפת אתכם אל הסלעים. איזה חבל קודם?',swim:'המים מושלמים. מה עושים רגע לפני שקופצים?',leave:'לצאת זה כמעט כמו להיכנס, רק הפוך.',marina:'צפוף, יש קהל על הרציף, ומישהו צועק ״זרוק!״',along:'סירה של כמה טונות, ואין לה בלמים.',moor:'שני חבלים מאחור, שניים מלפנים. מי קודם?',out:'הסירה תצא מהרציף לבד, בלי מנוע. איך?',depart:'לצאת בלי לקחת איתנו את הרציף.',full:'כל מה שלמדתם, בכניסה אחת רצופה.',safe:'יש ריח גז במטבח. במה לא נוגעים?',help:'כפתור אדום אחד. מתי לוחצים עליו?',knot:'קשר אחד קטן, והוא מחזיק סירה שלמה.',dink:'הסירה הקטנה שתמיד מפילה מישהו למים.',sail:'הרגע שבו מכבים מנוע, ופתאום שקט.',deck:'איך מגיעים לחרטום בלי להירטב?',night:'שלוש בלילה, ורעש מוזר.',life:'מקלחת, שירותים, ומי שהשתתק פתאום.'};
+const HOOK={count:'כמה שרשרת צריך, ומי סופר?',fknot:'הפנדר תלוי על הקשר הזה.',bowl:'הקשר שלא מחליק, ותמיד נפתח.',cleat:'חבל אחד, ברווז אחד, והסירה לא זזה.',mline:'חבל דק ביד, והעבה עוד במים. מושכים!',shore:'שחיין, חבל וכמה מדוזות.',haul:'מושכים ועוצרים בזמן.',cast:'הרוח מצמידה אותנו לרציף. איך יוצאים?',rocks:'שבע שניות להציל סירה.',boat:'קודם כל, איפה פה ימין?',orders:'הסקיפר צועק. כמה תספיקו בחצי דקה?',fendit:'סירות נסחפות אליכם, ויש לכם פנדר אחד.',stopit:'אין לסירה בלמים. כמה קרוב תעזו?',throwit:'חמש זריקות, ורציף שלם מסתכל.',bay:'הרוח דוחפת אתכם אל הסלעים. איזה חבל קודם?',swim:'המים מושלמים. מה עושים רגע לפני שקופצים?',leave:'לצאת זה כמעט כמו להיכנס, רק הפוך.',marina:'צפוף, יש קהל על הרציף, ומישהו צועק ״זרוק!״',along:'סירה של כמה טונות, ואין לה בלמים.',moor:'שני חבלים מאחור, שניים מלפנים. מי קודם?',out:'הסירה תצא מהרציף לבד, בלי מנוע. איך?',depart:'לצאת בלי לקחת איתנו את הרציף.',full:'כל מה שלמדתם, בכניסה אחת רצופה.',safe:'יש ריח גז במטבח. במה לא נוגעים?',help:'כפתור אדום אחד. מתי לוחצים עליו?',knot:'קשר אחד קטן, והוא מחזיק סירה שלמה.',dink:'הסירה הקטנה שתמיד מפילה מישהו למים.',sail:'הרגע שבו מכבים מנוע, ופתאום שקט.',deck:'איך מגיעים לחרטום בלי להירטב?',night:'שלוש בלילה, ורעש מוזר.',life:'מקלחת, שירותים, ומי שהשתתק פתאום.'};
 {const o=PARTS.flatMap(p=>p[1]);STOPS.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 /* similar questions: another place, another side, other words. each call builds a fresh one */
 let springTurn=false;
@@ -2355,7 +2361,7 @@ function withLesson(s,list){
   const nx=list[where],pre=nx.pre;const next={...nx,pre:async()=>{if(back){S=clone(back);const v=S.view;S.marks=[];paint();setView(v);windChip()}await pre?.()}};
   return[...list.slice(0,where),...L,next,...list.slice(where+1)]}
 /* the way: the next lesson. games are for whoever wants, after the lesson they belong to */
-const AFTER={orders:'boat',rocks:'bay',shore:'bay',mob:'swim',count:'leave',haul:'leave',hang:'marina',throwit:'marina',fendit:'depart',stopit:'along',hook:'moor',letgo:'out',bowl:'bay',fknot:'marina'};
+const AFTER={orders:'boat',rocks:'bay',shore:'bay',mob:'swim',count:'leave',haul:'leave',hang:'marina',throwit:'marina',fendit:'depart',stopit:'along',hook:'moor',letgo:'out',bowl:'bay',fknot:'marina',cleat:'along',mline:'moor'};
 const isOpen=()=>true;
 const nextStop=()=>STOPS.find(s=>!s.play&&!trip[s.id]);
 
@@ -2397,7 +2403,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='26.12, 15:52';
+const VER='26.12, 16:26';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -2884,7 +2890,7 @@ $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin sl
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 }
-if('serviceWorker'in navigator){const BUILD='8691fb80a7',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='b0807cffe3',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
