@@ -239,6 +239,27 @@ h1,h2,p{margin:0}
 #game #scene,#game #scene.bob,#game #scene.low{min-height:112px}#panel{flex:0 1 auto;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}#panel>*{flex-shrink:0}
 /* white words over sand and stone get a ground of their own */
 #wchip span{display:inline-block;background:#05364Fd9;border-radius:10px;padding:2px 7px 3px;text-shadow:none;margin:0 -4px;white-space:nowrap}
+
+/* ---- shine: the map ---- */
+.far-b{position:absolute;left:-30px;width:20px;height:34px;pointer-events:none;animation:sailby linear infinite;will-change:transform}.far-b svg{width:100%;height:100%;overflow:visible;transform:rotate(82deg)}.far-b.rv svg{transform:rotate(-82deg)}.far-b.rv{animation-direction:reverse}
+@keyframes sailby{from{transform:translate(0,14px)}50%{transform:translate(calc(var(--w)/2 + 30px),-4px)}to{transform:translate(calc(var(--w) + 60px),10px)}}
+.nstar{position:absolute;left:0;width:100%;pointer-events:none;animation:twinkle 4.2s ease-in-out infinite}.nstar.s1{animation-delay:-1.4s;animation-duration:5.3s}.nstar.s2{animation-delay:-3s;animation-duration:3.6s}@keyframes twinkle{50%{opacity:.25}}
+.beam{position:absolute;width:0;height:0;pointer-events:none}.beam::before{content:'';position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FFF2C0;box-shadow:0 0 0 3px #D8362B,0 0 0 6px #fff,0 0 22px 10px #FFD76A99}.beam i{position:absolute;left:0;top:-24px;width:150px;height:48px;background:linear-gradient(90deg,#FFE9A0a6,#FFE9A000);clip-path:polygon(0 47%,100% 0,100% 100%,0 53%);transform-origin:0 50%;animation:spin 11s linear infinite;will-change:transform}
+.shoot{position:absolute;width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#fff0);transform:rotate(-32deg);opacity:0;pointer-events:none;animation:shoot 13s 3s ease-in infinite}@keyframes shoot{0%,93%{opacity:0;transform:rotate(-32deg) translateX(60px)}95%{opacity:.95}100%{opacity:0;transform:rotate(-32deg) translateX(-190px)}}
+.cloud{position:absolute;left:-340px;width:320px;height:190px;pointer-events:none;background:radial-gradient(closest-side at 38% 55%,#02303f30,#02303f00),radial-gradient(closest-side at 64% 42%,#02303f2b,#02303f00);animation:cloud 64s linear infinite;will-change:transform}.cloud.c2{animation-duration:83s;animation-delay:-37s}@keyframes cloud{to{transform:translate(1100px,-70px)}}
+/* a stop that is done shines once in a while, like glass in the sun */
+.stop.done:not(.pill)>i{position:relative;overflow:hidden}.stop.done:not(.pill)>i::after{content:'';position:absolute;inset:-30%;background:linear-gradient(115deg,#fff0 42%,#ffffffb8 50%,#fff0 58%);transform:translateX(-90%);animation:glass 7s ease-in-out infinite}.stop.done:not(.pill):nth-of-type(3n)>i::after{animation-delay:-2.3s!important}.stop.done:not(.pill):nth-of-type(3n+1)>i::after{animation-delay:-4.6s!important}@keyframes glass{0%,82%{transform:translateX(-90%)}100%{transform:translateX(90%)}}
+/* ---- in a stop: life under the water ---- */
+#slife{position:absolute;inset:0;overflow:hidden}.swim{position:absolute;left:-26%;top:26%;width:86px;opacity:.34;animation:swimby 27s linear infinite;will-change:transform}#slife .swim svg{position:static;display:block;width:100%;height:auto;overflow:visible}.swim.up{top:70%;animation-name:swimup}.swim.k1{width:60px;opacity:.5;animation-duration:38s}.swim.k2{width:74px;opacity:.36;animation-duration:33s}.swim.small{width:52px;opacity:.24}
+@keyframes swimby{from{transform:translate(0,0) rotate(8deg)}50%{transform:translate(80vw,9vh) rotate(4deg)}to{transform:translate(165vw,0) rotate(-9deg)}}@keyframes swimup{from{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(80vw,-17vh) rotate(-8deg)}to{transform:translate(165vw,-22vh) rotate(2deg)}}
+.fl{animation:paddle 2.6s ease-in-out infinite}.fl.b{animation-name:paddle2}@keyframes paddle{50%{transform:rotate(-26deg)}}@keyframes paddle2{50%{transform:rotate(26deg)}}.wg{animation:wing 2.2s ease-in-out infinite}@keyframes wing{50%{transform:scaleY(.72)}}
+.tapr{position:absolute;width:0;height:0;pointer-events:none;z-index:1}.tapr::before,.tapr::after{content:'';position:absolute;left:-26px;top:-26px;width:52px;height:52px;box-sizing:border-box;border-radius:50%;border:2.5px solid #ffffffb3;animation:tapr .62s ease-out both}.tapr::after{animation-delay:.1s;border-width:1.5px}@keyframes tapr{from{transform:scale(.15);opacity:.95}to{transform:scale(1.15);opacity:0}}
+/* fireworks */
+.fw{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}.fw b{position:absolute;width:0;height:0}.fw i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;opacity:0;animation:spark 1.25s cubic-bezier(.1,.7,.3,1) both}@keyframes spark{0%{opacity:1;transform:rotate(var(--a)) translateX(4px)}60%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--l)) scale(.4)}}
+.fw u{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;opacity:0;mask:radial-gradient(#000,#0000 68%);-webkit-mask:radial-gradient(#000,#0000 68%);animation:flash .9s ease-out both}@keyframes flash{0%{opacity:.75;transform:scale(.2)}100%{opacity:0;transform:scale(1.3)}}
+/* the main button: a glint, now and then */
+.acts .btn.sun,.btn.sun{position:relative;overflow:hidden}.acts .btn.sun::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff0 44%,#ffffff8c 50%,#fff0 56%);transform:translateX(100%);animation:glint2 6s 1.6s ease-in-out infinite;pointer-events:none}@keyframes glint2{0%,80%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.calm .far-b,.calm .nstar,.calm .beam i,.calm .shoot,.calm .cloud,.calm .stop.done:not(.pill)>i::after,.calm .swim,.calm .fl,.calm .wg,.calm .tapr::before,.calm .tapr::after,.calm .fw i,.calm .fw u,.calm .acts .btn.sun::after{animation:none!important}
 </style>
 </head>
 <body>
@@ -454,7 +475,7 @@ const seaTurn=(t,h)=>{const o=Math.max(0,Math.min(1,(h-.5)/.03));if(!o||S.spots)
 function paint(){const wet=WET[S.scene],full=backdrop(S),m=wet&&NETRX.exec(full),land=m?full.slice(m.index+m[0].length):'',rot=h=>`<g transform="rotate(${S.rot||0} 200 200)">${h}</g>`,P=pieces(S),rest=['',windArt(S),rot(gOf(P)),marks(S),handles(S)];
   $('sw').innerHTML=m?rot(seaTurn(full.slice(0,m.index),hourNow())):'';$('sl').innerHTML=m?rot(land.replace(NBRX,''))+skyLight(hourNow())+rot((land.match(NBRX)||[]).join('')):rot(full);
   $('srain').hidden=!m;const c=$('scau');c.hidden=!m;if(m)c.firstChild.firstChild.style.opacity=m[1];
-  trail=[];svg.innerHTML=rest.map((h,i)=>`<g id="ly${i}">${h}</g>`).join('');drawn={g:$('ly2').firstElementChild,P,rot:S.rot||0};windChip();fitSea()}
+  trail=[];svg.innerHTML=rest.map((h,i)=>`<g id="ly${i}">${h}</g>`).join('');drawn={g:$('ly2').firstElementChild,P,rot:S.rot||0};windChip();fitSea();sealife()}
 /* the light keeps the scale of the picture under it, whatever the camera does */
 let seaK=0;
 function fitSea(){const box=$('scene'),w=box.clientWidth,h=box.clientHeight,[x,y,a,b]=view||[0,0,400,400];if(!w||!h)return;const k=Math.min(w/a,h/b),px=(x+a/2)%250,py=(y+b/2)%250,d=$('scau').firstChild;
@@ -1919,6 +1940,7 @@ const LITE={
  along:()=>({3:()=>{S.al={f:0,a:0};repaint()}}),
  cast:()=>({1:0,3:()=>{S.marks=[];S.over=bowF(1);repaint();touch()}}),
  moor:c=>({0:async()=>{sc({scene:'quay',wind:c.a,boat:{x:200,y:-150,r:0},gear:{fs:1,fp:1,ls:'ok',lp:'ok'},mo:moAll({m:'low'})});cam(200,60,470);await moveBoat({y:110},1700,1)},3:async()=>{S.marks=[];touch();await looseQ(c.w);await looseQ(c.l);await wait(250)},5:()=>{S.mo[c.w]={m:'bow',sl:1.1};S.over='';repaint()},8:()=>{S.mo[c.l]={m:'bow',sl:.6};repaint()}}),
+ drive:()=>({5:0}), tug:()=>({7:0}),
  out:c=>({1:0,3:()=>{S.L[c.l]=null;S.marks=[];repaint();touch()},5:0}),
 };
 function build(s,c){
@@ -2136,6 +2158,111 @@ async function countGame(s){
   if(r!==run)return;run++;r=run;game={press(){}};L=0;if(end==='bump'){bad++;buzz(140)}shout('עוגן למעלה!');await tween(700,k=>{pop=1-k;draw(.016)});if(r!==run)return;
   endGame(s,bad?bad>2?1:2:3,bad?bad>2?'העוגן למעלה. סופרים בקול, והפעם לאט.':'העוגן למעלה, והסקיפר ידע כל הזמן כמה נשאר.':'ספירה מושלמת. הסקיפר לא היה צריך לשאול אפילו פעם אחת.')}
 MORE.push({id:'count',tp:'bay',play:1,n:'סופרים שרשרת',g:'עוגן למטה ועוגן למעלה',start:countGame});
+/* ================= the dinghy: driving it, and moving the big boat with it ================= */
+/* close up: the driver sits aft with the tiller in hand. a = the tiller to one side, r = where the bow looks */
+const DINT=(r=0,a=0,x=200,y=200,one)=>`<g transform="translate(${x} ${y}) rotate(${r})">${DINB(0,0)}${one?'':manB(0,-46,'#F7C948')}${manB(a>0?-23:23,50,'#E8542B')}<g transform="translate(0 88) rotate(${a})"><path d="M0 0V-34" stroke="#152430" stroke-width="9" stroke-linecap="round"/><path d="M0-34V-54" stroke="#F2701D" stroke-width="11" stroke-linecap="round"/><rect x="-17" y="-8" width="34" height="42" rx="11" fill="#152430"/><path d="M-9 4H9" stroke="#5F7580" stroke-width="4" stroke-linecap="round"/></g></g>`;
+const dintP=(r=0,a=0)=>{sc({scene:'open',over:DINT(r,a)});cam(200,200,400)};
+/* tied on the side, well aft: a fender between them, one line forward, one aft, one that holds it close */
+const DSIDE=(b,g,out=0,up=0)=>{const p=onBoat(b,g*(59+out),44+up);return{x:p[0],y:p[1],r:b.r}};
+const DTIE=(b,g,n=3,f=1)=>{const q=(x,y)=>onBoat(b,g*x,y).map(v=>+v.toFixed(1)),L=[[q(40,-14),q(59,28)],[q(37,70),q(55,58)],[q(41,42),q(53,42)]];
+  return(f?`<g transform="translate(${q(47.5,34)}) rotate(${b.r}) scale(.62)">${fend(0,0)}</g>`:'')+L.slice(0,n).map(([a,c])=>thin(`M${a}L${c}`,2)).join('')};
+const tugS=(o={},g=1,n=3)=>{const b=o.boat||{x:200,y:200,r:0};sc({scene:'open',wind:20,own:'x',boat:b,dinghy:DSIDE(b,g),over:DTIE(b,g,n),...o})};
+const tugP=()=>{tugS();cam(200,200,340)};
+/* the bow, pushed: she turns about her middle, and the dinghy stays on her */
+const PUSHB=(g,k)=>{const b={x:200-g*16*k,y:206,r:-g*34*k},p=onBoat(b,g*55,-50);return{b,d:{x:p[0],y:p[1],r:b.r-g*90}}};
+const pushP=()=>{const q=PUSHB(1,.4);sc({scene:'open',wind:20,own:'x',boat:q.b,dinghy:q.d});cam(200,200,340)};
+const backP=()=>{sc({scene:'open',k:.8,wind:0,boat:{x:200,y:150,r:0},chain:[200,-10],dinghy:{x:200,y:300,r:0}});cam(200,190,400)};
+MORE.push({id:'drive',tp:'safe',n:'נוהגים בדינגי',k:'הידית עובדת הפוך, ליד שחיינים נוסעים לאט, ולסירה חוזרים נגד הרוח.',make:c=>{const g=c.mx?-1:1,a=g>0?25:-30,B={x:200,y:160,r:a},A={at:onBoat(B,0,112),up:onBoat(B,0,-122)};return[
+  {pre:async()=>{dintP();await wait(300)},t:'מתניעים! באיזה מצב ההילוך?',opts:['בניוטרל','קדימה, כדי לחסוך זמן'],act:async i=>{if(!i){S.marks=[say(200,40,'עובד ועומד במקום',GN)];touch();return wait(700)}await tween(700,k=>{S.over=DINT(0,0,200,200-120*k,1)+(k<.35?manB(200,154-120*k,'#F7C948'):`<g transform="translate(${200+60*k} 190) scale(1.6)">${swimmer(0,0,'#F7C948')}</g>`)});await wait(500)},y:'המדחף עומד, וגם הדינגי.',n:'הדינגי קפץ קדימה, ומי שלא ישב נפל.',en:'neutral',why:'בניוטרל המדחף לא מסתובב. חוט הביטחון על היד, ורק אז מתניעים. אחר כך משחררים את החבל, ובסוף מכניסים הילוך.',tw:'kill'},
+  {redo:1,pre:async()=>{dintP();await wait(200)},t:`רוצים לפנות ${g>0?'ימינה':'שמאלה'}. לאן דוחפים את הידית?`,tap:{l:[132,244,'שמאלה'],r:[268,244,'ימינה']},ok:g>0?'l':'r',act:async id=>{const s=id==='r'?1:-1;await tween(500,k=>{S.over=DINT(0,s*30*k)});await tween(1200,k=>{S.over=DINT(-s*48*k,s*30,200-s*46*k*k,200-34*k)});S.marks=[say(200,344,`החרטום פונה ${s>0?'שמאלה':'ימינה'}`,id===(g>0?'l':'r')?GN:RD)];touch();await wait(700)},y:'נכון. הידית לצד אחד, והחרטום לצד השני.',n:'הדינגי פנה בדיוק לצד ההפוך.',why:'הידית מזיזה את המנוע, והוא דוחף את הירכתיים הצידה. לכן החרטום הולך לצד השני. אחרי דקה הידיים כבר זוכרות.',tw:'tiller'},
+  {pre:async()=>{S.marks=[];sc({scene:'open',k:.8,wind:20,boat:{x:200-g*70,y:290,r:0},dinghy:{x:200-g*10,y:330,r:0}});cam(200,200,400);await wait(200)},t:'יוצאים לדרך, לאט.',hold:'קצת גז',ms:2600,f:k=>{const x=200+g*(-10+80*Math.sin(k*2.6)),y=330-240*k;S.dinghy={x,y,r:g*40*Math.cos(k*2.6)}},act:()=>{},why:'מסובבים את הידית לאט. גז פתאומי מרים את החרטום, ומי שיושב מקדימה עף אחורה.'},
+  {redo:1,pre:async()=>{sc({scene:'open',k:.8,wind:20,boat:{x:200-g*120,y:120,r:0},dinghy:{x:200,y:320,r:0},over:swimmer(200+g*8,170)});cam(200,200,400);await wait(200)},t:'יש שחיין בדרך. מה עושים?',opts:['מאטים ועוקפים אותו מרחוק','ממשיכים ישר, הוא יזוז'],act:async i=>{if(!i){await tween(1700,k=>{S.dinghy={x:200+g*104*Math.sin(k*1.9),y:320-230*k,r:g*42*Math.cos(k*3)}});S.marks=[say(200+g*8,212,'״תודה!״',GN,16)];touch();return wait(500)}await tween(600,k=>{S.dinghy={x:200,y:320-98*k,r:0}});S.bang=[200+g*6,196];repaint();await wait(500)},y:'לאט, ורחוק ממנו.',n:'הוא לא ראה ולא שמע אתכם.',en:'dink',why:'מי ששוחה כמעט לא רואה דינגי שמתקרב. צריך להתקרב אליו? מכבים את המנוע.',tw:'dslow'},
+  {redo:1,pre:async()=>{const b={...B};S.marks=[];sc({scene:'open',k:.8,wind:a,boat:b,chain:onBoat(b,0,-190),dinghy:{x:200+g*120,y:210,r:-g*90}});cam(200,170,430);await wait(300)},t:'חוזרים לסירה. מאיזה צד מתקרבים?',tap:{at:[...A.at,'מאחור'],up:[...A.up,'מלפנים']},ok:'at',act:async(id,ok)=>{const d0={...S.dinghy},p=ok?onBoat(B,0,132):onBoat(B,0,-150),r=ok?a:a+180,q=ok?onBoat(B,0,84):onBoat(B,12,-74);S.handles=[];touch();const r0=d0.r,dr=((r-r0)%360+540)%360-180;await tween(1000,k=>{S.dinghy={x:d0.x+(p[0]-d0.x)*k,y:d0.y+(p[1]-d0.y)*k,r:r0+dr*k}});await tween(ok?1300:450,k=>{S.dinghy={x:p[0]+(q[0]-p[0])*k,y:p[1]+(q[1]-p[1])*k,r}});if(!ok){S.bang=q;repaint()}else{S.marks=[say(200,330,'נעצר לבד',GN)];touch()}await wait(600)},y:'נגד הרוח. היא בולמת את הדינגי במקומכם.',n:'הרוח דחפה אתכם על הסירה.',en:'wind',why:'מסתכלים על הדגל: הוא מתנופף הלאה מהרוח. מגיעים מהצד שאליו הוא מתנופף, עם הפנים אל הרוח.',tw:'dapp'},
+  {pre:async()=>{const b={x:200,y:150,r:0};S.marks=[];sc({scene:'open',wind:0,boat:b,chain:[200,-20],dinghy:{x:200,y:300,r:0}});cam(200,210,330);await wait(300)},t:'עוד רגע נוגעים בירכתיים. מה עם הגז?',opts:['ניוטרל, וגולשים לאט','עוד קצת, כדי להגיע'],act:async i=>{await tween(i?380:1500,k=>{S.dinghy={x:200,y:300-(i?66:52)*k,r:0}});if(i){S.bang=[200,228];repaint()}await wait(500)},y:'נגיעה קטנה, ומישהו תופס את הסולם.',n:'בום. לדינגי אין בלמים.',en:'neutral',why:'גם דינגי ממשיך לגלוש אחרי שמורידים גז. מי שיושב מקדימה כבר מחזיק את החבל ביד.',tw:'dslow'},
+  {pre:async()=>{S.bang=0;S.marks=[];S.dinghy={x:200,y:244,r:0};repaint();touch()},t:'הגעתם. מה קודם?',opts:['מישהו קושר את הדינגי','כולם עולים לסירה'],act:async i=>{if(!i){S.dinghy={...S.dinghy,empty:1};S.over=thin('M200 228L212 214',2.4);repaint();S.marks=[say(200,300,'״קשור!״',GN)];touch();return wait(700)}await tween(1300,k=>{S.dinghy={x:200+g*46*k,y:244+80*k,r:g*50*k}});await wait(300)},y:'קשור. ורק אז עולים, אחד אחד.',n:'הראשון עלה, והדינגי התרחק עם כל השאר.',en:'dink',why:'מי שדורך ועולה דוחף את הדינגי אחורה. חבל קצר לברווז מחזיק אותו במקום.',tw:'board'},
+ ]}},
+ {id:'tug',tp:'safe',n:'הדינגי מזיז את הסירה',k:'צמוד, מאחור בצד, ולאט. הסקיפר בהגה.',make:c=>{const g=c.mx?-1:1,B0={x:200,y:200,r:0},rt=g>0?['מימין','שמאלה','ימינה']:['משמאל','ימינה','שמאלה'];return[
+  {pre:async()=>{sc({scene:'open',wind:20,own:'x',boat:{...B0},dinghy:{x:200+g*118,y:300,r:-g*20}});cam(200,200,400);S.marks=[say(200,70,'המנוע לא עובד')];touch();await wait(300)},t:'אין מנוע, והים שקט. מה יכול להזיז אותנו?',opts:['הדינגי, כשהוא קשור לצד שלנו','כולם חותרים במשוטים'],act:async i=>{S.marks=[];touch();if(i){await tween(900,k=>{S.boat={...B0,x:200+2*Math.sin(k*12)}});return wait(300)}const d=S.dinghy,q=DSIDE(B0,g,26);await tween(1300,k=>{S.dinghy={x:d.x+(q.x-d.x)*k,y:d.y+(q.y-d.y)*k,r:d.r*(1-k)}});await wait(300)},y:'מנוע קטן מזיז סירה גדולה, לאט לאט.',n:'הסירה שוקלת כמה טונות. היא לא הרגישה כלום.',en:'dink',why:'הסקיפר מחליט אם עושים את זה, ורק בים שקט. ברוח חזקה נשארים על העוגן ומזמינים עזרה.',tw:'tugcalm'},
+  {redo:1,pre:async()=>{S.marks=[];sc({scene:'open',wind:20,own:'x',boat:{...B0},dinghy:DSIDE(B0,g,50)});cam(200,200,340)},t:'איפה קושרים אותו?',tap:{aft:[200+g*66,244,'מאחור, בצד'],fore:[200+g*66,138,'ליד החרטום']},ok:'aft',act:async(id,ok)=>{S.handles=[];touch();const d={...S.dinghy},q=DSIDE(B0,g,0,ok?0:-104);await tween(900,k=>{S.dinghy={x:d.x+(q.x-d.x)*k,y:d.y+(q.y-d.y)*k,r:0}});if(!ok)await tween(1000,k=>{S.boat={...B0,r:-g*30*k};S.dinghy=DSIDE(S.boat,g,0,-104)});await wait(400)},y:'שם הוא דוחף כמעט כמו המנוע שלנו.',n:'מקדימה הוא בעיקר מסובב לנו את החרטום.',why:'קרוב לירכתיים הדחיפה ישרה יותר, וההגה שלנו עוד עוזר לכוון.',tw:'tugside'},
+  {pre:async()=>{S.marks=[];S.boat={...B0};S.dinghy=DSIDE(B0,g,16);S.over='';repaint();touch();await cam(200+g*30,230,220,700)},t:'הוא מתקרב לסירה. איפה הידיים?',opts:['בתוך הדינגי','בחוץ, תופסות את הסירה'],act:async i=>{await tween(700,k=>{S.dinghy=DSIDE(B0,g,16*(1-k));S.over=`<g transform="translate(${200+g*47.5} 234) scale(.62)">${fend(0,0)}</g>`});if(i){S.bang=[200+g*48,238];repaint()}await wait(500)},y:'הפנדר סופג את המכה, לא האצבעות.',n:'גל קטן, והאצבעות באמצע.',en:'fender',why:'שתי סירות נצמדות בבת אחת. מחזיקים בחבל, אף פעם לא בשפה, ופנדר נשאר ביניהן.',tw:'tugpush'},
+  {pre:async()=>{S.bang=0;S.dinghy=DSIDE(B0,g);S.over=DTIE(B0,g,0);repaint()},t:'שלושה חבלים: אחד קדימה, אחד אחורה, ואחד שמצמיד.',go:'קושרים צמוד',act:async()=>{for(const n of[1,2,3]){S.over=DTIE(B0,g,n);repaint();buzz(12);await wait(500)}S.marks=[say(200,326,'״דינגי קשור!״',GN,15)];touch();await wait(700)},kn:['cleat','fender'],why:'החבלים מתוחים היטב, כדי ששתי הסירות יזוזו כמו אחת. חבל רפוי נמתח בבת אחת, והדינגי קופץ.'},
+  {pre:async()=>{S.marks=[];touch();await cam(200,190,380,700)},t:'מי מכוון עכשיו?',opts:['הסקיפר, מההגה','מי שיושב בדינגי'],act:async i=>{S.marks=[i?say(200,320,'״לאן נוסעים?״',RD):say(200,320,'״קצת קדימה!״')];touch();await wait(700)},y:'הדינגי הוא המנוע. ההגה נשאר אצל הסקיפר.',n:'מי שיושב למטה לא רואה לאן נוסעים.',why:'בדינגי מחזיקים את הידית ישר ומחכים לסימנים. המנוע שלו רועש, ולכן קובעים מראש סימני ידיים.',tw:'tugside'},
+  {pre:()=>{S.marks=[];touch()},t:'הסקיפר: ״קצת קדימה!״',hold:'גז קטן',ms:3000,f:k=>{const q=k*k,b={x:200-g*9*q,y:200-70*q,r:-g*9*q};S.boat=b;S.dinghy=DSIDE(b,g);S.over=DTIE(b,g)},act:()=>{},why:'לסירה הגדולה לוקח זמן לזוז. לא מוסיפים גז, מחכים לה.'},
+  {redo:1,pre:async()=>{const b={x:200,y:250,r:0};tugS({boat:b,marks:[]},g);cam(200,200,400);await wait(200)},t:`הדינגי דוחף ${rt[0]}. לאן החרטום נמשך?`,opts:[rt[1],rt[2]],act:async()=>{await tween(1800,k=>{const b={x:200-g*34*k*k,y:250-100*k,r:-g*38*k*k};S.boat=b;S.dinghy=DSIDE(b,g);S.over=DTIE(b,g)});await wait(500)},y:'לצד השני. הסקיפר מתקן בהגה.',n:`להפך. דחיפה ${rt[0]} מסובבת אותנו ${rt[1]}.`,why:'הדחיפה מגיעה מהצד ולא מהאמצע, ולכן הסירה מסתובבת. גם כשחותרים במשוט אחד זה ככה.',tw:'tugside'},
+  {pre:async()=>{const b={x:200,y:300,r:0};tugS({boat:b,marks:[]},g);S.under=ghostB({x:200,y:100,r:0});repaint();cam(200,200,430);await wait(200)},t:'עוד מעט מגיעים. מתי מורידים גז?',opts:['מוקדם, והסירה ממשיכה לגלוש','ממש לפני שמגיעים'],act:async i=>{const e=i?-20:100;await tween(i?1500:2300,k=>{const b={x:200,y:300+(e-300)*(1-(1-k)**1.6),r:0};S.boat=b;S.dinghy=DSIDE(b,g);S.over=DTIE(b,g)});S.marks=[i?say(200,330,'עברנו את המקום',RD):say(200,330,'בדיוק כאן',GN)];touch();await wait(700)},y:'סירה כבדה נעצרת לאט.',n:'הסירה כבדה והמנוע קטן, אז היא המשיכה הלאה.',why:'הסקיפר מסמן מוקדם, ובדינגי מורידים גז מיד. מנוע קטן כמעט לא יכול לבלום סירה גדולה.',tw:'tugpush'},
+  {redo:1,pre:async()=>{const q=PUSHB(g,0);S.marks=[];sc({scene:'open',wind:20,own:'x',boat:q.b,dinghy:{x:200+g*120,y:206,r:-g*90}});cam(200,200,380);await wait(200)},t:'עכשיו הדינגי חופשי, וצריך לסובב את הסירה. איפה דוחפים?',tap:{bow:[200+g*62,152,'ליד החרטום'],mid:[200+g*62,212,'באמצע']},ok:'bow',act:async(id,ok)=>{S.handles=[];touch();const q=PUSHB(g,0),d={...S.dinghy},p=ok?q.d:{x:200+g*60,y:212,r:-g*90};await tween(900,k=>{S.dinghy={x:d.x+(p.x-d.x)*k,y:d.y+(p.y-d.y)*k,r:-g*90}});await tween(1700,k=>{if(ok){const z=PUSHB(g,k);S.boat=z.b;S.dinghy=z.d}else{S.boat={...q.b,x:200-g*34*k};S.dinghy={...p,x:p.x-g*34*k}}});await wait(400)},y:'רחוק מהאמצע מספיקה דחיפה קטנה.',n:'באמצע היא רק זזה הצידה, ולא מסתובבת.',en:'bow',why:'כמו דלת: דוחפים רחוק מהציר, והיא נפתחת בקלות. דוחפים בחרטום הרך של הדינגי, ולאט.',tw:'tugpush'},
+ ]}});
+/* where she should be: a dashed boat on the water */
+const ghostB=(q,on,k=1)=>`<g transform="translate(${q.x} ${q.y}) rotate(${q.r}) scale(${k})" fill="${on?'#7BE0A0':'#fff'}" fill-opacity="${on?.35:.14}" stroke="${on?'#7BE0A0':'#fff'}" stroke-width="3" stroke-dasharray="${on?'':'8 6'}" stroke-linejoin="round"><path d="${hull}"/><path d="${hull}" transform="scale(-1 1)"/></g>`;
+
+/* ---- two games with a finger: the dinghy goes after it, and turns like a boat ---- */
+const angTo=(r,to,max)=>{const d=((to-r)%360+540)%360-180;return r+Math.max(-max,Math.min(max,d))};
+/* out of the big boat's hull: how deep, and which way is out. local box, a little rounder at the ends */
+const hullHit=(b,p,k,pad)=>{const[lx,ly]=turn(p[0]-b.x,p[1]-b.y,-b.r,0,0),hy=74*k+pad,hx=(ly<-44*k?Math.max(20,42-(-ly/k-44)*.35):42)*k+pad,dx=hx-Math.abs(lx),dy=hy-Math.abs(ly);if(dx<=0||dy<=0)return null;const n=dx<dy?[Math.sign(lx)||1,0]:[0,Math.sign(ly)||1],m=turn(...n,b.r,0,0);return{deep:Math.min(dx,dy),n:m}};
+const fingerAt=(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="#FFD23C" fill-opacity=".28" stroke="#FFD23C" stroke-width="3" pointer-events="none"/>`;
+const LOST=[
+ `<ellipse rx="13" ry="12" fill="#EBCB7A" stroke="#9A7424" stroke-width="2"/><circle r="6.500" fill="#F5DE9B" stroke="#C8301F" stroke-width="2.400"/>`,
+ `<circle r="11" fill="#fff" stroke="#10293B" stroke-width="1.800"/><path d="M0-11A11 11 0 0 1 9.500 5.500L0 0ZM-9.500 5.500A11 11 0 0 0 0 11V0Z" fill="#E8542B"/><circle r="2.600" fill="#FFD23C"/>`,
+ `<g transform="rotate(24)"><rect x="-15" y="-9" width="30" height="18" rx="3" fill="#4FB3D9" stroke="#10293B" stroke-width="1.800"/><path d="M-8-9V9M0-9V9M8-9V9" stroke="#fff" stroke-width="3"/></g>`];
+/* 13. three things the wind took: fetch them, slowly round whoever swims, and home against the wind */
+async function errand(s){
+  let bad=0;
+  for(let i=0;i<2;i++){
+    run++;const r=run,a=i?pick([-35,30]):0,B={x:200,y:176,r:a},K=.8;
+    sc({scene:'open',k:K,wind:a,boat:{...B},chain:onBoat(B,0,-200)});cam(200,200,420);fingers();
+    const spots=shuffle([[70,90],[334,84],[336,300],[62,296],[330,196],[66,196]]),got=[0,0,0],T=spots.slice(0,3),W=(i?[0,1]:[0]).map(j=>({c:spots[3+j],f:j*2}));
+    const dock=onBoat(B,0,88),st=onBoat(B,0,116);let p=[...st],h=a,v=0,to=null,t=0,safe=0,on=0,side=0,hug=0;
+    const sw=w=>[w.c[0]+12*Math.cos(t*.7+w.f),w.c[1]+10*Math.sin(t*.9+w.f)];
+    const draw=()=>{const all=got.every(x=>x);S.dinghy={x:p[0],y:p[1],r:h};S.over=T.map((q,j)=>got[j]?'':`<g transform="translate(${q[0]} ${q[1]+2*Math.sin(t*2+j)})"><circle r="21" fill="none" stroke="#fff" stroke-width="2.400" opacity=".55"/>${LOST[j]}</g>`).join('')+W.map(w=>swimmer(...sw(w),'#2F6E95')).join('')+(all?ringAt2(...dock,on>0,20):'')+(to?fingerAt(...to):'');repaint()};
+    gp(i?'עוד סיבוב, והרוח התחלפה.':'הרוח לקחה כובע, כדור ומגבת!','','',i?'עכשיו יש שני שחיינים. לאט לידם.':'שמים אצבע על המים, והדינגי בא אחריה. ככל שהיא רחוקה יותר, הוא מהיר יותר.');draw();
+    await new Promise(ok=>{game={press(){},move:(x,y,ph)=>{to=ph==='up'?null:[x,y]},at:()=>({p,v,T:T.filter((_,j)=>!got[j]),W:W.map(sw),dock,a,B})};
+      loop(dt=>{t+=dt;safe-=dt;const d=to?Math.hypot(to[0]-p[0],to[1]-p[1]):0,want=to&&d>6?Math.min(98,16+d*.85):0;v+=(want-v)*Math.min(1,dt*(want>v?1.5:1.1));
+        if(to&&d>8){const q=Math.atan2(to[0]-p[0],p[1]-to[1])/D,off=Math.abs(((q-h)%360+540)%360-180);h=angTo(h,q,190*dt);if(off>70)v*=1-dt*1.6}
+        p=[p[0]+Math.sin(h*D)*v*dt+Math.sin((a+180)*D)*3*dt,p[1]-Math.cos(h*D)*v*dt-Math.cos((a+180)*D)*3*dt];p=[Math.max(14,Math.min(386,p[0])),Math.max(14,Math.min(386,p[1]))];
+        const z=hullHit(B,p,K,14);if(z){p=[p[0]+z.n[0]*z.deep,p[1]+z.n[1]*z.deep];const head=Math.max(0,-Math.sin(h*D)*z.n[0]+Math.cos(h*D)*z.n[1]);if(v*head>42&&safe<=0){bad++;safe=1.6;buzz(110);S.bang=[p[0]-z.n[0]*12,p[1]-z.n[1]*12];const e=S.bang;setTimeout(()=>{if(r===run&&S.bang===e){S.bang=0;repaint()}},700);S.marks=[say(200,view[1]+40,'בום! לאט ליד הסירה',RD,18)];touch()}v*=1-Math.min(.9,dt*9*head);
+          /* a finger on the far side of the boat: he slides along her and finds the way round */
+          if(to&&d>20){const tx=-z.n[1],ty=z.n[0],q=((to[0]-p[0])*tx+(to[1]-p[1])*ty)/d;if(!side||Math.abs(q)>.75)side=q<0?-1:1;p=[p[0]+(tx*side+z.n[0]*.25)*34*dt,p[1]+(ty*side+z.n[1]*.25)*34*dt];hug=1.2}}
+        else if((hug-=dt)<0)side=0;
+        for(const w of W){const q=sw(w),d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<30){p=[q[0]+(p[0]-q[0])/d*30,q[1]+(p[1]-q[1])/d*30]}if(d<46&&v>34&&safe<=0){bad++;safe=2;v*=.3;buzz(90);S.marks=[say(200,view[1]+40,'לאט ליד שחיינים!',RD,18)];touch()}}
+        T.forEach((q,j)=>{if(!got[j]&&near(q,p,26)){got[j]=1;buzz(25);snd('cleat');S.marks=[say(200,view[1]+40,['הכובע אצלנו!','הכדור אצלנו!','המגבת אצלנו!'][j],GN,18)];touch();if(got.every(x=>x))gp('הכול בדינגי. חוזרים לסירה!','','good','לאט, מאחור ונגד הרוח. הדגל מראה מאיפה היא באה.')}});
+        if(safe<.6&&safe>.5&&S.marks?.length){S.marks=[];touch()}
+        if(got.every(x=>x)&&near(p,dock,24)){on+=v<44?dt:0;if(on>.45){ok();return false}}else on=0;
+        draw()})});
+    if(r!==run)return;game={press(){}};S.bang=0;buzz(30);S.over=thin(`M${p}L${onBoat(B,0,70)}`,2.2);S.dinghy={x:p[0],y:p[1],r:h};S.marks=[say(200,view[1]+40,'״דינגי קשור!״',GN,19)];repaint();touch();await wait(1100);if(r!==run)return}
+  endGame(s,!bad?3:bad<=2?2:1,!bad?'שתי נסיעות חלקות. מי שנתן לכם את המפתח יכול להיות גאה.':bad<=2?'הכול חזר לסירה, כמעט בלי מכות.':'הכול חזר, גם הדינגי. בפעם הבאה לאט יותר ליד הסירה והשחיינים.')}
+
+/* 14. a push here and a push there, until the big boat sits on her mark */
+async function nudge(s){
+  let bumps=0;
+  const R=[{b:{x:200,y:205,r:0},q:{x:200,y:205,r:pick([42,-42])},d:[200,330],t:'מסובבים את הסירה!',sub:'מובילים את הדינגי באצבע אל דופן הסירה ודוחפים. ליד הקצה היא מסתובבת.'},
+    {b:{x:140,y:210,r:0},q:{x:256,y:196,r:0},d:[46,210],t:'עכשיו הצידה, בלי לסובב.',sub:'דוחפים באמצע. הסירה כבדה וממשיכה לגלוש, אז מפסיקים מוקדם.'},
+    {b:{x:132,y:240,r:-24},q:{x:250,y:170,r:20},d:[300,330],w:pick([90,270]),t:'ועכשיו יש גם רוח.',sub:'הדגל מראה לאן הרוח דוחפת. פעם היא עוזרת, ופעם דוחפים נגדה.'}];
+  for(let i=0;i<R.length;i++){
+    run++;const r=run,q=R[i],K=.82;let b={...q.b},p=[...q.d],h=0,v=0,vx=0,vy=0,w=0,to=null,t=0,on=0,was=0,safe=0;
+    sc({scene:'open',k:K,wind:q.w??20,own:q.w==null?'x':undefined,boat:{...b}});cam(200,200,420);fingers();
+    const tol=()=>1+Math.min(1.1,t/45),good=()=>Math.hypot(b.x-q.q.x,b.y-q.q.y)<(i?24:40)*tol()&&Math.abs(((b.r-q.q.r)%360+540)%360-180)<12*tol();
+    const draw=()=>{S.boat={...b};S.dinghy={x:p[0],y:p[1],r:h};S.under=ghostB(q.q,on>0,K);S.over=to?fingerAt(...to):'';repaint()};
+    gp(q.t,'','',q.sub);draw();
+    await new Promise(ok=>{game={press(){},move:(x,y,ph)=>{to=ph==='up'?null:[x,y]},at:()=>({p,b,q:q.q,v,vx,vy,w,K})};
+      loop(dt=>{t+=dt;safe-=dt;const d=to?Math.hypot(to[0]-p[0],to[1]-p[1]):0,want=to&&d>5?Math.min(92,14+d*.9):0;v+=(want-v)*Math.min(1,dt*(want>v?1.8:2.4));
+        if(to&&d>6)h=angTo(h,Math.atan2(to[0]-p[0],p[1]-to[1])/D,240*dt);
+        p=[p[0]+Math.sin(h*D)*v*dt,p[1]-Math.cos(h*D)*v*dt];p=[Math.max(12,Math.min(388,p[0])),Math.max(8,Math.min(392,p[1]))];
+        const z=hullHit(b,p,K,15);
+        if(z){if(!was&&v>62&&safe<=0){bumps++;safe=1.5;buzz(100);S.marks=[say(200,view[1]+40,'לאט! נוגעים בעדינות',RD,18)];touch()}
+          was=1;const n=[-z.n[0],-z.n[1]],head=Math.max(0,Math.sin(h*D)*n[0]-Math.cos(h*D)*n[1]),F=to?Math.min(1,d/60)*head:0;
+          const c=[p[0]+n[0]*15-b.x,p[1]+n[1]*15-b.y];vx+=n[0]*F*18*dt;vy+=n[1]*F*18*dt;w+=(c[0]*n[1]-c[1]*n[0])*F*.8*dt;
+          p=[p[0]+z.n[0]*z.deep,p[1]+z.n[1]*z.deep];v*=1-Math.min(.9,dt*5*head)}
+        else was=0;
+        if(q.w!=null){vx+=Math.sin((q.w+180)*D)*2.2*dt;vy-=Math.cos((q.w+180)*D)*2.2*dt}
+        const f=Math.exp(-dt*.8);vx*=f;vy*=f;w*=Math.exp(-dt*1.05);b={x:b.x+vx*dt,y:b.y+vy*dt,r:b.r+w*dt};
+        if(b.x<104||b.x>296){b.x=Math.max(104,Math.min(296,b.x));vx*=-.2}if(b.y<116||b.y>290){b.y=Math.max(116,Math.min(290,b.y));vy*=-.2}
+        if(safe<.3&&safe>.2&&S.marks?.length){S.marks=[];touch()}
+        const g=good();if(g)on+=Math.hypot(vx,vy)<9&&Math.abs(w)<7?dt:dt*.2;else on=0;if(on>.7){ok();return false}
+        draw()})});
+    if(r!==run)return;game={press(){}};const c={...b};buzz(30);S.over='';S.marks=[say(200,view[1]+40,['בדיוק!','חלק לגמרי!','גם עם רוח!'][i],GN,21)];touch();
+    await tween(600,k=>{S.boat={x:c.x+(q.q.x-c.x)*k,y:c.y+(q.q.y-c.y)*k,r:c.r+(q.q.r-c.r)*k}});S.under='';repaint();await wait(800);if(r!==run)return}
+  endGame(s,!bumps?3:bumps<=2?2:1,!bumps?'סירה של כמה טונות, ואתם הזזתם אותה באצבע.':bumps<=2?'הסירה במקום. עוד קצת עדינות, וזה מושלם.':'הסירה במקום. בפעם הבאה נוגעים קודם, ורק אז דוחפים.')}
+MORE.push({id:'errand',tp:'safe',play:1,n:'שליחות בדינגי',g:'נוהגים באצבע, לאט ליד שחיינים',start:errand},{id:'nudge',tp:'safe',play:1,n:'דוחפים למקום',g:'מזיזים סירה גדולה עם דינגי',start:nudge});
 /* ================= the four knots, on a moving rope =================
    the simulation is /mnt/project-files/knots/v2/knots.js, copied to knots-page.js (one name, KNOTS), written by its own thread. on the site it is fetched only when someone opens it (the private page carries it inside), lies over the game, and leaves everything under it as it was */
 const hasKnots=()=>typeof KNOTS!=='undefined';
@@ -2168,6 +2295,7 @@ function knotsOf(b,at){
   else if(at==='out')add('mooring',/מורינג/.test(x)&&/קושר|קשור/.test(x));
   else if(at==='knot')add('cleat',rope||/קרן|שמיני|נעיל|סיבוב/.test(x));
   else if(at==='dink')/קושר/.test(x)&&add(/חוף|חול/.test(x)?'bowline':'cleat',1);
+  else if(at==='drive'||at==='tug')add('cleat',/קושר|קשור/.test(x));
   else add('cleat',/ברווז|קושרים קצר/.test(x));
   const f=/פנדר|כרית מנופחת/.test(x);return f?[...K.slice(0,1),'fender']:K.slice(0,2)}
 const placeNow=b=>b.from||(stop?.full?HERE[ctx.pl]:stop?.id);
@@ -2189,11 +2317,11 @@ const knotGame=k=>async s=>{
 MORE.push({id:'fknot',tp:'marina',play:1,kn:1,n:'קשר פנדר',g:'רואים, ואז קושרים באצבע',start:knotGame('fender')},{id:'bowl',tp:'safe',play:1,kn:1,n:'קשר הצלה',g:'רואים, ואז קושרים באצבע',start:knotGame('bowline')},{id:'cleat',tp:'marina',play:1,kn:1,n:'קשירה לברווז',g:'רואים, ואז קושרים באצבע',start:knotGame('cleat')},{id:'mline',tp:'moor',play:1,kn:1,n:'חבל מורינג',g:'רואים, ואז קושרים באצבע',start:knotGame('mooring')});
 STOPS.push(...MORE);
 /* the map, in parts: name, stops in order */
-const PARTS=[['על הסירה',['boat','orders']],['מפרץ',['bay','rocks','bowl','shore','swim','mob','leave','count','haul']],['מרינה, עם עוגן',['marina','fknot','hang','throwit','depart','fendit']],['לצד הרציף',['along','cleat','stopit','cast']],['מרינה, עם מורינג',['moor','mline','hook','out','letgo']],['האתגר',['full']],['רוצים עוד?',['safe','help','knot','dink','sail','deck','night','life']]];
+const PARTS=[['על הסירה',['boat','orders']],['מפרץ',['bay','rocks','bowl','shore','swim','mob','leave','count','haul']],['מרינה, עם עוגן',['marina','fknot','hang','throwit','depart','fendit']],['לצד הרציף',['along','cleat','stopit','cast']],['מרינה, עם מורינג',['moor','mline','hook','out','letgo']],['האתגר',['full']],['רוצים עוד?',['safe','help','knot','dink','sail','deck','night','life']],['הדינגי',['drive','errand','tug','nudge']]];
 /* the way itself ends with the whole manoeuvre; the rest is for whoever wants more */
-const isMore=s=>PARTS[6][1].includes(s.id);
+const isMore=s=>PARTS[6][1].includes(s.id)||PARTS[7][1].includes(s.id);
 /* one line that makes you want the next one */
-const HOOK={count:'כמה שרשרת צריך, ומי סופר?',fknot:'הפנדר תלוי על הקשר הזה.',bowl:'הקשר שלא מחליק, ותמיד נפתח.',cleat:'חבל אחד, ברווז אחד, והסירה לא זזה.',mline:'חבל דק ביד, והעבה עוד במים. מושכים!',shore:'שחיין, חבל וכמה מדוזות.',haul:'מושכים ועוצרים בזמן.',cast:'הרוח מצמידה אותנו לרציף. איך יוצאים?',rocks:'שבע שניות להציל סירה.',boat:'קודם כל, איפה פה ימין?',orders:'הסקיפר צועק. כמה תספיקו בחצי דקה?',fendit:'סירות נסחפות אליכם, ויש לכם פנדר אחד.',stopit:'אין לסירה בלמים. כמה קרוב תעזו?',throwit:'חמש זריקות, ורציף שלם מסתכל.',bay:'הרוח דוחפת אתכם אל הסלעים. איזה חבל קודם?',swim:'המים מושלמים. מה עושים רגע לפני שקופצים?',leave:'לצאת זה כמעט כמו להיכנס, רק הפוך.',marina:'צפוף, יש קהל על הרציף, ומישהו צועק ״זרוק!״',along:'סירה של כמה טונות, ואין לה בלמים.',moor:'שני חבלים מאחור, שניים מלפנים. מי קודם?',out:'הסירה תצא מהרציף לבד, בלי מנוע. איך?',depart:'לצאת בלי לקחת איתנו את הרציף.',full:'כל מה שלמדתם, בכניסה אחת רצופה.',safe:'יש ריח גז במטבח. במה לא נוגעים?',help:'כפתור אדום אחד. מתי לוחצים עליו?',knot:'קשר אחד קטן, והוא מחזיק סירה שלמה.',dink:'הסירה הקטנה שתמיד מפילה מישהו למים.',sail:'הרגע שבו מכבים מנוע, ופתאום שקט.',deck:'איך מגיעים לחרטום בלי להירטב?',night:'שלוש בלילה, ורעש מוזר.',life:'מקלחת, שירותים, ומי שהשתתק פתאום.'};
+const HOOK={drive:'הידית שמאלה, והחרטום ימינה. מוכנים?',tug:'מנוע קטן מזיז סירה של כמה טונות.',errand:'הרוח לקחה כובע, כדור ומגבת.',nudge:'לסובב סירה גדולה באצבע אחת.',count:'כמה שרשרת צריך, ומי סופר?',fknot:'הפנדר תלוי על הקשר הזה.',bowl:'הקשר שלא מחליק, ותמיד נפתח.',cleat:'חבל אחד, ברווז אחד, והסירה לא זזה.',mline:'חבל דק ביד, והעבה עוד במים. מושכים!',shore:'שחיין, חבל וכמה מדוזות.',haul:'מושכים ועוצרים בזמן.',cast:'הרוח מצמידה אותנו לרציף. איך יוצאים?',rocks:'שבע שניות להציל סירה.',boat:'קודם כל, איפה פה ימין?',orders:'הסקיפר צועק. כמה תספיקו בחצי דקה?',fendit:'סירות נסחפות אליכם, ויש לכם פנדר אחד.',stopit:'אין לסירה בלמים. כמה קרוב תעזו?',throwit:'חמש זריקות, ורציף שלם מסתכל.',bay:'הרוח דוחפת אתכם אל הסלעים. איזה חבל קודם?',swim:'המים מושלמים. מה עושים רגע לפני שקופצים?',leave:'לצאת זה כמעט כמו להיכנס, רק הפוך.',marina:'צפוף, יש קהל על הרציף, ומישהו צועק ״זרוק!״',along:'סירה של כמה טונות, ואין לה בלמים.',moor:'שני חבלים מאחור, שניים מלפנים. מי קודם?',out:'הסירה תצא מהרציף לבד, בלי מנוע. איך?',depart:'לצאת בלי לקחת איתנו את הרציף.',full:'כל מה שלמדתם, בכניסה אחת רצופה.',safe:'יש ריח גז במטבח. במה לא נוגעים?',help:'כפתור אדום אחד. מתי לוחצים עליו?',knot:'קשר אחד קטן, והוא מחזיק סירה שלמה.',dink:'הסירה הקטנה שתמיד מפילה מישהו למים.',sail:'הרגע שבו מכבים מנוע, ופתאום שקט.',deck:'איך מגיעים לחרטום בלי להירטב?',night:'שלוש בלילה, ורעש מוזר.',life:'מקלחת, שירותים, ומי שהשתתק פתאום.'};
 {const o=PARTS.flatMap(p=>p[1]);STOPS.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 /* similar questions: another place, another side, other words. each call builds a fresh one */
 let springTurn=false;
@@ -2370,6 +2498,22 @@ Object.assign(WORDS,{
   Q('ספרתם שבעה פנדרים, ובבוקר היו שמונה.','אומרים לסקיפר מיד','מחפשים אותו בערב','נכון. אולי הוא צף ממש מאחורינו.','עד הערב הוא כבר רחוק.','פנדר שצף הוא מכשול לסירות אחרות, וגם תרגיל אדם בים מצוין.')],
 });
 
+
+/* the dinghy: driving it, and moving the big boat with it */
+Object.assign(WORDS,{
+ tiller:[()=>dintP(),Q('דוחפים את הידית שמאלה. לאן פונה הדינגי?','ימינה','שמאלה','נכון. תמיד לצד השני.','להפך. הידית והחרטום הולכים לצדדים שונים.','הידית מזיזה את הירכתיים, והחרטום הולך לצד השני.'),
+  Q('הדינגי פונה חזק מדי. מה עושים?','מורידים גז ומיישרים את הידית','מוסיפים גז ומחזיקים חזק','נכון. לאט יותר, וגם ישר יותר.','הוא נוטה, ומי שיושב בקצה נופל.','דינגי קל מחליק בפנייה. עדיף להאט עוד לפני הפנייה.')],
+ dapp:[backP,Q('חוזרים לסירה, והדגל שלה מתנופף לכיוון שלכם. ככה טוב?','כן, מגיעים נגד הרוח','לא, עוברים לצד השני','נכון. הרוח תבלום אתכם.','מהצד השני הרוח דוחפת אתכם על הסירה.','הדגל מתנופף הלאה מהרוח. אם הוא פונה אליכם, היא באה מולכם.'),
+  Q('אתם בדינגי, והמנועים של הסירה עובדים. מה עושים?','מחכים רחוק עד שהסקיפר מסמן','נצמדים מהר לירכתיים','נכון. המדחפים ממש שם.','בדיוק שם מסתובבים המדחפים.','מתקרבים רק כשהמנועים בניוטרל, והסקיפר יודע שאתם שם.')],
+ dslow:[()=>{sc({scene:'open',k:.7,wind:20,boat:{x:110,y:150,r:20},over:`<g transform="translate(320 220) rotate(20) scale(.62)">${mono(0,0,'#B5533C')}</g>`,dinghy:{x:215,y:290,r:0}});cam(200,200,420)},Q('עוברים בדינגי בין סירות עוגנות. באיזו מהירות?','לאט, בלי לעשות גלים','מהר, כדי לא להפריע הרבה זמן','נכון. גם שם שותים עכשיו קפה.','הגלים שלכם הפילו להם את הכוסות.','ליד סירות עוגנות יש שחיינים וחבלים במים, ולא תמיד רואים אותם.'),
+  Q('מסירה אחת נמתח חבל אל הסלע. עוברים מעליו בדינגי?','לא, עוקפים','כן, הוא עמוק','נכון. הוא ממש מתחת לפני המים.','המדחף פגש את החבל.','חבלים לחוף נמתחים ונרפים כל הזמן. עוקפים, גם אם זה קצת יותר רחוק.')],
+ tugside:[tugP,Q('הדינגי קשור בצד שמאל ודוחף. לאן החרטום נמשך?','ימינה','שמאלה','נכון. תמיד לצד השני.','להפך. הדחיפה משמאל מסובבת אותנו ימינה.','הדחיפה מגיעה מהצד ולא מהאמצע. הסקיפר מתקן בהגה.'),
+  Q('למה קושרים את הדינגי קרוב לירכתיים?','משם הדחיפה ישרה יותר','כדי שלא יפריע לנו לראות','נכון. וההגה עוד עוזר לכוון.','גם נחמד, אבל זו לא הסיבה.','ליד החרטום הדינגי בעיקר מסובב את הסירה, ופחות מזיז אותה קדימה.')],
+ tugpush:[pushP,Q('דוחפים את החרטום עם הדינגי. כמה גז?','הכי מעט שאפשר','הרבה, הסירה כבדה','נכון. קשה לעצור אותה אחר כך.','היא התחילה להסתובב, ועכשיו היא לא נעצרת.','סירה כבדה מגיבה לאט. נותנים דחיפה קטנה, מחכים, ורואים מה קרה.'),
+  Q('דוחפים, והסירה כבר מסתובבת יפה. מתי מפסיקים?','לפני שהיא מגיעה למקום','כשהיא בדיוק במקום','נכון. היא ממשיכה לבד.','היא המשיכה הלאה, ועכשיו דוחפים מהצד השני.','כל מה שכבד ממשיך לזוז גם אחרי שמפסיקים לדחוף.')],
+ tugcalm:[tugP,Q('המנוע לא עובד, והרוח חזקה. הדינגי יעזור?','לא. עוגנים ומזמינים עזרה','כן, רק עם יותר גז','נכון. הרוח חזקה ממנו.','הרוח דוחפת את כל הסירה, והמנוע הקטן לא מספיק.','הדינגי עוזר בים שקט. ברוח חזקה עוגן טוב שומר עלינו הרבה יותר.'),
+  Q('הדינגי דוחף, ומי שבתוכו קם כדי לראות. מה נכון?','לשבת נמוך. הסקיפר רואה במקומו','זה בסדר, הוא מחזיק בחבל','נכון. הוא רק המנוע.','טלטלה אחת, והוא במים בין שתי הסירות.','בדינגי תמיד יושבים, עם אפודה וחוט ביטחון. את הדרך רואה הסקיפר.')],
+});
 for(const k in WORDS){const[pic,...q]=WORDS[k];let last=null;TWINS[k]=()=>{last=pick(q.filter(x=>x!==last));return{...last,pre:async()=>{((OWNPIC.find(o=>last.t.includes(o[0]))||[])[1]||pic)();await wait(300)}}}}
 
 /* ================= game ================= */
@@ -2510,6 +2654,10 @@ const HARD={
   H3('קשרתם שמיניות יפות, והחבל בכל זאת מחליק. מה חסר?','סיבוב מלא בהתחלה','עוד שלוש נעילות','חבל עבה יותר','נכון. הוא זה שתופס.','נעילות רק מקשות לפתוח.','סיבוב סביב הבסיס, שמינייה אחת או שתיים, ונעילה. בסדר הזה.',cleatP)],
  dink:[H3('חזרתם בדינגי, יש גלים, והסולם זז.','אחד מחזיק, ועולים אחד אחד','כולם קמים ביחד','קופצים לסולם מרחוק','נכון. והאחרון מעביר תיקים קודם.','הדינגי מתהפך, או בורח מתחת לרגליים.','מי שמחזיק נשאר יושב. עולים כשהגל מרים את הדינגי.',dinP),
   H3('המנוע של הדינגי נכבה, והרוח לוקחת אתכם החוצה.','חותרים ומסמנים לסירה','קופצים ושוחים לחוף','מחכים שהרוח תיחלש','נכון. נשארים בדינגי, ורואים אתכם.','דינגי רואים מרחוק. ראש במים לא.','משוטים, פנס וטלפון בשקית. בגלל זה לוקחים אותם.',dinP)],
+ drive:[H3('המנוע של הדינגי עובד, והדינגי לא זז. מה בודקים?','אם נכנס הילוך','אם יש מספיק דלק','אם הידית ישרה','נכון. בניוטרל המדחף לא מסתובב.','בלי דלק המנוע היה נכבה.','מורידים גז, מכניסים הילוך, ורק אז מוסיפים גז לאט.',dintP),
+  H3('חוזרים בחושך, ובמפרץ עשר סירות דומות. מה עוזר?','אור שהשארנו עליה מראש','לזכור את הצבע שלה','לצעוק עד שמישהו עונה','נכון. ובדינגי יש פנס.','בחושך כל הסירות נראות אותו דבר.','לפני שיורדים לחוף מדליקים אור בסירה, ולוקחים פנס לדינגי.',()=>{sc({scene:'open',k:.7,boat:{x:230,y:120,r:20},under:NV,dinghy:{x:130,y:300,r:20}});cam(200,200,420)})],
+ tug:[H3('הדינגי קשור לצד ודוחף, ואחד החבלים השתחרר.','״עצור!״, ניוטרל, וקושרים שוב','ממשיכים, יש עוד שניים','מחזיקים את הדינגי ביד','נכון. קודם מפסיקים לדחוף.','הדינגי מסתובב הצידה, ומי שיושב בו עלול ליפול.','כל עוד המנוע דוחף, החבלים שנשארו מושכים את הדינגי באלכסון.',()=>{tugS({},1,2);cam(200,200,340)}),
+  H3('נעמדים לצד הרציף בעזרת הדינגי. באיזה צד קושרים אותו?','בצד הרחוק מהרציף','בצד של הרציף','לא משנה באיזה צד','נכון. בצד של הרציף תלויים הפנדרים.','הוא יימחץ בין הסירה לאבן.','מחליטים מראש באיזה צד נעמדים, וקושרים את הדינגי לצד השני.',()=>{sideL({al:{},boat:{...LYING,x:120}});S.dinghy={x:40,y:262,r:0};repaint()})],
  sail:[H3('המפרש פתוח, והרוח מתחזקת.','אומרים לסקיפר שכדאי לצמצם מפרש','מותחים עוד את החבלים','מחכים, היא תירגע','נכון. קל לצמצם מוקדם.','קטמרן כמעט לא נוטה, אז לא מרגישים שהעומס גדל.','מצמצמים מפרש כשעוד נעים, ולא כשכבר קשה.',sailP),
   H3('על הכננת, חבל אחד עלה על השני ונתקע.','עוצרים וקוראים לסקיפר','מסובבים מהר יותר','מכניסים אצבע ומשחררים','נכון. קודם מורידים את המתח.','ככה הוא רק ננעל חזק יותר, והאצבע איתו.','חבל על כננת מחזיק מאות קילו. ידיים רחוק, עד שאין מתח.',winchP)],
  deck:[H3('צריך להגיע לחרטום, ושתי הידיים מלאות.','מניחים משהו. יד אחת לסירה','הולכים לאט, עם שתיהן','רצים בין שני גלים','נכון. או מעבירים מיד ליד.','גל אחד, ואין במה להיאחז.','תמיד יד אחת לסירה, ויד אחת לעבודה.',deckP),
@@ -2579,6 +2727,14 @@ const LESSON={
   [()=>LB({L:tied(),dinghy:{x:200,y:276,r:0,empty:1},marks:[say(268,276,'דינגי')]},[200,220,330]),'הדינגי הוא הסירה הקטנה שלנו. איתו מגיעים לחוף.','הסירה הגדולה נשארת קשורה במפרץ, והדינגי נוסע הלוך ושוב.'],
   [dinP,'לובשים אפודה, דורכים באמצע, ויושבים נמוך.','הדינגי קל. כשעומדים בו, או דורכים על השפה, הוא מתהפך בקלות.'],
   [()=>{dinP();S.over+='<path d="M214 262Q240 290 206 312" fill="none" stroke="#C8301F" stroke-width="6"/>';S.marks=[say(200,40,'חוט ביטחון אדום')];repaint();touch()},'חוט הביטחון מחבר בין הנהג למנוע.','אם הנהג נופל למים, החוט נשלף, והמנוע נכבה.']]],
+ drive:[0,[
+  [()=>{dintP();S.marks=[say(200,344,'הידית של המנוע')];touch()},'הנהג יושב מאחור ומחזיק את הידית של המנוע.','מסובבים את הידית: יותר גז. מזיזים אותה הצידה: פונים. לדינגי אין הגה.'],
+  [()=>dintP(),'הידית עובדת הפוך: היא שמאלה, והחרטום ימינה.','המנוע דוחף את הירכתיים הצידה, והחרטום הולך לצד השני.',async()=>{await tween(700,k=>{S.over=DINT(0,-30*k)});await tween(1300,k=>{S.over=DINT(44*k,-30,200+40*k*k,200-30*k)});await wait(300)}],
+  [()=>{backP();S.marks=[say(306,300,'נגד הרוח',GN)];touch()},'לסירה מתקרבים מאחור, נגד הרוח ולאט.','הרוח בולמת את הדינגי במקומכם. מסתכלים על הדגל כדי לדעת מאיפה היא באה.']]],
+ tug:[0,[
+  [()=>{sc({scene:'open',wind:20,own:'x',boat:{x:200,y:190,r:0},dinghy:{x:306,y:270,r:-30}});cam(200,200,400)},'הדינגי הקטן יכול להזיז גם את הסירה הגדולה.','למשל כשהמנוע לא עובד, או כשצריך דחיפה קטנה במרינה צפופה. רק בים שקט, ורק כשהסקיפר מבקש.'],
+  [()=>{tugP();S.marks=[say(110,250,'צמוד, מאחור')];touch()},'דרך אחת: קושרים אותו צמוד לצד, קרוב לירכתיים.','הוא הופך למנוע שלנו, והסקיפר נשאר בהגה ומכוון.'],
+  [()=>{const q=PUSHB(1,0);sc({scene:'open',wind:20,own:'x',boat:q.b,dinghy:q.d});cam(200,200,360)},'דרך שנייה: דוחפים בעדינות ליד החרטום.','דחיפה קטנה רחוק מהאמצע מסובבת את כל הסירה.',async()=>{await tween(2200,k=>{const q=PUSHB(1,k);S.boat=q.b;S.dinghy=q.d})}]]],
  sail:[1,[
   [()=>LO({wind:0}),'מרימים מפרש כשהחרטום מול הרוח.','ככה הבד רפוי, והוא עולה בקלות.'],
   [winchP,'הכננת מושכת במקומנו. האצבעות רחוק ממנה.','החבל עליה חזק מאוד. אצבע שנתפסת מתחתיו לא יוצאת לבד.'],
@@ -2603,7 +2759,7 @@ function withLesson(s,list){
   const nx=list[where],pre=nx.pre;const next={...nx,pre:async()=>{if(back){S=clone(back);const v=S.view;S.marks=[];paint();setView(v);windChip()}await pre?.()}};
   return[...list.slice(0,where),...L,next,...list.slice(where+1)]}
 /* the way: the next lesson. games are for whoever wants, after the lesson they belong to */
-const AFTER={orders:'boat',rocks:'bay',shore:'bay',mob:'swim',count:'leave',haul:'leave',hang:'marina',throwit:'marina',fendit:'depart',stopit:'along',hook:'moor',letgo:'out',bowl:'bay',fknot:'marina',cleat:'along',mline:'moor'};
+const AFTER={orders:'boat',rocks:'bay',shore:'bay',mob:'swim',count:'leave',haul:'leave',hang:'marina',throwit:'marina',fendit:'depart',stopit:'along',hook:'moor',letgo:'out',bowl:'bay',fknot:'marina',cleat:'along',mline:'moor',errand:'drive',nudge:'tug'};
 const isOpen=()=>true;
 const nextStop=()=>STOPS.find(s=>!s.play&&!trip[s.id]);
 
@@ -2645,7 +2801,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='26.12, 17:47';
+const VER='26.12, 18:41';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -2669,7 +2825,7 @@ Object.assign(LESSON,{cast:[0,[
   [()=>sideL({wind:285,al:{f:0},over:bowF(1),marks:[say(140,330,'ספרינג קדמי',undefined,17)]}),'אז משאירים רק ספרינג אחד, מהחרטום אחורה.','הוא לא נותן לסירה לנסוע קדימה. ליד החרטום מוסיפים פנדר.'],
   [()=>sideL({wind:285,al:{f:0},boat:offQ(17),over:bowF(1),marks:[say(104,350,'הירכתיים בחוץ',GN,17)]}),'קצת גז קדימה, והירכתיים יוצאות החוצה.','הסירה מסתובבת סביב החרטום. משם משחררים, ונוסעים אחורה, הלאה מהרציף.']]]});
 /* a hold can also be done with a finger in the picture: how far, in the picture's units */
-const PULL={bay:{'אחורה, לאט':[200,90,200,200],'מושכים':c=>[200+c.g*112,286,200+c.g*56,250]},leave:{'מרימים שרשרת':[200,220,200,110]},marina:{'אחורה, לאט':[200,30,200,150]},depart:{'מרימים שרשרת':[200,90,200,-10]},along:{'מתקרבים':[96,120,150,220]},cast:{'לאט, נגד הספרינג':[140,300,70,280]},moor:{'אחורה, לאט':[200,110,200,210],'מושכים':c=>[200+c.g*70,70,200+c.g*70,160],'מהדקים':[200,70,200,180]}};
+const PULL={drive:{'קצת גז':[200,320,200,110]},tug:{'גז קטן':[200,250,200,120]},bay:{'אחורה, לאט':[200,90,200,200],'מושכים':c=>[200+c.g*112,286,200+c.g*56,250]},leave:{'מרימים שרשרת':[200,220,200,110]},marina:{'אחורה, לאט':[200,30,200,150]},depart:{'מרימים שרשרת':[200,90,200,-10]},along:{'מתקרבים':[96,120,150,220]},cast:{'לאט, נגד הספרינג':[140,300,70,280]},moor:{'אחורה, לאט':[200,110,200,210],'מושכים':c=>[200+c.g*70,70,200+c.g*70,160],'מהדקים':[200,70,200,180]}};
 const pullOf=b=>b?.hold&&!extra&&stop&&!stop.prac?(q=>typeof q==='function'?q(ctx):q)(PULL[stop.id]?.[b.hold]):null;
 const guideArt=q=>{const[x,y,X,Y]=q,d=ang2([x,y],[X,Y]);return`<g pointer-events="none" class="gd"><path d="M${x} ${y}L${X} ${Y}" stroke="#fff" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/><path transform="translate(${X} ${Y}) rotate(${d})" d="M-11 9L0-7L11 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle r="15" fill="#FFD23C" stroke="#fff" stroke-width="4"><animateMotion dur="1.900s" repeatCount="indefinite" path="M${x} ${y}L${X} ${Y}" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"/></circle></g>`};
 const showPull=()=>{const q=pullOf(beats[at]);if(!q)return;fingers();if(!still)$('ly4').innerHTML+=guideArt(q)};
@@ -2736,7 +2892,7 @@ function forward(){
 /* the boat sails to the next stop on the map, and we go in */
 let goT=0;$('sea').addEventListener('pointerdown',()=>{goT++});
 function goOn(s){const r=run,k=++goT;if(s)setTimeout(()=>{if(r===run&&k===goT&&!$('map').hidden)openStory(s.id,s.play||!doneLv(s.id)?0:Math.min(3,doneLv(s.id)+1))},still?900:1650)}
-function confetti(){{const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:22},(_,k)=>`<i style="left:${4+k*4.3}%;background:${['#F7C948','#C8301F','#177A46','#fff','#F2701D'][k%5]};animation-delay:${(k*7%11)*.06}s"></i>`).join('');$('scene').append(c);setTimeout(()=>c.remove(),3200)}
+function confetti(){if(hourNow()>.6)return fireworks();{const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:22},(_,k)=>`<i style="left:${4+k*4.3}%;background:${['#F7C948','#C8301F','#177A46','#fff','#F2701D'][k%5]};animation-delay:${(k*7%11)*.06}s"></i>`).join('');$('scene').append(c);setTimeout(()=>c.remove(),3200)}
 }
 function holdRun(){
   const b=beats[at];if(locked||extra||!b?.hold||holdT)return;const r=run,p=$('panel').querySelector('.hold u'),st=performance.now();let last=st;holdT=1;
@@ -2766,9 +2922,9 @@ let meAt=null,lastStop=null;
 /* ================= the voyage: an illustrated chart, and the boat really sails on it =================
    everything is laid out in real pixels for this phone's width: the land with the mini-games on one side, the way on the other */
 /* each place: [the part, its art, the side of the land] */
-const PLACES2=[['start',''],['bay','l'],['marina','r'],['pier','l'],['moor','r'],['fort','l'],['isles','']];
+const PLACES2=[['start',''],['bay','l'],['marina','r'],['pier','l'],['moor','r'],['fort','l'],['isles',''],['cove','l']];
 /* the hour along the way: 0 early morning, 1 after sunset */
-const HOUR={boat:.04,bay:.16,swim:.24,leave:.3,marina:.4,depart:.46,along:.54,cast:.6,moor:.7,out:.78,full:.92,safe:.98,help:1,knot:1,dink:.3,sail:.46,deck:.62,night:1,life:.8};
+const HOUR={boat:.04,bay:.16,swim:.24,leave:.3,marina:.4,depart:.46,along:.54,cast:.6,moor:.7,out:.78,full:.92,safe:.98,help:1,knot:1,dink:.3,sail:.46,deck:.62,night:1,life:.8,drive:.3,errand:.36,tug:.16,nudge:.5};
 const mixc=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
 const HUES=[[0,'#C9ECF5',.2],[.22,'#FFF3D0',.08],[.5,'#FFE9B0',.03],[.7,'#FFA95C',.1],[.88,'#FF7A4E',.17],[1,'#2B2668',.36]];
 /* the sea itself turns, from the side of the sun to the far side: golden, sunset, dusk */
@@ -2782,13 +2938,13 @@ function plan(W,small){
   PARTS.forEach(([n,ids],p)=>{
     const[art,sd]=PLACES2[p],main=ids.filter(id=>!STOPS.find(s=>s.id===id).play),pills=ids.filter(id=>!main.includes(id));
     if(art==='isles'){const top=y+34,rs=small?90:98;M.sign.push([n,y,p,main]);main.forEach((id,i)=>{M.at[id]=[W-(i%2?W/2:0)-(W/2-((W/2-46)/2+8)),top+18+(i>>1)*rs+(i%2?rs*.32:0)+34]; M.at[id][0]=W-(i%2*W/2)-40});M.spot.push({art,sd,top:y,bot:top+Math.ceil(main.length/2)*rs+40,main,pills});y=top+Math.ceil(main.length/2)*rs+48;return}
-    const head=art==='start'?6:46,hm=main.length*st+(art==='fort'?66:0),hp=pills.length*pl,body=Math.max(hm,hp),top=y,X=sd==='r'?W-col-42:W-44;
-    if(sd)way.push([sd==='r'?W-col-96:W-66,top-8]);
-    main.forEach((id,j)=>{if(j&&sd==='r')way.push([X-46,top+head+(body-hm)/2+hm/main.length*j]);M.at[id]=[X,top+head+(body-hm)/2+hm/main.length*(j+.5)];way.push([...M.at[id],id])});
+    const cove=art==='cove',head=art==='start'?6:46,hm=main.length*st+(art==='fort'?66:0),hp=pills.length*pl,body=Math.max(hm,hp),top=y,X=sd==='r'?W-col-42:W-44;
+    if(sd&&!cove)way.push([sd==='r'?W-col-96:W-66,top-8]);
+    main.forEach((id,j)=>{if(j&&sd==='r')way.push([X-46,top+head+(body-hm)/2+hm/main.length*j]);M.at[id]=[X,top+head+(body-hm)/2+hm/main.length*(j+.5)];if(!cove)way.push([...M.at[id],id])});
     pills.forEach((id,j)=>{const q=(body-hp)/(pills.length+1),yy=top+head+q*(j+1)+pl*(j+.5);M.at[id]=sd==='r'?[W-7,yy]:[col-7,yy];M.side[id]=1});
     if(art!=='start')M.sign.push([n,top+14,p,main]);
     const bot=top+head+body;if(art==='fort')M.cert=[col-7,bot-18];M.spot.push({art,sd,top,bot,main,pills});y=bot+(art==='start'?34:art==='fort'?44:56)});
-  M.H=Math.round(y);
+  M.H=Math.round(y);M.H1=M.spot.find(p=>p.art==='isles').bot;
   /* the way as many small steps, so the boat can be put anywhere on it */
   const L=[];M.mile={};for(let i=0;i<way.length;i++){const b=way[i];if(!i){L.push([b[0],b[1],0]);M.mile[b[2]]=0;continue}
     const a=way[i-1],z=way[i-2]||a,e=way[i+1]||b,t1=[(b[0]-z[0])/2,Math.max(24,(b[1]-z[1])/2)],t2=[(e[0]-a[0])/2,Math.max(24,(e[1]-a[1])/2)];
@@ -2811,7 +2967,7 @@ function chartArt(M,done){
   const{W,col,H}=M,X=(sd,x)=>sd==='r'?W-x:x;let sea='',lnd='',low='';
   for(const p of M.spot){const{art,sd,top,bot,main,pills}=p,x=v=>X(sd,v),pt=a=>a.map(([a,b])=>[x(a),b]),mid=(top+bot)/2,f=sd==='r'?-1:1;
     if(art==='start'){low+=crose(W*.14,58,Math.min(30,W*.085))+gull(W*.34,30,.7)+gull(W*.41,50,.5);}
-    if(art==='bay'){
+    if(art==='bay'||art==='cove'){
       const d=curve([[x(-90),top-46],[x(30),top-30],[x(col+38),top-12],[x(col+58),top+14],[x(col+26),top+44],[x(col+2),top+88],[x(col-6),mid],[x(col+4),bot-54],[x(col+22),bot-18],[x(col-22),bot+20],[x(24),bot+34],[x(-90),bot+44]]);
       sea+=shoreOf(d);lnd+=ground(d+`V${top-46}Z`,'url(#gSand2)');
       lnd+=[[14,-22,15],[44,-6,12],[col+20,6,13],[col+2,24,10],[8,14,17]].map(([a,b,r])=>tree(x(a),top+b,r)).join('')+tree(x(12),bot+16,14)+tree(x(40),bot+2,11)+tree(x(col-6),bot-14,10)+stone(x(col+40),top+26,9)+stone(x(col+14),bot-24,8);
@@ -2845,8 +3001,8 @@ function chartArt(M,done){
   }
   const weeds=weedy([...Array(Math.ceil(H/170))].map((_,i)=>[W*(.45+.33*Math.sin(i*2.1)),150+i*170,56+i%3*12,46+i%2*14])),grid=`<path d="${[...Array(Math.ceil(H/190))].map((_,i)=>`M0 ${120+i*190}H${W}`).join('')}M${W*.33} 0V${H}M${W*.67} 0V${H}" stroke="#fff" stroke-width=".8" opacity=".13"/>`;
   /* the hour, laid over the water and the land but under the names */
-  const stops=[[0,0],...M.spot.map((p,i)=>[(p.top+p.bot)/2/H,[.06,.2,.42,.55,.72,.88,1][i]]),[1,1]].map(([o,h])=>{const[c,a]=lightAt(h);return`<stop offset="${o.toFixed(3)}" stop-color="${c}" stop-opacity="${a}"/>`}).join('');
-  const depth=[[0,'#0B5F7E'],[.12,'#0F7F92'],[.42,'#127E92'],[.56,'#2A7F96'],[.66,'#7B7F9C'],[.735,'#D28A7E'],[.775,'#E2785F'],[.83,'#7D5590'],[.9,'#33407F'],[1,'#121C48']].map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('');
+  const stops=[[0,0],...M.spot.map((p,i)=>[(p.top+p.bot)/2/H,[.06,.2,.42,.55,.72,.88,1,.02][i]]),[1,1]].map(([o,h])=>{const[c,a]=lightAt(h);return`<stop offset="${o.toFixed(3)}" stop-color="${c}" stop-opacity="${a}"/>`}).join('');
+  const depth=[[0,'#0B5F7E'],[.12,'#0F7F92'],[.42,'#127E92'],[.56,'#2A7F96'],[.66,'#7B7F9C'],[.735,'#D28A7E'],[.775,'#E2785F'],[.83,'#7D5590'],[.9,'#33407F'],[1,'#121C48']].map(([o,c])=>`<stop offset="${(o*M.H1/H).toFixed(4)}" stop-color="${c}"/>`).join('')+[[150,'#3A3674'],[225,'#7C5F94'],[290,'#D28C7C'],[345,'#6FAEB0'],[400,'#2F98A6']].map(([d,c])=>`<stop offset="${Math.min(1,(M.H1-60+d)/H).toFixed(4)}" stop-color="${c}"/>`).join('');
   const defs=`<defs><linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient><linearGradient id="gDeep" x1="0" y1="0" x2="0" y2="1">${depth}</linearGradient><linearGradient id="gSand2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6E4BB"/><stop offset="1" stop-color="#DDBC85"/></linearGradient><linearGradient id="gStone2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F3E8D2"/><stop offset="1" stop-color="#DCCBA8"/></linearGradient></defs>`;
   const last=M.at.full[1],gold=`<ellipse cx="${W*.62}" cy="${last}" rx="${W*.5}" ry="150" fill="url(#gGold)"/>`;
   return{water:defs+`<rect width="${W}" height="${H}" fill="url(#gDeep)"/>${weeds}${sea}`,land:grid+low+`<radialGradient id="gGold"><stop stop-color="#FFC46B" stop-opacity=".55"/><stop offset="1" stop-color="#FF9A4A" stop-opacity="0"/></radialGradient>${gold}${lnd}<rect width="${W}" height="${H}" fill="url(#gDay)" pointer-events="none"/>`}}
@@ -2860,11 +3016,11 @@ function home(){
   const mile=id=>M.mile[id]??M.mile.full,far=Math.max(0,...STOPS.filter(s=>trip[s.id]&&M.mile[s.id]!=null).map(s=>M.mile[s.id])),art=chartArt(M);
   const fresh=s=>!trip[s.id]&&s.id!==cur&&MORE.includes(s)&&STOPS.slice(un+1).some(z=>trip[z.id]);
   const size=`width:${W}px;height:${M.H}px`;
-  sea.innerHTML=`<div id="chart" style="height:${M.H}px"><svg style="${size}" aria-hidden="true">${art.water}</svg><div class="cau"><i></i></div><svg style="${size}" aria-hidden="true">${art.land}</svg><svg style="${size}" aria-hidden="true"><path d="${wayD(M,0,1e6)}" fill="none" stroke="#fff" stroke-width="3.600" stroke-dasharray="1 10" stroke-linecap="round" opacity=".85"/><g id="wake"></g><g id="wake2"></g></svg>
-   ${mapLife(M,W)}<div id="maph"><h1>חבל ראשון</h1><p>לומדים צעד צעד, בלי שעון.</p></div>
+  sea.innerHTML=`<div id="chart" style="height:${M.H}px"><svg style="${size}" aria-hidden="true">${art.water}</svg><div class="cau"><i></i></div>${mapUnder(M,W)}<svg style="${size}" aria-hidden="true">${art.land}</svg><svg style="${size}" aria-hidden="true"><path d="${wayD(M,0,1e6)}" fill="none" stroke="#fff" stroke-width="3.600" stroke-dasharray="1 10" stroke-linecap="round" opacity=".85"/><g id="wake"></g><g id="wake2"></g></svg>
+   ${mapOver(M,W)}${mapLife(M,W)}<div id="maph"><h1>חבל ראשון</h1><p>לומדים צעד צעד, בלי שעון.</p></div>
    ${M.sign.map(([n,y,p,ids])=>{const sd=PLACES2[p][1],k=ids.filter(id=>trip[id]).length;return`<h2 class="part${k===ids.length?' all':''}" style="top:${y}px;${sd==='l'?'left:10px;right:auto':sd?'right:10px':'right:16px'}">${n}${sd&&ids.length>1?`<small aria-label="${k} מתוך ${ids.length}">${ids.map(id=>`<i${trip[id]?' class="on"':''}></i>`).join('')}</small>`:''}</h2>`}).join('')}
    ${STOPS.map((s,i)=>{const[x,y]=M.at[s.id],now=s.id===cur;if(s.play)return`<button class="stop play pill${trip[s.id]?' done':''}" data-st="${s.id}" style="top:${y}px;right:${(W-x).toFixed(1)}px;width:${M.col-14}px"><i>${s.kn?KNOTI:BOLT}</i><span>${s.n}${trip[s.id]?`<small>${starText(+trip[s.id])}</small>`:''}</span></button>`;
-     return`<button class="stop${trip[s.id]?' done':''}${now?' now':''}${isMore(s)?' far':''}" data-st="${s.id}" style="top:${y}px;right:${(W-x-23).toFixed(1)}px;max-width:${isMore(s)?W/2-24:PLACES2[PARTS.findIndex(p=>p[1].includes(s.id))][1]==='r'?x+17:x-M.col+24}px"><i>${trip[s.id]?'✓':s.full?'★':isMore(s)?'+':num[s.id]}</i><span>${s.n}${now?`<small>${un<0?'סיימתם את המסלול!':got?'אתם כאן':'מתחילים כאן'}</small>`:trip[s.id]?pips(s.id):fresh(s)?'<small class="new">חדש</small>':''}</span></button>`}).join('')}
+     return`<button class="stop${trip[s.id]?' done':''}${now?' now':''}${isMore(s)?' far':''}" data-st="${s.id}" style="top:${y}px;right:${(W-x-23).toFixed(1)}px;max-width:${isMore(s)&&M.at[s.id][0]!==W-44?W/2-24:PLACES2[PARTS.findIndex(p=>p[1].includes(s.id))][1]==='r'?x+17:x-M.col+24}px"><i>${trip[s.id]?'✓':s.full?'★':isMore(s)?'+':num[s.id]}</i><span>${s.n}${now?`<small>${un<0?'סיימתם את המסלול!':got?'אתם כאן':'מתחילים כאן'}</small>`:trip[s.id]?pips(s.id):fresh(s)?'<small class="new">חדש</small>':''}</span></button>`}).join('')}
    <button class="stop play pill cert${leftOf().length?'':' got'}" data-cert="1" style="top:${M.cert[1]}px;right:${(W-M.cert[0]).toFixed(1)}px;width:${M.col-14}px"><i>★</i><span>תעודת צוות</span></button>
    <div id="me"><svg viewBox="-60 -90 120 180" aria-hidden="true"><g transform="translate(9 11)" id="mes">${boatShade}</g><g id="meb">${boatArt()}${dress(rankOf(total()))}</g></svg></div></div>`;
   $('mine').innerHTML=rankChip();$('ver').textContent='עודכן '+VER;
@@ -3126,13 +3282,39 @@ setClose.m=still;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('set')&&!$('set').hidden)setClose()});
 {const b=$('low').querySelector('[data-m="wipe"]');b.outerHTML=`<button data-m="set" id="setb">${GEAR}הגדרות</button>`}
 $('setb').addEventListener('click',e=>{e.stopPropagation();setOpen()});
+/* ================= shine: what makes the place alive =================
+   everything here lies under the land, the boats and the words, is moved by the graphics chip alone, and is not there at all in calm motion */
+/* ---- on the map ---- */
+const SAILB=(c='#fff')=>`<svg viewBox="-20 -34 40 68"><path d="M0-30C9-16 10 6 7 28H-7C-10 6-9-16 0-30Z" fill="${c}" stroke="#0B354766" stroke-width="1.200"/><path d="M0-20Q15-2 3 20L0 20Z" fill="#FFF6DE" stroke="#0B354755" stroke-width="1"/><path d="M0-22V20" stroke="#0B3547" stroke-width="1.600"/><path d="M-5 30Q-9 46-15 60M5 30Q9 46 15 60" stroke="#fff" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/></svg>`;
+const mapUnder=(M,W)=>{if(still)return'';const top=q=>M.spot.find(p=>p.art===q),mv=top('moor'),b=top('bay'),is=top('isles');
+  return[[b.bot-30,-8,38,'#fff',1],[mv.top-34,-31,46,'#F7E7C8',-1],[is.top+30,-20,58,'#fff',1]].map(([y,d,t,c,g])=>`<div class="far-b${g<0?' rv':''}" style="top:${y.toFixed(0)}px;--w:${W}px;animation-duration:${t}s;animation-delay:${d}s">${SAILB(c)}</div>`).join('')};
+const STARS=n=>[...Array(n)].map((_,i)=>[(i*61.8+7)%100,(i*i*37+i*23+11)%100,i%5?1.1:2]);
+const mapOver=(M,W)=>{const is=M.spot.find(p=>p.art==='isles'),h=is.bot-is.top,n=M.at.night,S3=[0,1,2].map(k=>`<svg class="nstar s${k}" viewBox="0 0 ${W} ${h}" style="top:${is.top}px;height:${h}px" aria-hidden="true">${STARS(42).filter((_,i)=>i%3===k).map(([x,y,r])=>`<circle cx="${(x/100*W).toFixed(0)}" cy="${(h*.16+y/100*h*.8).toFixed(0)}" r="${r}" fill="#FFF6D8"/>`).join('')}</svg>`).join('');
+  return S3+(still?'':`<div class="beam" style="left:${(n[0]+30).toFixed(0)}px;top:${(n[1]-22).toFixed(0)}px"><i></i></div><div class="shoot" style="top:${(is.top+h*.2).toFixed(0)}px;left:${(W*.78).toFixed(0)}px"></div><div class="cloud" style="top:${(M.H*.12).toFixed(0)}px"></div><div class="cloud c2" style="top:${(M.H*.42).toFixed(0)}px"></div>`)};
+/* ---- in a stop: who swims under the boat today ---- */
+const FISHY='<svg viewBox="0 0 120 70"><g fill="#04303F">'+[[18,20,1],[42,10,.8],[40,34,1.1],[66,24,.9],[64,46,.8],[90,34,1],[24,48,.7]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M10 0Q3-5-5-1L-11-5Q-9 0-11 5L-5 1Q3 5 10 0Z"/>`).join('')+'</g></svg>';
+const TURTLE='<svg viewBox="-40 -40 80 80"><g fill="#0A3A3C"><g class="fl"><path d="M8-12Q28-30 34-14Q26-10 12-4Z"/></g><g class="fl b"><path d="M8 12Q28 30 34 14Q26 10 12 4Z"/></g><path d="M-14-10Q-26-20-28-11Q-22-7-15-5ZM-14 10Q-26 20-28 11Q-22 7-15 5Z"/><ellipse cx="25" rx="8" ry="6"/><ellipse rx="19" ry="15" fill="#1F5B4A"/><path d="M-10-7L0-10L10-7L13 0L10 7L0 10L-10 7L-13 0ZM-10-7L-4 0L-10 7M10-7L4 0L10 7M-4 0H4" fill="none" stroke="#0A3A3C" stroke-width="1.600"/></g></svg>';
+const RAY='<svg viewBox="-40 -40 80 80"><g fill="#0A3344"><path class="wg" d="M22 0Q8-10 0-30Q-8-10-14 0Q-8 10 0 30Q8 10 22 0Z"/><path d="M-12 0Q-26 3-38-3" fill="none" stroke="#0A3344" stroke-width="2.400" stroke-linecap="round"/></g></svg>';
+$('sw').insertAdjacentHTML('afterend','<div id="slife" class="sheet" aria-hidden="true"></div>');
+let lifeOf=null,lifeN=Math.floor(Math.random()*3);
+function sealife(){const e=$('slife'),on=!still&&WET[S.scene]&&!S.spots&&!stop?.play&&!race; /* not in a mini-game or a race: there every shape in the water means something */
+ if(!on){if(lifeOf){lifeOf=null;e.innerHTML=''}return}
+  if(lifeOf===stop?.id)return;lifeOf=stop?.id;const k=lifeN++%3,up=lifeN%2;
+  e.innerHTML=`<div class="swim k${k}${up?' up':''}" style="animation-delay:-${(4+lifeN%4*3)}s">${[FISHY,TURTLE,RAY][k]}</div><div class="swim k0 up small" style="animation-delay:-19s">${FISHY}</div>`}
+/* ---- a finger on the water leaves a ring ---- */
+const drop=(box,e)=>{if(still)return;const r=box.getBoundingClientRect(),i=document.createElement('i');i.className='tapr';i.style.left=e.clientX-r.left+'px';i.style.top=e.clientY-r.top+(box.scrollTop||0)+'px';box.append(i);setTimeout(()=>i.remove(),750)};
+$('scene').addEventListener('pointerdown',e=>{if(WET[S.scene])drop($('scene'),e)},{passive:true});
+$('sea').addEventListener('pointerdown',e=>{const c=$('chart');if(c&&!e.target.closest('button')){const r=c.getBoundingClientRect(),i=document.createElement('i');if(still)return;i.className='tapr';i.style.left=e.clientX-r.left+'px';i.style.top=e.clientY-r.top+'px';c.append(i);setTimeout(()=>i.remove(),750)}},{passive:true});
+/* ---- an evening that ended well: fireworks over the water. by day it is still the coloured paper ---- */
+const boomAt=(x,y,c,d)=>`<b style="left:${x}%;top:${y}%">${[...Array(14)].map((_,i)=>`<i style="--a:${(i*360/14).toFixed(0)}deg;--l:${i%2?54:78}px;background:${i%3?c:'#fff'};animation-delay:${d}s"></i>`).join('')}<u style="background:${c};animation-delay:${d}s"></u></b>`;
+function fireworks(){const c=document.createElement('div');c.className='fw';c.innerHTML=boomAt(28,30,'#FFCF3F',.1)+boomAt(70,22,'#FF7D66',.65)+boomAt(50,44,'#7BE0C8',1.2)+boomAt(20,56,'#C9A2FF',1.7)+boomAt(80,54,'#FFCF3F',2.1);$('scene').append(c);[100,650,1200,1700,2100].forEach(t=>setTimeout(()=>{if(c.isConnected)snd('call')},t));setTimeout(()=>c.remove(),3800)}
 /* home picture */
 const H={id:'w2',scene:'bay',rot:0,wind:60,quiet:true,boat:{...HOME},chain:ANCHOR,L:{s:{to:ROCK.bay.s}},dinghy:{x:128,y:262,r:235}};
 $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${layers(H).join('')}</svg>`;
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 }
-if('serviceWorker'in navigator){const BUILD='00cf0afeec',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='5c819a3aeb',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
