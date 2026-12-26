@@ -659,7 +659,7 @@ const share=()=>new URL('../../boat/#c='+STORE.code(),location.href.split('#')[0
 const link=bad=>{if(GST){page(`<main class="wrap"><div class="peek" aria-hidden="true">${['orange','blue','purple','burgundy','sky'].map(bagArt).join('')}</div><h1 class="lead">התיקים שלנו ביוון</h1><p class="say">נכנסים דרך הקישור שנשלח בקבוצה. אפשר גם להעתיק אותו משם ולהדביק כאן.</p><form class="box" id="lf"><textarea id="lc" rows="3" dir="ltr" aria-label="הקישור מהקבוצה"></textarea><p class="err" role="alert">${bad?'זה לא הקישור מהקבוצה. מעתיקים את כל ההודעה ומדביקים שוב.':''}</p><button class="big">להמשיך</button></form></main>`);
   $('lf').onsubmit=e=>{e.preventDefault();if(!STORE.link($('lc').value)){link(true);return}begin()};return}
  page(`<main class="wrap"><h1 class="lead">חיבור חד־פעמי</h1><p class="say">מדביקים כאן את הקישור הפרטי שקיבלתם. עושים את זה פעם אחת בכל טלפון.</p><form class="box" id="lf"><textarea id="lc" rows="4" dir="ltr" aria-label="הקישור הפרטי"></textarea><p class="err" role="alert">${bad?'זה לא קישור שלם. מעתיקים את כל ההודעה ומדביקים שוב.':''}</p><button class="big">להתחבר</button></form><div class="foot"><a class="link" href="../">חזרה למסך הפתיחה</a></div></main>`);
- $('lf').onsubmit=e=>{e.preventDefault();if(!STORE.link($('lc').value)){link(true);return}begin()}};
+ $('lf').onsubmit=e=>{e.preventDefault();if(!STORE.link($('lc').value)){link(true);return}begin();if(location.hash==='#family')setUp()}};
 // ---- the family's door: one name, once ----
 const clean=t=>String(t).replace(/[\u0000-\u001f\u200e\u200f\u202a-\u202e]/g,' ').replace(/\s+/g,' ').trim(),low=t=>clean(t).toLowerCase(),HUES=['purple','green','burgundy','brown','orange','sky','red','gray'];
 const actives=()=>Object.entries(V.people).filter(([,p])=>p&&!p.x).map(([id,p])=>({id,...p}));
@@ -936,7 +936,7 @@ const setUp=()=>{TX.rules=STORE.rules();open(`<form class="sh"><h2>להפעיל 
  <button class="big o" type="button" data-cp="rules">להעתיק את הכללים</button><p class="hint" data-cm="rules" role="status"></p><label>Web API Key<input id="ak" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…"></label><p class="err" id="se" role="alert"></p><button class="big" id="sb">לבדוק ולהפעיל</button><button class="big o" type="button" data-shut>לסגור</button></form>`);
  S.querySelector('form').onsubmit=async e=>{e.preventDefault();$('sb').disabled=true;$('se').textContent='בודקים…';const r=await STORE.turnOn($('ak').value);if(r==='ok'){shut();entry='';location.hash='people';say2('הקישור למשפחה פועל.',[]);return}
   if($('sb')){$('sb').disabled=false;$('se').textContent={key:'זה לא המפתח הנכון. המפתח שצריך מתחיל ב־AIza.',anon:'הכניסה מסוג Anonymous עוד לא פועלת. מפעילים, שומרים ובודקים שוב.',rules:'הכללים החדשים עוד לא שם. מדביקים אותם, נוגעים ב־Publish ובודקים שוב.'}[r]||'אין חיבור כרגע. אפשר לנסות שוב.'}}};
-if(STORE.turnOn&&STORE.linked()&&location.hash==='#family')setUp();
+if(STORE.turnOn){addEventListener('hashchange',()=>{if(location.hash==='#family'&&STORE.linked())setUp()});if(STORE.linked()&&location.hash==='#family')setUp()}
 // A private link (#c=code&u=person) connects in one tap and goes on to the opening screen. An iPhone keeps the icon's
 // storage apart from the browser's, so there the page first offers the icon while the link is still in the address: the icon then opens connected.
 const LK=!GST&&STORE.code&&location.hash.match(/^#c=([\w-]{30,})(?:&u=([\w-]{1,30}))?$/),ICON=/iPhone|iPad/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
