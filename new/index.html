@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>חבל ראשון: עדכון</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#05364F"><link rel="icon" href="../game/icon-192.png">
+<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#fff;background:linear-gradient(#05364F,#0C6078 45%,#1E9A9E);font:500 18px/1.4 "Noto Sans Hebrew",Arial,sans-serif}img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 24px #02303f88}h1{font-size:32px;font-weight:800;line-height:1.1}p{max-width:320px}a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:27px;background:#FFCF3F;color:#0B3547;font-weight:800;font-size:19px;text-decoration:none}[hidden]{display:none}</style></head>
+<body><img src="../game/icon-192.png" alt=""><h1>חבל ראשון</h1><p id="t" role="status">מביאים את הגרסה החדשה...</p><a id="b" href="../game/" hidden>פותחים את המשחק</a>
+<script>
+// takes away only the game's kept pages on this phone. stars and progress stay, and nothing of the checklist or the boat lists is touched
+(async()=>{const t=document.getElementById('t'),b=document.getElementById('b'),G=new URL('../game/',location.href).href,wait=m=>new Promise((_,no)=>setTimeout(no,m,Error('time')));
+ const end=(x,l)=>{t.textContent=x;if(l)b.textContent=l;b.hidden=false};
+ try{const a=await Promise.race([fetch(G,{cache:'reload'}),wait(12000)]);if(!a.ok)throw Error(a.status);await a.text();await(await fetch(G+'index.html',{cache:'reload'})).text()}
+ catch(e){b.href=location.href;return end('אין כרגע קליטה, אז עוד לא עדכנו. המשחק שבטלפון נשאר כמו שהוא.','לנסות שוב')}
+ try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope===G)await r.unregister()}catch(e){}
+ try{if(window.caches)for(const k of await caches.keys())if(k.startsWith('first-line-game-'))await caches.delete(k)}catch(e){}
+ end('הגרסה החדשה כאן. מה שכבר עשיתם נשמר.');setTimeout(()=>location.replace(G),900)})();
+</script></body></html>
