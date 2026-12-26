@@ -218,6 +218,11 @@ dialog{border:0;padding:0;width:100%;max-width:620px;max-height:92vh;max-height:
 .flat{box-shadow:none;border-radius:0;margin-top:6px}.flat li{padding-inline:0}.in2{padding:8px 0 0}summary{padding:10px 0;cursor:pointer}
 .undo{position:fixed;inset:auto 0 0 0;z-index:3;padding:0 10px calc(12px + env(safe-area-inset-bottom,0px))}.undo>div{max-width:600px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;padding-inline:18px 10px;background:var(--sk-deep);color:#fff;border-radius:28px;box-shadow:var(--sk-shadow)}.undo span{flex:1;font-weight:700}
 .undo button{min-height:46px;padding:0 20px;border-radius:23px;background:var(--sk-sun);color:var(--ink);font-weight:800}
+.undo.three>div{flex-wrap:wrap;gap:8px 8px;padding:12px;border-radius:26px}.undo.three span{flex:1 0 100%;padding-inline:8px}.undo.three button{flex:1 0 auto;padding:0 12px}
+a.big{text-decoration:none}.wa{gap:10px;background:var(--sk-sun);color:var(--ink)}.wa svg{width:26px;height:26px;flex:none}.wa.o{background:#fff}.box .link,.sh .link{justify-self:center}
+.where{display:grid;gap:2px}.where .ck{min-height:48px}
+.none{margin-top:-4px}.outs .item{align-items:center;padding:12px 14px;gap:12px}.outs .pill{box-shadow:inset 0 0 0 2px var(--line)}
+:is(input,textarea,select):focus-visible{outline-color:var(--sk-sea)!important}
 .steps{margin:0 0 16px;padding-inline-start:44px;display:grid;gap:10px}
 </style>
 </head>
@@ -348,12 +353,14 @@ const STORE=(()=>{const CK='ld-shared-link';let L=null,es=[],beat=0,cb=null,time
   try{const r=await fetch(at('.json'),{method:'PATCH',body:JSON.stringify(b)});return r.ok?'ok':r.status>=500||r.status===429?'later':'no'}catch(e){return'later'}},
  // new starting lists, from a file: only d/base changes, never a tick
  async base(o){const r=await fetch(at('.json'),{method:'PATCH',body:JSON.stringify({'d/base/check':o.check,'d/base/bags':o.bags})});return r.ok},
+ // how far this phone's clock is from the database's
+ async time(){const a=Date.now(),r=await fetch(at('/t.json'),{method:'PUT',body:'{".sv":"timestamp"}'});if(!r.ok)return NaN;let v=await r.json();const z=Date.now();if(typeof v!=='number')return NaN;return v-(a+z)/2},
  async pic(i){const r=await fetch(at('/pic/'+i+'/d.json'));return r.ok?await r.json()||'':''},
  async log(){const r=await fetch(at('/log.json'));return Object.values(await r.json()||{})},
  async file(name,data){const type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',f=new File([data],name,{type});
   if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return'ok'}catch(e){if(e.name==='AbortError')return'cancel'}}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return'ok'},
- wake(){if(L&&Date.now()-beat>40000)start()}}})();
+ wake(now){if(L&&(now||Date.now()-beat>40000))start()}}})();
 
 // The shared checklist. Everything a person does is written to the phone first (queue Q) and then sent,
 // so it works without reception. Each saved value carries the time it was made: an old change that
@@ -379,6 +386,9 @@ const NEED={buy:'לקנות',bring:'להביא',out:'נגמר'};
 
 let SV=mem('copy')||{},Q=mem('queue')||[],V={},net='wait',got=!!mem('copy'),part=new Set,busy=false,retry,fresh={},undoing=null,ut,full=false;
 let me=mem('me'),seen=new Set(mem('seen')||[]),hideDone=false,eng=false;
+// One clock for all phones. Their own clocks differ, so each asks the database for the time once (OFF), and a new change always gets a later
+// time than anything already seen here (TOP). Without this, a change from a phone whose clock is behind would lose to an older one.
+let OFF=mem('off')||0,TOP=0;const clock=()=>TOP=Math.max(Date.now()+OFF,TOP+1);
 const C=['users','boats','lists','items','st','notes','ed','log'],PIC={};
 // the starting lists come packed in a few documents (base); a changed list or item gets a document of its own, which wins
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -390,6 +400,7 @@ const merge=()=>{const o={};for(const c of C){o[c]={};for(const b in SV.base||{}
  for(const p of Q)for(const k in p){const[c,i]=k.split('/');if(!o[c]){PIC[i]=p[k].d;continue}if((o[c][i]?.at||0)<=p[k].at)o[c][i]=p[k]}
  o.lists.shop={k:'shop',n:'רשימת הקניות'};
  for(const k in o.ed){const m=k.match(/^([ilb])_(.+)_([a-z]+)$/),e=o.ed[k],x=m&&o[TO[m[1]]][m[2]];if(x&&e&&(x.at||0)<=e.at)o[TO[m[1]]][m[2]]={...x,[m[3]]:e.v??''}}
+ for(const c of['st','notes','ed','items','lists','boats'])for(const k in o[c]){const x=o[c][k];if(x){if(x.at>TOP)TOP=x.at;if(x.w>TOP&&c!=='items'&&c!=='lists')TOP=x.w}}
  V=o;IX={};NX={};for(const i in V.items){const it=V.items[i];if(it&&!it.x)(IX[it.l]??=[]).push({id:i,...it})}
  for(const i in V.notes){const n=V.notes[i];if(n&&!n.x)(NX[n.i]??=[]).push({id:i,...n})}
  for(const i in NX)NX[i].sort((a,b)=>a.w-b.w);
@@ -401,10 +412,15 @@ merge();
 const live=o=>Object.entries(o).filter(([,x])=>x&&!x.x).map(([id,x])=>({id,...x})).sort((a,b)=>(a.o||0)-(b.o||0));
 const boats=()=>live(V.boats),bags=()=>live(V.lists).filter(l=>l.k==='bag'),areas=b=>live(V.lists).filter(l=>l.k==='check'&&l.b===b);
 const items=l=>IX[l]||[];
-// a new round clears the "fine" ticks at once: anything ticked before it started no longer counts
-const cut=l=>(l?.k==='check'?V.boats[l.b]:l)?.r?.w||0;
-const st=i=>{const s=V.st[i]||{};return s.s==='ok'&&s.w<=cut(V.lists[V.items[i]?.l])?{}:s};
-const isBad=i=>/bad|miss/.test(st(i).s||''),isProb=i=>st(i).s==='so'||isBad(i),notes=i=>NX[i]||[],user=u=>V.users[u]||{n:'לא ידוע',c:'gray'};
+// Resetting never erases documents, it leaves a mark with the time: r = only the "fine" ticks before it stop counting, rf = everything
+// before it stops counting (ticks, faults, notes, who checks where). A mark on the boat holds for all its places. So it can be undone.
+const own=l=>l?.k==='check'?[l,V.boats[l.b]]:[l],cutAll=l=>Math.max(0,...own(l).map(x=>x?.rf?.w||0)),cut=l=>Math.max(cutAll(l),...own(l).map(x=>x?.r?.w||0));
+const cutI=i=>{const x=V.items[i],l=V.lists[x?.l];return[Math.max(cut(l),x?.cz?.r||0),Math.max(cutAll(l),x?.cz?.f||0)]};
+const st=i=>{const s=V.st[i]||{},t=s.k||s.w||0,[r,f]=cutI(i);return t<=f||s.s==='ok'&&t<=r?{}:s};
+// an item that moves to a list with another reset time keeps exactly what is seen on it now: nothing old comes back, nothing is lost
+const carry=(i,to)=>{const x=V.items[i];if(!to||to===x.l)return{};const[r,f]=cutI(i),L=V.lists[to],now=clock(),s=st(i),p={};if(!r&&!cut(L))return p;
+ Object.assign(p,set('i',i,{cz:{r,f}},now));if(s.s)p['st/'+i]={...s,k:now,at:now};for(const{id:q,...n}of notes(i))p['notes/'+q]={...n,k:now,at:now};return p};
+const isBad=i=>/bad|miss/.test(st(i).s||''),isProb=i=>st(i).s==='so'||isBad(i),notes=i=>{const a=NX[i];if(!a)return[];const f=cutI(i)[1];return f?a.filter(n=>(n.k||n.w)>f):a},user=u=>V.users[u]||{n:'לא ידוע',c:'gray'};
 const tally=ls=>{const r={all:0,done:0,ok:0,prob:0};for(const l of ls)for(const i of items(l.id)){const s=st(i.id).s;r.all++;if(s)r.done++;if(s==='ok')r.ok++;else if(s)r.prob++}return r};
 const probs=ls=>ls.flatMap(l=>items(l.id).filter(i=>isProb(i.id)).map(i=>({...i,L:l})));
 const words=i=>WORDS[i.k||'bag']||WORDS.x;
@@ -427,20 +443,20 @@ const flush=async()=>{if(busy||!Q.length||!part.has('st'))return;busy=true;clear
   for(const k in p){const[c,i]=k.split('/');if(C.includes(c))SV[c]={...(SV[c]||{}),[i]:p[k]}}
   Q.shift();keepQ()}
  mem('copy',SV);busy=false;merge();render()};
-const logs=(l,i,n,k,t='')=>({['log/'+id()]:{l,i,n,k,t,by:me,at:Date.now()}});
-const mark=(i,c)=>{const it=V.items[i],old=st(i),s=c.s??'',now=Date.now(),v={s,v:c.v??'',p:c.p??(s&&s!=='ok'?old.p||'':''),by:me,w:now,at:now};
+const logs=(l,i,n,k,t='')=>({['log/'+id()]:{l,i,n,k,t,by:me,at:clock()}});
+const mark=(i,c)=>{const it=V.items[i],old=st(i),s=c.s??'',now=clock(),v={s,v:c.v??'',p:c.p??(s&&s!=='ok'?old.p||'':''),by:me,w:now,at:now};
  if((old.s||'')===v.s&&(old.v??'')===v.v&&(old.p||'')===v.p)return;
  const what=v.v!==''&&it.k==='r'?`${v.v} ${it.u||''}`:s==='miss'&&v.v!==''?`יש ${v.v} מתוך ${it.q}`:'';
  commit({['st/'+i]:v,...logs(it.l,i,it.n,s||'off',what)})};
-const set=(c,i,d,at=Date.now())=>Object.fromEntries(Object.entries(d).map(([f,v])=>[`ed/${c}_${i}_${f}`,{v:v??'',by:me,at}]));
-const change=(i,d,k,t='')=>{const it=V.items[i];commit({...set('i',i,d),...logs(d.l||it.l,i,d.n||it.n,k,t)})};
+const set=(c,i,d,at=clock())=>Object.fromEntries(Object.entries(d).map(([f,v])=>[`ed/${c}_${i}_${f}`,{v:v??'',by:me,at}]));
+const change=(i,d,k,t='')=>{const it=V.items[i];commit({...carry(i,d.l),...set('i',i,d),...logs(d.l||it.l,i,d.n||it.n,k,t)})};
 // several items at once, with one way back
 const bulk=(ops,k,say,extra={})=>{if(!ops.length)return;const old=ops.map(([i,d])=>[i,Object.fromEntries(Object.keys(d).map(f=>[f,V.items[i][f]??'']))]);
- const go=(a,k,x)=>{const p={...x},at=Date.now();for(const[i,d]of a)Object.assign(p,set('i',i,d,at));
+ const go=(a,k,x)=>{const p={...x},at=clock();for(const[i,d]of a)Object.assign(p,carry(i,d.l),set('i',i,d,at));
   if(k)if(a.length>3){const[i,d]=a[0];Object.assign(p,logs(d.l||V.items[i].l,'',`${a.length} פריטים`,k))}else for(const[i,d]of a)Object.assign(p,logs(d.l||V.items[i].l,i,d.n||V.items[i].n,k));commit(p)};
  go(ops,k,extra);if(say)offer(say,()=>go(old,'back'))};
-const addNote=(i,t)=>{const now=Date.now(),it=V.items[i];commit({['notes/m'+id()]:{i,t,by:me,w:now,at:now},...logs(it.l,i,it.n,'note',t)})};
-const editNote=(n,d,k)=>{const{id:q,...v}=n,it=V.items[n.i];commit({['notes/'+q]:{...v,...d,at:Date.now()},...logs(it.l,n.i,it.n,k,d.t||'')})};
+const addNote=(i,t)=>{const now=clock(),it=V.items[i];commit({['notes/m'+id()]:{i,t,by:me,w:now,at:now},...logs(it.l,i,it.n,'note',t)})};
+const editNote=(n,d,k)=>{const{id:q,...v}=n,it=V.items[n.i];commit({['notes/'+q]:{...v,...d,at:clock()},...logs(it.l,n.i,it.n,k,d.t||'')})};
 const groups=l=>[...new Set(items(l).map(i=>i.g||''))],keepGroups=l=>V.lists[l].gs?{}:set('l',l,{gs:groups(l)});
 // one step up or down for what is chosen, also into the next group
 const shift=(l,dir)=>{const a=items(l).map(i=>({...i})),before=groups(l);if(dir>0)a.reverse();
@@ -451,6 +467,29 @@ const shift=(l,dir)=>{const a=items(l).map(i=>({...i})),before=groups(l);if(dir>
  const ops=a.filter(i=>sel.has(i.id)).map(i=>{const o=V.items[i.id],d={};for(const f of['g','s','o'])if((i[f]||(f==='o'?0:''))!==(o[f]||(f==='o'?0:'')))d[f]=i[f]||(f==='o'?0:'');return[i.id,d]}).filter(x=>Object.keys(x[1]).length);
  bulk(ops,'','',V.lists[l].gs?{}:set('l',l,{gs:before}))};
 
+// What isn't on this boat, or no longer belongs in a bag, comes off the list for everyone. It only gets a mark (x), so it can always
+// come back, and a new round, a new starting list or a copy for another boat never brings it back by itself.
+const live1=l=>l&&!l.x&&l.k!=='shop'&&!(l.k==='check'&&(V.boats[l.b]||{x:1}).x);
+const outs=only=>Object.entries(V.items).filter(([,x])=>x?.x&&live1(V.lists[x.l])&&(!only||x.l===only)).map(([id,x])=>({id,...x,L:{id:x.l,...V.lists[x.l]},off:V.ed[`i_${id}_x`]})).sort((a,b)=>(b.off?.at||0)-(a.off?.at||0));
+const outLists=()=>Object.entries(V.lists).filter(([,l])=>l?.x&&l.k!=='shop'&&!(l.k==='check'&&(V.boats[l.b]||{x:1}).x)).map(([id,l])=>({id,...l,off:V.ed[`l_${id}_x`]}));
+const drop=ids=>{const go=(x,k)=>{const p={},at=clock();for(const i of ids)Object.assign(p,set('i',i,{x},at),logs(V.items[i].l,i,V.items[i].n,k));commit(p)},n=V.items[ids[0]].n;go(1,'del');if(!mem('knows'))mem('knows',1);
+ say2(`${n}: הורדנו ${ids.length>1?`מ־${ids.length} מקומות`:'מהרשימה'}.`,[['להחזיר',()=>go('','back')]],12000)};
+// the same check in other places of the boat, like the four cabins
+const twins=i=>{const it=V.items[i],l=V.lists[it.l];return l.k!=='check'?[]:areas(l.b).filter(x=>x.id!==it.l).flatMap(x=>items(x.id).filter(y=>y.n===it.n&&y.k===it.k).map(y=>({...y,L:x})))};
+const gone=i=>{const it=V.items[i],T=twins(i);if(!T.length){shut();drop([i]);return}
+ open(`<form class="sh"><h2>${esc(it.n)}</h2><p>אותה בדיקה מופיעה בכמה מקומות. מסמנים איפה אין כזה, והיא יורדת משם אצל כולם. תמיד אפשר להחזיר.</p>
+ <div class="where">${[{id:i,L:V.lists[it.l]},...T].map((t,n)=>`<label class="ck"><input type="checkbox" value="${esc(t.id)}" ${n?'':'checked'}> ${esc(t.L.n)}</label>`).join('')}</div><button class="pill" type="button" id="dn">לסמן את כולם</button>
+ <button class="big">להוריד מהרשימה</button><button class="big o" type="button" data-shut>לסגור</button></form>`);
+ const C=[...S.querySelectorAll('.where input')];$('dn').onclick=()=>{for(const c of C)c.checked=true};
+ S.querySelector('form').onsubmit=e=>{e.preventDefault();const a=C.filter(c=>c.checked).map(c=>c.value);shut();if(a.length)drop(a)}};
+// ---- sending ----
+// WhatsApp opens with the text ready; the person picks who gets it and presses send. A long text is split, since an address can't be endless.
+const WA=t=>'https://wa.me/?text='+encodeURIComponent(t),parts=(t,max=6000)=>{const r=[];let a='';for(let l of t.split('\n')){while(encodeURIComponent(l).length>max){let n=Math.floor(max/9);if(/[\ud800-\udbff]/.test(l[n-1]))n--;if(a){r.push(a);a=''}r.push(l.slice(0,n));l=l.slice(n)}const z=a?a+'\n'+l:l;if(encodeURIComponent(z).length>max){r.push(a);a=l}else a=z}if(a.trim())r.push(a);return r};
+const SEND=I('M4 14L26 5l-7 21-5-9zM14 17L26 5',2.6),TX={};
+const sendBtns=(k,t,say='לשלוח בוואטסאפ')=>{TX[k]=t;const p=parts(t);return`${p.length>1?`<button class="big wa" type="button" data-wa="${k}">${SEND}${say}</button>`:`<a class="big wa" target="_blank" rel="noopener" href="${esc(WA(t))}">${SEND}${say}</a>`}<button class="link" type="button" data-cp="${k}">להעתיק</button><p class="err" data-cm="${k}" role="status"></p>`};
+const waSheet=k=>{const p=parts(TX[k]);open(`<div class="sh"><h2>לשלוח בוואטסאפ</h2><p>הרשימה ארוכה, אז היא מחולקת ל־${p.length} חלקים. שולחים אחד אחרי השני.</p>${p.map((t,n)=>`<a class="big wa" target="_blank" rel="noopener" data-sent href="${esc(WA(t))}">${SEND}לשלוח בוואטסאפ, חלק ${n+1} מתוך ${p.length}</a>`).join('')}<button class="big o" type="button" data-shut>לסגור</button></div>`);
+ for(const a of S.querySelectorAll('[data-sent]'))a.addEventListener('click',()=>a.classList.add('o'))};
+
 // ---- pieces ----
 const place=(l,g)=>l.k==='bag'?`<i class="dot" style="${paint(l.c)}"></i>${esc(l.n)}${g?`, ${esc(g)}`:''}`:`${esc(l.n)}`;
 const CART=I('M3 6h4l3 13h13l3-9H8M12 25v.1M21 25v.1',3),UP=I('M15 25V6M6 14l9-9 9 9'),DOWN=I('M15 5v19M6 16l9 9 9-9');
@@ -460,10 +499,13 @@ const row=(i,l,where)=>{const s=st(i.id),bad=isBad(i.id),so=s.s==='so',by=s.s?`$
  return`<li class="item ${s.s==='ok'?'ok':bad?'bad':so?'so':''}${fresh[i.id]?' fresh':''}"><button class="tap" type="button" ${ask?`data-more="${i.id}"`:`role="checkbox" aria-checked="${s.s==='ok'}" data-tick="${i.id}"`}><span class="tick">${bad||so?BANG:i.k==='r'&&!s.s?NUM.replace('<svg','<svg class="on"'):CHECK}</span><span class="txt"><b>${nameOf(i)}${i.k==='r'&&s.v!==''&&s.v!==undefined?` <span class="val">${esc(s.v)} ${esc(i.u)}</span>`:''}</b>${where?`<em>${place(l,i.g)}</em>`:''}${i.h&&!where?`<em><bdi>${esc(i.h)}</bdi></em>`:''}${i.w?`<em><mark>${NEED[i.w]}${i.wq?`: ${esc(i.wq)}`:''}</mark></em>`:''}${s.s?`<em>${bad||so?`<strong>${say(i)}</strong>. `:''}${by}${s.p?', יש תמונה':''}</em>`:''}${noteLines(i.id)}</span></button>${l.k==='bag'?`<button class="more cart" type="button" data-cart="${i.id}" aria-pressed="${!!i.w}" aria-label="${i.w?'להוריד מהקניות':'להוסיף לקניות'}: ${esc(i.n)}">${CART}</button>`:''}<button class="more" type="button" data-more="${i.id}" aria-label="הערה ופרטים: ${esc(i.n)}">${PEN}</button></li>`};
 // the same line in edit mode: tap to choose, pencil to change
 const erow=i=>`<li class="item e${sel.has(i.id)?' on':''}"><button class="tap" type="button" role="checkbox" aria-checked="${sel.has(i.id)}" data-sel="${i.id}"><span class="tick">${CHECK}</span><span class="txt"><b>${nameOf(i)}</b>${i.h?`<em><bdi>${esc(i.h)}</bdi></em>`:''}</span></button><button class="more" type="button" data-pen="${i.id}" aria-label="לערוך: ${esc(i.n)}">${PEN}</button></li>`;
-const DID={note:'הערה',noted:'ההערה תוקנה',unnote:'ההערה נמחקה',off:'הסימון בוטל',round:'התחילה בדיקה חדשה',undo:'הסימונים הקודמים הוחזרו',add:'הוספה',edit:'הפרטים עודכנו',move:'העברה לכאן',del:'מחיקה',back:'חזרה למצב הקודם',group:'שם הקבוצה השתנה',buy:'צריך לקנות',bring:'צריך להביא',out:'נגמר',none:'כבר לא צריך',got:'קנינו או הבאנו',mine:'סימון כציוד שלנו'};
+const DID={note:'הערה',noted:'ההערה תוקנה',unnote:'ההערה נמחקה',off:'הסימון בוטל',round:'איפוס הסימונים',zero:'איפוס של הכול',undo:'ביטול האיפוס',add:'הוספה',edit:'הפרטים עודכנו',move:'העברה לכאן',del:'הורדה מהרשימה',back:'חזרה למצב הקודם',group:'שם הקבוצה השתנה',buy:'צריך לקנות',bring:'צריך להביא',out:'נגמר',none:'כבר לא צריך',got:'קנינו או הבאנו',mine:'סימון כציוד שלנו'};
 const did=g=>DID[g.k]||WORDS[V.items[g.i]?.k||(V.lists[g.l]?.k==='check'?'f':'bag')][g.k]||'';
-const all=()=>live(V.log).filter(g=>g.at).sort((a,b)=>b.at-a.at);
-const logRow=(g,isNew,only)=>{const l=V.lists[g.l],u=user(g.by);return`<li class="${isNew?'new':''}"><p>${only?'':`<b>${esc(g.n||l?.n||V.boats[g.l]?.n)}</b>: `}${did(g)}${g.t?`. ${esc(g.t)}`:''}<small>${!only&&g.n&&l?place(l)+', ':''}${when(g.at)}</small>${!only&&g.k==='del'&&(g.i?V.items[g.i]?.x:l?.x)?`<button class="pill" type="button" data-back="${g.i?'i_'+g.i:'l_'+g.l}">להחזיר</button>`:''}</p><span class="who" style="${paint(u.c)}">${esc(u.n)}</span></li>`};
+const every=()=>live(V.log).filter(g=>g.at).sort((a,b)=>b.at-a.at);
+// after a full reset "what changed" starts again too; what was before it stays in the database, in Excel and behind one button
+const past=g=>{const l=V.lists[g.l],f=l?cutAll(l):V.boats[g.l]?.rf?.w||0;return f>0&&g.at<=f},all=()=>every().filter(g=>!past(g));
+const rfOf=i=>(V.lists[i]||V.boats[i])?.rf;
+const logRow=(g,isNew,only)=>{const l=V.lists[g.l],u=user(g.by);return`<li class="${isNew?'new':''}"><p>${only?'':`<b>${esc(g.n||l?.n||V.boats[g.l]?.n)}</b>: `}${did(g)}${g.t?`. ${esc(g.t)}`:''}<small>${!only&&g.n&&l?place(l)+', ':''}${when(g.at)}</small>${!only&&g.k==='del'&&(g.i?V.items[g.i]?.x:l?.x)?`<button class="pill" type="button" data-back="${g.i?'i_'+g.i:'l_'+g.l}">להחזיר</button>`:''}${!only&&g.k==='zero'&&rfOf(g.l)?.w&&Math.abs(rfOf(g.l).w-g.at)<50?`<button class="pill" type="button" data-unzero="${g.l}">לבטל את האיפוס</button>`:''}</p><span class="who" style="${paint(u.c)}">${esc(u.n)}</span></li>`};
 const unseen=()=>new Set(all().filter(g=>g.by!==me&&!seen.has(g.id)).map(g=>g.id));
 const see=()=>{seen=new Set(Object.keys(V.log));mem('seen',[...seen])};
 const bar=(a,b)=>`<i class="bar"><i style="width:${b?a/b*100:0}%"></i></i>`;
@@ -479,40 +521,48 @@ const home=()=>{const u=user(me);$('me').innerHTML=face(u)+`<span>${esc(u.n)}</s
  `<div class="row" id="bags"><h2 class="gh">התיקים ביוון</h2><button class="pill" type="button" data-edit>${edit?'סיום':'עריכה'}</button></div>${edit?'<p class="say">בוחרים תיק כדי לשנות שם, צבע או סדר.</p>':''}<ul class="bags">${bags().map(l=>{const c=tally([l]),w=items(l.id).filter(i=>i.w||isBad(i.id)).length;return`<li><button class="bag" type="button" ${edit?`data-list="${l.id}"`:`data-go="l-${l.id}"`}>${bagArt(l.c)}<b>${esc(l.n)}</b>${l.h?`<small>${esc(l.h)}</small>`:''}<small>${c.done?`${c.done} מתוך ${c.all} נבדקו`:`${many(c.all,"פריט אחד","פריטים")}`}</small>${edit?'<u>לשנות</u>':w?`<u>${many(w,'אחד חסר','חסרים')}</u>`:''}</button></li>`}).join('')}</ul>
  <button class="todo buy" type="button" data-go="buy"><span>לקנות ולהביא${sh?`: ${many(sh,"דבר אחד","דברים")}`:''}</span>${GO}</button>
  <div class="row"><h2 class="gh">מה השתנה</h2>${g.length?'<button class="link" type="button" data-go="changes">לכל השינויים</button>':''}</div>${g.length?`<ul class="log">${g.slice(0,4).map(x=>logRow(x,n.has(x.id))).join('')}</ul>`:'<p class="empty">עוד לא סומן כלום.</p>'}
- <div class="foot"><button class="big" type="button" data-xls="bag">לייצא את התיקים לאקסל</button><p class="err" data-xm role="status"></p>
+ <div class="foot">${outN()}<button class="big" type="button" data-xls="bag">לייצא את התיקים לאקסל</button><p class="err" data-xm role="status"></p>
  <div class="two"><button class="link" type="button" data-new="bag">להוסיף תיק</button><button class="link" type="button" data-newboat>להוסיף סירה</button>${STORE.code?'<button class="link" type="button" data-code>לחבר טלפון נוסף</button>':''}</div></div>`;search()};
 const search=()=>{const q=$('q').value.trim();$('main').hidden=!!q;if(!q){$('found').innerHTML='';return}
  const r=[...bags(),...boats().flatMap(b=>areas(b.id))].flatMap(l=>items(l.id).filter(i=>[i.n,i.g,i.e,...notes(i.id).map(n=>n.t)].join(' ').toLowerCase().includes(q.toLowerCase())).map(i=>[i,l]));
  $('found').innerHTML=r.length?`<ul class="lst">${r.slice(0,60).map(([i,l])=>row(i,l,true)).join('')}</ul>`:`<p class="empty">לא מצאתי ״${esc(q)}״ באף תיק ובאף בדיקה.</p>`};
+const fell=n=>n===1?'ירד מהרשימה: דבר אחד':`ירדו מהרשימה: ${n} דברים`;
+const outN=b=>{const n=outs().filter(i=>!b||i.L.b===b).length+outLists().filter(l=>!b||l.b===b).length;return n?`<button class="link" type="button" data-go="o-">${fell(n)}</button>`:''};
+// what was taken off, who did it, and one tap to bring it back
+const gonePage=only=>{const a=outs(only),L=only?[]:outLists(),by=x=>x?`${esc(user(x.by).n)}, ${when(x.at)}`:'',G=[...new Set(a.map(i=>i.l))],line=(k,x)=>`<li class="item"><span class="txt"><b>${esc(x.n)}</b><em>${by(x.off)}</em></span><button class="pill" type="button" data-back="${k}_${esc(x.id)}" aria-label="להחזיר: ${esc(x.n)}">להחזיר</button></li>`;
+ page(head('מה ירד מהרשימה',a.length+L.length||'','',only?'l-'+only:'')+`<main class="wrap"><p class="say">${a.length+L.length?'מה שירד מהרשימות אצל כולנו. נוגעים ב״להחזיר״, וזה חוזר למקום.':'שום דבר לא ירד מהרשימה.'}</p>${L.length?`<h2 class="gh">תיקים ומקומות</h2><ul class="lst outs">${L.map(x=>line('l',x)).join('')}</ul>`:''}${G.map(g=>`<h2 class="gh">${esc(V.lists[g].n)}</h2><ul class="lst outs">${a.filter(i=>i.l===g).map(x=>line('i',x)).join('')}</ul>`).join('')}<div class="foot"></div></main>`)};
 const boat=b=>{const A=areas(b.id),c=tally(A),Z=[...new Set(A.map(l=>l.z||''))];
- page(head('קבלת הסירה',`${c.done} מתוך ${c.all}`,'','',true)+`<main class="wrap">${bar(c.done,c.all)}<p class="say">${edit?'בוחרים מקום כדי לשנות שם או סדר. את הבדיקות עצמן עורכים בתוך המקום.':`${esc(b.n)}. מתחלקים לפי מקומות: פותחים מקום ובוחרים מי בודק אותו.${b.r?` הבדיקה הזאת התחילה ${when(b.r.w)}.`:''}`}</p>${edit?'':`<div class="row start">${editBtn}</div>`+faultLine(b,c.prob)}
+ page(head('קבלת הסירה',`${c.done} מתוך ${c.all}`,'','',true)+`<main class="wrap">${bar(c.done,c.all)}<p class="say">${edit?'בוחרים מקום כדי לשנות שם או סדר. את הבדיקות עצמן עורכים בתוך המקום.':`${esc(b.n)}. מתחלקים לפי מקומות: פותחים מקום ובוחרים מי בודק אותו.${b.r?.w||b.rf?.w?` האיפוס האחרון: ${when(Math.max(b.r?.w||0,b.rf?.w||0))}.`:''}`}</p>${edit?'':`<div class="row start">${editBtn}</div>`+faultLine(b,c.prob)}
  ${Z.map(z=>`${z?`<h2 class="gh">${esc(z)}</h2>`:''}<div class="lst">${A.filter(l=>(l.z||'')===z).map(l=>{const t=tally([l]),f=t.done===t.all&&t.all;return`<button class="area${f?' full':''}" type="button" ${edit?`data-list="${l.id}"`:`data-go="l-${l.id}"`}>${icon(l)}<span class="in"><b>${esc(l.n)}</b><small>${f?'הכול נבדק':`${t.done} מתוך ${t.all}`}${t.prob?`, <strong>${many(t.prob,'ליקוי אחד','ליקויים')}</strong>`:''}</small></span>${edit?`<span class="more">${PEN}</span>`:l.w?`<span class="who" style="${paint(user(l.w).c)}">${esc(user(l.w).n)}</span>`:''}${bar(t.done,t.all)}</button>`}).join('')}</div>`).join('')}
- <div class="foot">${edit?`<button class="big" type="button" data-new="check" data-b="${b.id}">להוסיף מקום לבדיקה</button><button class="big o" type="button" data-boat="${b.id}">לשנות את שם הסירה</button>`:`<button class="big" type="button" data-go="p-${b.id}">הליקויים והחוסרים</button><button class="big o" type="button" data-xls="${b.id}">לייצא את הבדיקות לאקסל</button><p class="err" data-xm role="status"></p>${c.ok?`<button class="big o" type="button" data-round="b-${b.id}">להתחיל קבלה חדשה</button><p class="hint">הסימונים של מה שתקין יתאפסו. הליקויים וההערות נשארים, וההיסטוריה נשמרת.</p>`:''}`}</div></main>`)};
-const list=l=>{const a=items(l.id),t=tally([l]),ck=l.k==='check';let g=null,s='';for(const i of sel)if(!a.some(x=>x.id===i))sel.delete(i);
+ <div class="foot">${outN(b.id)}${edit?`<button class="big" type="button" data-new="check" data-b="${b.id}">להוסיף מקום לבדיקה</button><button class="big o" type="button" data-boat="${b.id}">לשנות את שם הסירה</button>`:`<button class="big" type="button" data-go="p-${b.id}">הליקויים והחוסרים</button><button class="big o" type="button" data-xls="${b.id}">לייצא את הבדיקות לאקסל</button><p class="err" data-xm role="status"></p>${resetBtn(b.id,'לאפס את הקבלה')}`}</div></main>`)};
+const list=l=>{const out=outs(l.id).length,a=items(l.id),t=tally([l]),ck=l.k==='check';let g=null,s='';for(const i of sel)if(!a.some(x=>x.id===i))sel.delete(i);
  const left=edit?a:a.filter(i=>!hideDone||st(i.id).s!=='ok'),A=ck?areas(l.b):[],nx=A[A.findIndex(x=>x.id===l.id)+1];
  const title=i=>edit?`<div class="gr">${i.g?`<h2 class="gh">${esc(i.g)}</h2>`:`<h2 class="gh">${ck?'בלי קבוצה':'בלי תיק פנימי'}</h2>`}<button class="pill" type="button" data-all="${esc(i.g||'')}">לבחור הכול</button><button class="pill" type="button" data-grp="${esc(i.g||'')}">לערוך</button></div>`:i.g?`<h2 class="gh">${esc(i.g)}</h2>`:'';
  page(head(l.n,`${t.done} מתוך ${t.all}`,ck?'':paint(l.c),ck?'b-'+l.b:'',true)+`<main class="wrap">${strip(l)}${edit?'':bar(t.done,t.all)}
  ${ck&&!edit?`<div class="take" role="group" aria-label="מי בודק כאן"><span>מי בודק כאן?</span>${live(V.users).map(u=>`<button type="button" data-take="${u.id}" aria-pressed="${l.w===u.id}" style="${paint(u.c)}">${face(u)}${esc(u.n)}</button>`).join('')}</div>`:''}
  ${edit?`<div class="row start"><button class="pill" type="button" data-addto="">להוסיף ${ck?'בדיקות':'פריטים'}</button><button class="pill" type="button" data-list="${l.id}">${ck?'השם והסדר':'השם, הצבע והסדר'}</button></div>`:`<div class="row start">${editBtn}${t.ok?`<button class="pill" type="button" data-hide>${hideDone?'להראות את הכול':'להראות רק את מה שנשאר'}</button>`:''}</div>`}
+ ${!edit&&!mem('knows')&&a.length?`<p class="say">${ck?'אין דבר כזה כאן?':'משהו כבר לא בתיק?'} נוגעים בעיפרון שלידו, ואז ב״להוריד מהרשימה״.</p>`:''}
  ${left.map(i=>{let h='';if(g===null||(i.g||'')!==g){h+=`${g===null?'':'</ul>'}${title(i)}`;g=i.g||'';s='';h+='<ul class="lst">'}if(i.s&&i.s!==s){s=i.s;h+=`</ul><h3 class="gs">${esc(s)}</h3><ul class="lst">`}return h+(edit?erow(i):row(i,l))}).join('')}${left.length?'</ul>':`<p class="empty">${a.length?'הכול כאן נבדק.':'הרשימה ריקה. פותחים ״עריכה״ ומוסיפים.'}</p>`}
- <div class="foot">${edit?'':`${nx?`<button class="big" type="button" data-go="l-${nx.id}">הבא: ${esc(nx.n)}</button>`:''}${!ck&&t.ok?`<button class="big" type="button" data-round="l-${l.id}">להתחיל בדיקה חדשה</button><p class="hint">הסימונים של מה שנמצא יתאפסו. מה שחסר וההערות נשארים, וההיסטוריה נשמרת.</p>`:''}`}</div></main>
- ${edit?`<div class="tools"><div>${sel.size?`<b>${many(sel.size,'נבחר אחד','נבחרו')}</b><button type="button" data-shift="-1" aria-label="להזיז למעלה">${UP}</button><button type="button" data-shift="1" aria-label="להזיז למטה">${DOWN}</button><button type="button" data-mv>להעביר</button><button type="button" data-rm>למחוק</button>`:'<span>מסמנים שורות כדי להזיז, להעביר או למחוק.</span>'}</div></div>`:''}`)};
-const changes=()=>{const n=unseen(),g=all();page(head('מה השתנה')+`<main class="wrap"><ul class="log">${g.map(x=>logRow(x,n.has(x.id))).join('')||'<li>עוד לא סומן כלום.</li>'}</ul><div class="foot"></div></main>`)};
+ <div class="foot">${out?`<button class="link" type="button" data-go="o-${l.id}">${fell(out)}</button>`:''}${edit?'':`${nx?`<button class="big" type="button" data-go="l-${nx.id}">הבא: ${esc(nx.n)}</button>`:''}${resetBtn(l.id,ck?'לאפס את המקום הזה':'לאפס את התיק הזה')}`}</div></main>
+ ${edit?`<div class="tools"><div>${sel.size?`<b>${many(sel.size,'נבחר אחד','נבחרו')}</b><button type="button" data-shift="-1" aria-label="להזיז למעלה">${UP}</button><button type="button" data-shift="1" aria-label="להזיז למטה">${DOWN}</button><button type="button" data-mv>להעביר</button><button type="button" data-rm>להוריד</button>`:'<span>מסמנים שורות כדי להזיז, להעביר או להוריד מהרשימה.</span>'}</div></div>`:''}`)};
+// today's changes, or the last ones when nothing changed today
+const logText=g=>{const d=new Date;d.setHours(0,0,0,0);const t=g.filter(x=>x.at>=d),a=(t.length?t:g.slice(0,20)).slice(0,150),W=[...new Set(a.map(x=>x.by))];return`מה השתנה ברשימות של הסירה${t.length?' היום':''}:\n`+W.map(w=>`\n${user(w).n}:\n`+a.filter(x=>x.by===w).map(x=>{const l=V.lists[x.l];return`- ${x.n||l?.n||V.boats[x.l]?.n||''}: ${did(x)}${x.t?`. ${x.t}`:''}${x.n&&l?` (${l.n})`:''}`}).join('\n')).join('\n')};
+let older=false;const changes=()=>{const n=unseen(),g=older?every():all(),more=every().length-all().length;page(head('מה השתנה')+`<main class="wrap"><ul class="log">${g.map(x=>logRow(x,n.has(x.id))).join('')||'<li>עוד לא סומן כלום.</li>'}</ul><div class="foot">${more?`<button class="link" type="button" data-older>${older?'להראות רק מה שהיה אחרי האיפוס':'להראות גם את מה שהיה לפני האיפוס'}</button>`:''}${g.length?sendBtns('log',logText(g)):''}</div></main>`)};
 // faults of the boat, for the company: Hebrew for us, English to show them
 const faults=b=>{const p=probs(areas(b.id)),ours=p.filter(i=>i.m),co=p.filter(i=>!i.m);
- if(!eng){page(head('ליקויים וחוסרים',co.length||'','','b-'+b.id)+`<main class="wrap">${co.length?`<div class="box"><button class="big" type="button" data-eng>להראות לחברה באנגלית</button><button class="big o" type="button" data-copy="${b.id}">להעתיק להודעה באנגלית</button><p class="err" id="cm" role="status"></p></div><ul class="lst">${co.map(i=>row(i,i.L,true)).join('')}</ul>`:'<p class="empty">אין ליקויים. מה שיסומן ״חסר״, ״לא תקין״ או ״לא בדיוק״ ייאסף כאן לבד.</p>'}${ours.length?`<h2 class="gh">ציוד שלנו, לא של החברה</h2><ul class="lst">${ours.map(i=>row(i,i.L,true)).join('')}</ul>`:''}<div class="foot"></div></main>`);return}
+ if(!eng){page(head('ליקויים וחוסרים',co.length||'','','b-'+b.id)+`<main class="wrap">${co.length?`<div class="box"><button class="big" type="button" data-eng>להראות לחברה באנגלית</button>${sendBtns('co',faultText(b),'לשלוח בוואטסאפ, באנגלית')}</div><ul class="lst">${co.map(i=>row(i,i.L,true)).join('')}</ul>`:'<p class="empty">אין ליקויים. מה שיסומן ״חסר״, ״לא תקין״ או ״לא בדיוק״ ייאסף כאן לבד.</p>'}${ours.length?`<h2 class="gh">ציוד שלנו, לא של החברה</h2><ul class="lst">${ours.map(i=>row(i,i.L,true)).join('')}</ul>`:''}<div class="foot"></div></main>`);return}
  let a='';page(head('לחברה, באנגלית',co.length||'','','b-'+b.id)+`<main class="wrap en" dir="ltr" lang="en"><h2>${esc(b.e||b.n)}: check-in list</h2><p>Missing or not working well, to be fixed before departure</p>${co.map((i,n)=>`${i.L.id!==a?((a=i.L.id),`<h3>${esc(i.L.e||i.L.n)}</h3>`):''}<div class="ei"><b>${n+1}. ${esc(i.e||i.n)}</b><span>${sayEn(i)}</span>${notes(i.id).map(n=>`<q dir="auto">${esc(n.t)}</q>`).join('')}${st(i.id).p?`<img data-pic="${esc(st(i.id).p)}" alt="">`:''}</div>`).join('')}<div class="foot" dir="rtl" lang="he"><button class="big o" type="button" data-eng>חזרה לעברית</button></div></main>`);pics()};
 const faultText=b=>{const d=new Date;return`${b.e||b.n}, check-in ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}\nMissing or not working well:\n`+probs(areas(b.id)).filter(i=>!i.m).map((i,n)=>`${n+1}. ${i.L.e||i.L.n}: ${i.e||i.n}, ${sayEn(i)}${notes(i.id).length?` (${notes(i.id).map(n=>n.t).join('; ')})`:''}`).join('\n')};
-const bought=()=>{const d=new Date;d.setHours(0,0,0,0);const o={};for(const g of all())if(g.k==='got'&&g.at>=d&&g.i&&!o[g.i]&&V.items[g.i]&&!V.items[g.i].w)o[g.i]=g;return Object.values(o).slice(0,30)};
+const bought=()=>{const d=new Date;d.setHours(0,0,0,0);const o={};for(const g of every())if(g.k==='got'&&g.at>=d&&g.i&&!o[g.i]&&V.items[g.i]&&!V.items[g.i].w)o[g.i]=g;return Object.values(o).slice(0,30)};
 const buy=()=>{const s=shop(),q=$('qi'),keep=q&&[q.value,document.activeElement===q,q.selectionStart],G=[['לקנות',s.filter(i=>i.w==='buy')],['להביא',s.filter(i=>i.w==='bring')],['נגמר',s.filter(i=>i.w==='out')],['חסר או שבור בתיק',s.filter(i=>!i.w)]],B=bought();
  page(head('לקנות ולהביא',s.length||'')+`<main class="wrap"><form class="add" id="qa"><input id="qi" autocomplete="off" maxlength="200" enterkeyhint="done" aria-label="מה לקנות" placeholder="מה לקנות? למשל: חלב, לחם"><button class="big">להוסיף</button></form><div id="qs"></div>${s.length?'<p class="say">נוגעים במה שנקנה או הובא. הוא יורד מהרשימה וחוזר לתיק שלו.</p>':'<p class="empty">לא צריך כלום כרגע.</p>'}${G.map(([t,a])=>a.length?`<h2 class="gh">${t}</h2><ul class="lst">${a.map(i=>`<li class="item"><button class="tap" type="button" data-got="${i.id}"><span class="tick">${CHECK}</span><span class="txt"><b>${esc(i.n)}${i.wq?` <span class="qty">${esc(i.wq)}</span>`:i.q&&i.q!=='0'&&!i.k?` <span class="qty">${/^\d/.test(i.q)?'יש ':''}${esc(i.q)}</span>`:''}</b>${i.l==='shop'?'':`<em>${place(i.L)}${i.h?`. <bdi>${esc(i.h)}</bdi>`:''}</em>`}${noteLines(i.id)}</span></button><button class="more" type="button" data-more="${i.id}" aria-label="פרטים: ${esc(i.n)}">${PEN}</button></li>`).join('')}</ul>`:'').join('')}
  ${B.length?`<h2 class="gh">נקנה או הובא היום</h2><ul class="lst">${B.map(g=>`<li class="item ok"><button class="tap" type="button" data-again="${g.i}"><span class="tick">${CHECK}</span><span class="txt"><b>${esc(V.items[g.i].n)}</b><em>${esc(user(g.by).n)}, ${when(g.at)}. נוגעים כדי להחזיר לרשימה</em></span></button></li>`).join('')}</ul>`:''}
- <div class="foot">${s.length?'<button class="big o" type="button" data-cbuy>להעתיק את הרשימה להודעה</button><p class="err" id="cm" role="status"></p>':''}</div></main>`);
+ <div class="foot">${s.length?sendBtns('buy',buyText()):''}</div></main>`);
  if(keep){$('qi').value=keep[0];if(keep[1]){$('qi').focus({preventScroll:true});try{$('qi').setSelectionRange(keep[2],keep[2])}catch(e){}}}
  // what is already in a bag is offered while typing, so it isn't written twice
  const look=()=>{const t=$('qi').value.split(/[,\n]/).pop().trim();$('qs').innerHTML=t.length<2?'':bags().flatMap(l=>items(l.id).map(i=>({...i,L:l}))).filter(i=>i.n.includes(t)&&!i.w).slice(0,4).map(i=>`<button class="hit" type="button" data-hit="${i.id}"><b>${esc(i.n)}</b> ${place(i.L)}</button>`).join('')};
  $('qi').oninput=look;look();$('qa').onsubmit=e=>{e.preventDefault();toBuy($('qi').value);$('qi').value='';look()}};
-const toBuy=v=>{const now=Date.now(),p={},have=bags().flatMap(l=>items(l.id));let n=0;
+const toBuy=v=>{const now=clock(),p={},have=bags().flatMap(l=>items(l.id));let n=0;
  for(const x of lines(v,/[,\n]/)){const h=have.find(i=>i.n===x.n);if(h){if(!h.w)Object.assign(p,set('i',h.id,{w:'buy',wq:x.q},now),logs(h.l,h.id,h.n,'buy',x.q));continue}
   const i='i'+id()+n;p['items/'+i]={l:'shop',g:'',n:x.n,q:'',w:'buy',wq:x.q,o:now+n++,at:now};Object.assign(p,logs('shop',i,x.n,'buy',x.q))}
  if(Object.keys(p).length)commit(p)};
@@ -526,9 +576,9 @@ const link=bad=>{page(`<main class="wrap"><h1 class="lead">חיבור חד־פע
 let arrive=false,hold=false,shown=null,entry=location.hash; // opened straight on one part: its back button returns to the opening screen
 const render=()=>{if(!STORE.linked()||hold)return;const h=location.hash.slice(1),k=h.slice(0,2),x=h.slice(2),f=document.activeElement?.dataset||{},was=['tick','more','go','take','sel','cart','pen'].find(z=>f[z]!==undefined);
  if(h==='boat'&&me&&V.users[me]&&boats()[0]){if(entry==='#boat')entry='#b-'+boats()[0].id;location.replace('#b-'+boats()[0].id);return}
- const L=k==='l-'&&V.lists[x],B=(k==='b-'||k==='p-')&&V.boats[x],at=!me||!V.users[me]||h==='who'?'who':L&&!L.x||B&&!B.x||h==='changes'||h==='buy'?h:'';
+ const L=k==='l-'&&V.lists[x],B=(k==='b-'||k==='p-')&&V.boats[x],O=k==='o-'&&(!x||V.lists[x]&&!V.lists[x].x),at=!me||!V.users[me]||h==='who'?'who':L&&!L.x||B&&!B.x||O||h==='changes'||h==='buy'?h:'';
  $('home').hidden=!!at;$('view').hidden=!at;const key=at||(h==='bags'?h:'');if(key!==shown){hideDone=false;eng=false;edit=false;sel.clear()}
- if(at==='who')who();else if(at==='changes')changes();else if(at==='buy')buy();else if(at&&L)list({id:x,...L});else if(at&&k==='b-')boat({id:x,...B});else if(at)faults({id:x,...B});else home();
+ if(at==='who')who();else if(at==='changes')changes();else if(at==='buy')buy();else if(at&&O)gonePage(x);else if(at&&L)list({id:x,...L});else if(at&&k==='b-')boat({id:x,...B});else if(at)faults({id:x,...B});else home();
  if(key!==shown){scrollTo(0,0);if(key==='bags')$('bags').scrollIntoView?.();if(shown==='changes')see();shown=key;tell()}
  else if(was&&!$('sheet').open)document.querySelector(`[data-${was}="${CSS.escape(f[was])}"]`)?.focus({preventScroll:true});
  const n=$('net'),off=net!=='on';n.className='net'+(off||Q.length?' off':'');
@@ -551,7 +601,7 @@ const itemSheet=i=>{const it=V.items[i],l=V.lists[it.l],s=st(i),ck=l.k==='check'
  open(`<form class="sh"><h2>${esc(it.n)}</h2>${it.h?`<p>${esc(it.h)}</p>`:''}${it.b?`<p class="hint">אולי זה בתיקים שלנו: תיק ${esc(it.b)}.</p>`:''}
  ${it.k==='r'?`<label>מה המספר?<span class="num"><input id="vl" inputmode="decimal" maxlength="12" autocomplete="off" value="${esc(s.v)}"><b>${esc(it.u)}</b></span></label>`:''}
  ${it.k==='n'?`<fieldset><legend>כמה יש? צריך ${esc(it.q)}</legend><div class="step"><button type="button" data-d="-1" aria-label="פחות">−</button><output id="cn">${esc(s.v!==undefined&&s.v!==''?s.v:it.q)}</output><button type="button" data-d="1" aria-label="יותר">+</button></div></fieldset>`:''}
- ${l.k==='shop'?'':`<div class="seg" role="group" aria-label="מצב">${Object.keys(o).filter(k=>!(it.k==='r'&&k==='ok')).map(k=>`<button type="button" data-s="${k}" class="${k==='ok'?'':k==='so'?'y':'r'}" aria-pressed="${pick===k}">${o[k]}</button>`).join('')}</div>`}
+ ${l.k==='shop'?'':`<div class="seg" role="group" aria-label="מצב">${Object.keys(o).filter(k=>!(it.k==='r'&&k==='ok')).map(k=>`<button type="button" data-s="${k}" class="${k==='ok'?'':k==='so'?'y':'r'}" aria-pressed="${pick===k}">${o[k]}</button>`).join('')}</div><button class="big o none" type="button" data-none="${esc(i)}">${ck?'אין כזה אצלנו, להוריד מהרשימה':'כבר לא בתיק, להוריד מהרשימה'}</button>`}
  <div id="nl"></div><label><span id="nw">${notes(i).length?'עוד הערה':'הערה'}</span><textarea id="nt" rows="2" maxlength="400" placeholder="אפשר להעיר על כל דבר, גם כשהוא תקין"></textarea></label>
  ${ck||l.k==='shop'?'':`<label>כמה יש?<input id="qt" maxlength="24" value="${esc(it.q)}"></label>`}
  <fieldset><legend>מה צריך?</legend><div class="seg need">${[['','כלום'],['buy','לקנות'],['bring','להביא'],['out','נגמר']].filter(x=>!ck||x[0]!=='out').map(([k,t])=>`<button type="button" data-w="${k}" aria-pressed="${need===k}">${t}</button>`).join('')}</div></fieldset><label id="wl" ${need?'':'hidden'}>כמה צריך לקנות או להביא?<input id="wq" maxlength="24" value="${esc(it.wq)}"></label>
@@ -572,11 +622,11 @@ const itemSheet=i=>{const it=V.items[i],l=V.lists[it.l],s=st(i),ck=l.k==='check'
   if(it.k==='n'){const c=$('cn').textContent;v=pick==='miss'||/bad|so/.test(pick)&&c!==String(it.q)?c:'';if(pick==='miss'&&v===String(it.q))v=''}
   if($('qt')&&$('qt').value.trim()!==String(it.q||''))d.q=$('qt').value.trim();if(need!==(it.w||''))d.w=need;const wq=need?$('wq').value.trim():'';if(wq!==(it.wq||''))d.wq=wq;
   if(Object.keys(d).length)change(i,d,'w'in d?d.w||'none':'edit',d.q!==undefined?`כמות: ${d.q}`:d.wq||'');
-  if(shot){pic='p'+id();PIC[pic]=shot;commit({['pic/'+pic]:{d:shot,by:me,at:Date.now()}})}
+  if(shot){pic='p'+id();PIC[pic]=shot;commit({['pic/'+pic]:{d:shot,by:me,at:clock()}})}
   if(shot||pick!==was[0]||String(v)!==String(was[1]))mark(i,{s:pick,v,p:pic});
-  if(ed){if(t!==ed.t)editNote(ed,t?{t}:{x:1},t?'noted':'unnote')}else if(t)addNote(i,t);shut()}};
+  if(ed){if(t!==ed.t)editNote(ed,t?{t}:{x:1},t?'noted':'unnote')}else if(t)addNote(i,t);shut();if(pick==='miss'&&was[0]!=='miss')say2('סומן ״חסר״.',[['אין כזה אצלנו',()=>gone(i)]])}};
 // where a thing is: which bag or place, and which group inside it
-const whereBox=(l,g)=>{const L=l.k==='check'?areas(l.b):bags();return`<label>${l.k==='check'?'באיזה מקום?':'באיזה תיק?'}<select id="mv">${L.some(x=>x.id===l.id)?'':'<option value="">עדיין לא בתיק</option>'}${L.map(x=>`<option value="${esc(x.id)}"${x.id===l.id?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label><label>${l.k==='check'?'באיזו קבוצה?':'באיזה תיק פנימי?'}<input id="gr" maxlength="60" autocomplete="off" value="${esc(g)}" placeholder="אפשר גם להשאיר ריק"></label><div class="chips" id="gc"></div>`};
+const whereBox=(l,g,to='ב')=>{const L=l.k==='check'?areas(l.b):bags();return`<label>${to}${l.k==='check'?'איזה מקום?':'איזה תיק?'}<select id="mv">${L.some(x=>x.id===l.id)?'':'<option value="">עדיין לא בתיק</option>'}${L.map(x=>`<option value="${esc(x.id)}"${x.id===l.id?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label><label>${to}${l.k==='check'?'איזו קבוצה?':'איזה תיק פנימי?'}<input id="gr" maxlength="60" autocomplete="off" value="${esc(g)}" placeholder="אפשר גם להשאיר ריק"></label><div class="chips" id="gc"></div>`};
 const whereOn=(l,g,hold)=>{const draw=()=>{$('gc').innerHTML=groups($('mv').value).filter(Boolean).map(x=>`<button class="pill" type="button" data-g="${esc(x)}">${esc(x)}</button>`).join('')};
  $('mv').onchange=()=>{$('gr').value=$('mv').value===l.id||hold?g:'';draw()};$('gc').onclick=e=>{if(e.target.dataset.g)$('gr').value=e.target.dataset.g};draw()};
 const penSheet=i=>{const it=V.items[i],l={id:it.l,...V.lists[it.l]},ck=l.k==='check',own=st(i);
@@ -584,9 +634,9 @@ const penSheet=i=>{const it=V.items[i],l={id:it.l,...V.lists[it.l]},ck=l.k==='ch
  ${ck?`<label>איך בודקים?<select id="kd">${Object.keys(KIND).map(k=>`<option value="${k}"${k===it.k?' selected':''}>${KIND[k]}</option>`).join('')}</select></label><label id="kq">כמה צריך להיות?<input id="qt" maxlength="4" inputmode="numeric" value="${esc(it.q)}"></label><label id="ku">באיזו יחידה?<input id="un" maxlength="10" value="${esc(it.u)}" placeholder="למשל, ליטר"></label>`:`<label>כמה יש?<input id="qt" maxlength="24" value="${esc(it.q)}"></label>`}
  ${whereBox(l,it.g)}
  ${ck?`<label>שם באנגלית, לחברה<input id="ne" dir="ltr" maxlength="120" value="${esc(it.e)}"></label><label class="ck"><input type="checkbox" id="mn" ${it.m?'checked':''}> זה ציוד שלנו, לא של החברה</label>`:''}
- <p class="err" id="se" role="alert"></p><button class="big">לשמור</button><button class="link redt" type="button" id="rm">${ck?'למחוק את הבדיקה':'למחוק את הפריט'}</button><button class="big o" type="button" data-shut>לסגור</button></form>`);
+ <p class="err" id="se" role="alert"></p><button class="big">לשמור</button><button class="link redt" type="button" id="rm">להוריד מהרשימה</button><button class="big o" type="button" data-shut>לסגור</button></form>`);
  whereOn(l,it.g||'');const kd=()=>{if(ck){$('kq').hidden=$('kd').value!=='n';$('ku').hidden=$('kd').value!=='r'}};kd();if(ck)$('kd').onchange=kd;
- $('rm').onclick=()=>{shut();bulk([[i,{x:1}]],'del','נמחק. אפשר להחזיר גם מתוך ״מה השתנה״.')};
+ $('rm').onclick=()=>gone(i);
  S.querySelector('form').onsubmit=e=>{e.preventDefault();const n=$('nm').value.replace(/\s+/g,' ').trim(),d={},to=$('mv').value,F={h:'hh',g:'gr',q:'qt',e:'ne',u:'un',k:'kd'};if(!n){$('se').textContent='צריך לכתוב שם.';return}
   if(ck&&$('kd').value==='n'&&!(+$('qt').value>0)){$('se').textContent='צריך לכתוב מספר.';return}
   if(n!==it.n)d.n=n;for(const f in F)if($(F[f])&&$(F[f]).value.trim()!==String(it[f]??''))d[f]=$(F[f]).value.trim();if($('mn')&&$('mn').checked!==!!it.m)d.m=$('mn').checked?1:0;
@@ -594,13 +644,13 @@ const penSheet=i=>{const it=V.items[i],l={id:it.l,...V.lists[it.l]},ck=l.k==='ch
   shut();if(Object.keys(d).length){const old=Object.fromEntries(Object.keys(d).map(f=>[f,it[f]??'']));change(i,d,d.l?'move':d.m?'mine':'edit',d.l?`לפני כן: ${l.n}`:d.n?`לפני כן: ${it.n}`:'');offer(d.l?`העברנו אל ${V.lists[d.l].n}.`:'נשמר.',()=>change(i,old,'back'))}}};
 const last=l=>items(l).reduce((m,i)=>Math.max(m,i.o||0),0)+1;
 const moveSheet=ids=>{const f=V.items[ids[0]],l={id:f.l,...V.lists[f.l]},gs=new Set(ids.map(i=>V.items[i].g||'')),one=gs.size===1,g=one?[...gs][0]:'',whole=one&&items(l.id).filter(i=>(i.g||'')===g).length===ids.length;
- open(`<form class="sh"><h2>${ids.length===1?`להעביר: ${esc(f.n)}`:`להעביר ${ids.length} פריטים`}</h2>${whereBox(l,g)}<button class="big">להעביר</button><button class="big o" type="button" data-shut>לסגור</button></form>`);whereOn(l,g,whole);
+ open(`<form class="sh"><h2>${ids.length===1?`להעביר: ${esc(f.n)}`:`להעביר ${ids.length} פריטים`}</h2>${whereBox(l,g,'ל')}<button class="big">להעביר</button><button class="big o" type="button" data-shut>לסגור</button></form>`);whereOn(l,g,whole);
  S.querySelector('form').onsubmit=e=>{e.preventDefault();const to=$('mv').value,ng=$('gr').value.trim();if(!to)return;let o=last(to);const same=to===l.id&&ng===g;shut();if(same)return;sel.clear();
   bulk(ids.map(i=>{const it=V.items[i],d={};if(to!==it.l){d.l=to;d.o=o++}if(ng!==(it.g||'')){d.g=ng;d.s=''}if(it.x)d.x='';return[i,d]}),'move',`${many(ids.length,'פריט אחד עבר','פריטים עברו')} אל ${V.lists[to].n}.`)}};
 const addSheet=(l,g)=>{const ck=V.lists[l].k==='check';open(`<form class="sh"><h2>${ck?'להוסיף בדיקות':'להוסיף פריטים'}</h2><label>כל ${ck?'אחת':'אחד'} בשורה<textarea id="ad" rows="5" placeholder="${ck?'אפשר להדביק רשימה שלמה':'אפשר להדביק רשימה שלמה. כמות כותבים בסוף, למשל x2'}"></textarea></label><label>${ck?'באיזו קבוצה?':'באיזה תיק פנימי?'}<input id="gr" maxlength="60" autocomplete="off" value="${esc(g)}" placeholder="אפשר גם להשאיר ריק"></label><div class="chips" id="gc">${groups(l).filter(Boolean).map(x=>`<button class="pill" type="button" data-g="${esc(x)}">${esc(x)}</button>`).join('')}</div><button class="big">להוסיף</button><button class="big o" type="button" data-shut>לסגור</button></form>`);
  $('gc').onclick=e=>{if(e.target.dataset.g)$('gr').value=e.target.dataset.g};$('ad').focus();
  S.querySelector('form').onsubmit=e=>{e.preventDefault();const p=newItems(l,$('ad').value,$('gr').value.trim());shut();if(Object.keys(p).length)commit({...p,...keepGroups(l)})}};
-const newItems=(l,text,g)=>{const p={},now=Date.now(),o=last(l),ck=V.lists[l]?V.lists[l].k==='check':false,s=g&&items(l).filter(i=>i.g===g).pop()?.s||'';lines(text).forEach((x,j)=>{const i='i'+id()+j,d={l,g,n:x.n,q:x.q,o:o+j,at:now};if(s)d.s=s;if(ck)d.k=x.q?'n':'x';p['items/'+i]=d;Object.assign(p,logs(l,i,x.n,'add'))});return p};
+const newItems=(l,text,g)=>{const p={},now=clock(),o=last(l),ck=V.lists[l]?V.lists[l].k==='check':false,s=g&&items(l).filter(i=>i.g===g).pop()?.s||'';lines(text).forEach((x,j)=>{const i='i'+id()+j,d={l,g,n:x.n,q:x.q,o:o+j,at:now};if(s)d.s=s;if(ck)d.k=x.q?'n':'x';p['items/'+i]=d;Object.assign(p,logs(l,i,x.n,'add'))});return p};
 const groupSheet=(l,g)=>{const ck=V.lists[l].k==='check',G=groups(l),a=items(l).filter(i=>(i.g||'')===g);
  open(`<form class="sh"><h2>${g?esc(g):ck?'בלי קבוצה':'בלי תיק פנימי'}</h2><label>${ck?'שם הקבוצה':'שם התיק הפנימי'}<input id="gr" maxlength="60" value="${esc(g)}"></label><button class="big">לשמור</button>
  <button class="big o" type="button" data-addto="${esc(g)}">להוסיף כאן ${ck?'בדיקות':'פריטים'}</button><button class="big o" type="button" id="gm">להעביר את כולם למקום אחר</button>${mover(G.indexOf(g),G.length)}<button class="big o" type="button" data-shut>לסגור</button></form>`);
@@ -615,11 +665,11 @@ const listSheet=(k,l,b)=>{let c=l?.c||BAGC.find(x=>!bags().some(z=>z.c===x))||'g
  ${l?'':`<label>${bag?'פריטים, כל אחד בשורה':'בדיקות, כל אחת בשורה'}<textarea id="ad" rows="5" placeholder="${bag?'אפשר להדביק רשימה שלמה. כמות כותבים בסוף, למשל x2':'אפשר להדביק רשימה שלמה'}"></textarea></label>`}<p class="err" role="alert" id="le"></p>
  <button class="big">לשמור</button>${l?mover(at,R.length)+`<button class="link redt" type="button" id="rm">למחוק את ${bag?'התיק':'המקום'}</button>`:''}<button class="big o" type="button" data-shut>לסגור</button></form>`);
  for(const x of S.querySelectorAll('[data-c]'))x.onclick=()=>{c=x.dataset.c;press('[data-c]',z=>z===x)};if($('zc'))$('zc').onclick=e=>{if(e.target.dataset.z)$('zz').value=e.target.dataset.z};
- if(l){onMove((x,y)=>{const now=Date.now(),p={};const o=[...R];[o[x],o[y]]=[o[y],o[x]];const O=R.map(z=>z.o||0).sort((a,b)=>a-b);o.forEach((z,n)=>{if((z.o||0)!==O[n])Object.assign(p,set('l',z.id,{o:O[n]},now))});commit(p);listSheet(k,{id:l.id,...V.lists[l.id]})},at);
+ if(l){onMove((x,y)=>{const now=clock(),p={};const o=[...R];[o[x],o[y]]=[o[y],o[x]];const O=R.map(z=>z.o||0).sort((a,b)=>a-b);o.forEach((z,n)=>{if((z.o||0)!==O[n])Object.assign(p,set('l',z.id,{o:O[n]},now))});commit(p);listSheet(k,{id:l.id,...V.lists[l.id]})},at);
   $('rm').onclick=()=>{if(cnt&&!$('rm').dataset.sure){$('rm').dataset.sure=1;$('rm').textContent='כן, למחוק עם כל מה שבפנים';$('le').textContent='אפשר גם להעביר קודם את מה שבפנים.';return}
    commit({...set('l',l.id,{x:1}),...logs(l.id,'',l.n,'del')});shut();location.hash=bag?'':'b-'+l.b;offer('נמחק.',()=>commit({...set('l',l.id,{x:0}),...logs(l.id,'',l.n,'back')}))}}
  S.querySelector('form').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim();if(!n){$('le').textContent='צריך לכתוב שם.';$('nm').focus();return}
-  const now=Date.now(),L=l?.id||'n'+id(),f=bag?{n,h:$('hh').value.trim(),c}:{n,z:$('zz').value.trim(),e:$('ne').value.trim()};
+  const now=clock(),L=l?.id||'n'+id(),f=bag?{n,h:$('hh').value.trim(),c}:{n,z:$('zz').value.trim(),e:$('ne').value.trim()};
   if(l){const d={};for(const x in f)if(f[x]!==(l[x]||''))d[x]=f[x];shut();if(Object.keys(d).length)commit({...set('l',L,d),...logs(L,'','','edit',d.n?`לפני כן: ${l.n}`:'')});return}
   const v={k,...f,o:now,at:now};if(!bag){v.b=b;v.z||='עוד'}V.lists[L]=v;const p={['lists/'+L]:v,...logs(L,'','','add'),...newItems(L,$('ad').value,'')};commit(p);shut();location.hash='l-'+L}};
 const nameBoat=b=>{const v=V.boats[b];open(`<form class="sh"><h2>${esc(v.n)}</h2><label>שם הסירה<input id="nm" maxlength="40" value="${esc(v.n)}"></label><label>שם באנגלית<input id="ne" dir="ltr" maxlength="40" value="${esc(v.e)}"></label><p class="err" id="le" role="alert"></p><button class="big">לשמור</button>${boats().length>1?'<button class="link redt" type="button" id="rm">למחוק את הסירה ואת הבדיקות שלה</button>':''}<button class="big o" type="button" data-shut>לסגור</button></form>`);
@@ -629,22 +679,37 @@ const boatSheet=()=>{const B=boats();let from=B[0]?.id||'';
  open(`<form class="sh"><h2>סירה חדשה</h2><label>שם הסירה<input id="nm" maxlength="40"></label><label>שם באנגלית<input id="ne" dir="ltr" maxlength="40"></label><fieldset><legend>אילו בדיקות?</legend><div class="names slim">${B.map(b=>`<button type="button" data-f="${esc(b.id)}" aria-pressed="${b.id===from}">כמו ב${esc(b.n)}</button>`).join('')}<button type="button" data-f="" aria-pressed="${!from}">להתחיל מרשימה ריקה</button></div></fieldset><p class="err" role="alert" id="le"></p><button class="big">להוסיף</button><button class="big o" type="button" data-shut>לסגור</button></form>`);
  for(const x of S.querySelectorAll('[data-f]'))x.onclick=()=>{from=x.dataset.f;press('[data-f]',z=>z===x)};
  S.querySelector('form').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim();if(!n){$('le').textContent='צריך לכתוב שם.';return}
-  const now=Date.now(),b='s'+id(),p={['boats/'+b]:{n,e:$('ne').value.trim()||n,o:now,at:now}};
+  const now=clock(),b='s'+id(),p={['boats/'+b]:{n,e:$('ne').value.trim()||n,o:now,at:now}};
   if(from)for(const l of areas(from)){const{id:o,w,x,r,...d}=l,L=b+'-'+o.slice(-12).replace(/[^a-z0-9]/gi,'');p['lists/'+L]={...d,b,at:now};items(o).forEach((i,j)=>{const{id:q,m,w,wq,...t}=i;p['items/'+L+'-'+j]={...t,l:L,at:now}})}
   commit(p);shut();location.hash='b-'+b}};
 // the bar at the bottom: what just happened, and up to two things to do about it
-const say2=(t,B,ms=9000)=>{undoing=B.map(b=>b[1]);$('undo').querySelector('div').innerHTML=`<span>${esc(t)}</span>${B.map((b,n)=>`<button type="button" data-bar="${n}">${b[0]}</button>`).join('')}`;$('undo').hidden=false;clearTimeout(ut);ut=setTimeout(hide,ms)},offer=(t,f)=>say2(t,[['להחזיר',f]]),hide=()=>{$('undo').hidden=true;undoing=null;clearTimeout(ut)};
+let said=0;const say2=(t,B,ms=9000)=>{said=Date.now();undoing=B.map(b=>b[1]);$('undo').querySelector('div').innerHTML=`<span>${esc(t)}</span>${B.map((b,n)=>`<button type="button" data-bar="${n}">${b[0]}</button>`).join('')}`;$('undo').classList.toggle('three',B.length>2);$('undo').hidden=false;clearTimeout(ut);ut=setTimeout(hide,ms)},offer=(t,f)=>say2(t,[['להחזיר',f]]),hide=()=>{$('undo').hidden=true;undoing=null;clearTimeout(ut)};
 $('undo').onclick=e=>{const n=e.target.dataset.bar,f=undoing?.[n];if(n!==undefined){hide();f?.()}};
-const round=h=>{const c=h[0],i=h.slice(2),d=(c==='b'?V.boats:V.lists)[i],t=tally(c==='b'?areas(i):[{id:i}]),old=d.r||'';
- commit({...set(c,i,{r:{w:Date.now(),by:me,done:t.done,all:t.all}}),...logs(i,'','','round')});scrollTo(0,0);
- offer('אפשר להתחיל. הסימונים נוקו.',()=>commit({...set(c,i,{r:old}),...logs(i,'','','undo')}))};
+// ---- resetting: a boat, one place or one bag ----
+const scope=i=>V.boats[i]?areas(i):[{id:i,...V.lists[i]}];
+const sums=i=>{const L=scope(i),t=tally(L);return{ok:t.ok,prob:t.prob,notes:L.reduce((n,l)=>n+items(l.id).reduce((m,x)=>m+notes(x.id).length,0),0),who:L.filter(l=>l.k==='check'&&l.w).length,done:t.done,all:t.all}};
+const canReset=i=>{const c=sums(i);return c.done+c.notes+c.who>0};
+const resetBtn=(i,t)=>canReset(i)?`<button class="big o" type="button" data-reset="${i}">${t}</button>`:'';
+const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ו'+(/^\d/.test(a.at(-1))?'־':'')+a.at(-1);
+const resetSheet=i=>{const o=V.boats[i]||V.lists[i],c=sums(i),ck=!!V.boats[i]||o.k==='check',w=[c.ok&&many(c.ok,'סימון אחד','סימונים'),c.prob&&(ck?many(c.prob,'ליקוי אחד','ליקויים'):many(c.prob,'חוסר אחד','חוסרים')),c.notes&&many(c.notes,'הערה אחת','הערות')].filter(Boolean);
+ open(`<div class="sh"><h2>${V.boats[i]?`לאפס את הקבלה של ${esc(o.n)}`:`לאפס: ${esc(o.n)}`}</h2><p>האיפוס קורה אצל כולם. מה שהוספתם, הזזתם, תיקנתם או הורדתם מהרשימה נשאר כמו שהוא.</p>
+ <button class="big" type="button" id="z1">לאפס הכול</button><p class="hint">${w.length?`${w.length===1&&/^[א-ת]/.test(w[0])?/^הערה/.test(w[0])?'נמחקת':'נמחק':'נמחקים'} ${and(w)}. `:''}${c.who?'מתאפס גם מי בודק כל מקום.':''}</p>
+ ${c.ok&&(c.prob||c.notes)?`<button class="big o" type="button" id="z2">להשאיר ליקויים והערות</button><p class="hint">מתאפס רק מה שסומן תקין: ${many(c.ok,'סימון אחד','סימונים')}.</p>`:''}
+ <button class="big o" type="button" data-shut>לסגור</button></div>`);
+ $('z1').onclick=()=>{shut();zero(i)};if($('z2'))$('z2').onclick=()=>{shut();round(i)}};
+const kind=i=>V.boats[i]?'b':'l';
+const zero=i=>{const c=sums(i),old=rfOf(i)||'',at=clock(),who={};for(const l of scope(i))if(l.k==='check'&&l.w)who[l.id]=l.w;
+ const p={...set(kind(i),i,{rf:{w:at,by:me,done:c.done,all:c.all,p:old.w||0,who}},at)};for(const l in who)Object.assign(p,set('l',l,{w:''},at));Object.assign(p,logs(i,'','','zero'));commit(p);scrollTo(0,0);say2('האיפוס הסתיים.',[['להחזיר',()=>unzero(i)]],15000)};
+const unzero=i=>{const f=rfOf(i);if(!f?.w)return;const at=clock(),p=set(kind(i),i,{rf:f.p?{w:f.p,by:f.by}:''},at);for(const l in f.who||{})if(V.lists[l]&&!V.lists[l].w)Object.assign(p,set('l',l,{w:f.who[l]},at));commit({...p,...logs(i,'','','undo')});hide()};
+const round=i=>{const c=sums(i),old=(V.boats[i]||V.lists[i]).r||'',at=clock();commit({...set(kind(i),i,{r:{w:at,by:me,done:c.done,all:c.all}},at),...logs(i,'','','round')});scrollTo(0,0);
+ say2('האיפוס הסתיים. הליקויים וההערות נשארו.',[['להחזיר',()=>commit({...set(kind(i),i,{r:old}),...logs(i,'','','undo')})]],15000)};
 const got1=i=>{const it=V.items[i],o=V.st[i],free=it.l==='shop',d={w:'',wq:''};if(free){d.x=1;d.q=it.wq||''}else if(!it.k&&(!it.q||it.q==='0'))d.q=it.wq||'יש';
- const back=Object.fromEntries(Object.keys(d).map(f=>[f,it[f]??''])),now=Date.now(),p={...set('i',i,d,now),...logs(it.l,i,it.n,'got')},s=isBad(i)&&(!it.k||st(i).s==='miss');if(s)p['st/'+i]={s:'ok',v:'',p:'',by:me,w:now,at:now};commit(p);
- const undo=['להחזיר',()=>{const t=Date.now(),b={...set('i',i,back,t),...logs(it.l,i,it.n,it.w||'back')};if(s)b['st/'+i]={...o,at:t};commit(b)}];
- say2(`${it.n}: הורדנו מהרשימה.`,free?[['לשים בתיק',()=>{moveSheet([i])}],undo]:[undo])};
+ const back=Object.fromEntries(Object.keys(d).map(f=>[f,it[f]??''])),now=clock(),p={...set('i',i,d,now),...logs(it.l,i,it.n,'got')},s=isBad(i)&&(!it.k||st(i).s==='miss');if(s)p['st/'+i]={s:'ok',v:'',p:'',by:me,w:now,at:now};commit(p);
+ const undo=['להחזיר',()=>{const t=clock(),b={...set('i',i,back,t),...logs(it.l,i,it.n,it.w||'back')};if(s)b['st/'+i]={...o,at:t};commit(b)}];
+ say2(`${it.n}: הורדנו מהקניות.`,free?[['לשים בתיק',()=>{moveSheet([i])}],undo]:[undo])};
 const cart=(i,w)=>{const it=V.items[i];change(i,w?{w,x:''}:{w:'',wq:''},w||'none');if(w)say2(`${it.n}: הוספנו לקניות.`,[['להחזיר',()=>change(i,{w:it.w||'',wq:it.wq||'',x:it.x||''},it.w||'none')]]);else hide()};
 const tick=i=>{const on=st(i).s!=='ok',ck=V.lists[V.items[i].l].k==='check';hide();mark(i,{s:on?'ok':''});
- if(on)say2('סומן.',[ck?['לא בדיוק',()=>{mark(i,{s:'so'});noteSheet(i,true)}]:['לקנות',()=>cart(i,'buy')],['הערה',()=>noteSheet(i)]])};
+ if(on)say2('סומן.',[ck?['לא בדיוק',()=>{mark(i,{s:'so'});noteSheet(i,true)}]:['לקנות',()=>cart(i,'buy')],['הערה',()=>noteSheet(i)],['אין כזה אצלנו',()=>{const now=clock();commit({['st/'+i]:{s:'',v:'',p:'',by:me,w:now,at:now}});gone(i)}]])};
 
 // ---- Excel ----
 const book=(k,G)=>{const bag=k==='bag',L=bag?bags():areas(k),color=l=>({v:l.n,fill:(COL[l.c]||COL.gray)[1],ink:(COL[l.c]||COL.gray)[2]}),num=q=>/^\d+(\.\d+)?$/.test(q??'')?+q:q||'';
@@ -655,10 +720,10 @@ const book=(k,G)=>{const bag=k==='bag',L=bag?bags():areas(k),color=l=>({v:l.n,fi
  const rows=f=>L.flatMap(l=>items(l.id).filter(f).map(i=>line(l,i)));
  return xlsx([{name:bag?'כל התיקים':'כל הבדיקות',cols,rows:rows(()=>1)},{name:bag?'לקנות ולהביא':'ליקויים וחוסרים',cols,rows:rows(i=>i.w||isProb(i.id))},{name:'מה השתנה',cols:[['מתי',18],['מי',12],[bag?'תיק':'מקום',26],[bag?'פריט':'בדיקה',44],['מה',26],['הערה',34]],rows:G.filter(g=>L.some(l=>l.id===g.l)||g.l===k).sort((a,b)=>b.at-a.at).map(g=>[{date:g.at},user(g.by).n,V.lists[g.l]?.n||V.boats[g.l]?.n||'',g.n||'',did(g),g.t||''])}])};
 let making=false;
-const save=async k=>{if(making)return;making=true;let G=all();try{if(net==='on')G=await Promise.race([STORE.log(),new Promise((_,n)=>setTimeout(n,2500))])}catch(e){}
+const save=async k=>{if(making)return;making=true;let G=every();try{if(net==='on')G=await Promise.race([STORE.log(),new Promise((_,n)=>setTimeout(n,2500))])}catch(e){}
  const d=new Date,n=`${k==='bag'?'מלאי תיקים ביוון':'קבלת '+V.boats[k].n} ${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}.xlsx`,r=await STORE.file(n,book(k,G.filter(Boolean)));making=false;
  for(const m of document.querySelectorAll('[data-xm]'))m.textContent=r==='none'?'אי אפשר לשמור קובץ מכאן. אפשר לנסות מהדפדפן במחשב.':''};
-const copy=async t=>{try{await navigator.clipboard.writeText(t);const m=$('cm');if(m)m.textContent='הועתק. אפשר להדביק בהודעה.'}catch(e){open(`<div class="sh"><h2>מסמנים הכול ומעתיקים</h2><textarea rows="10" dir="auto" id="cd">${esc(t)}</textarea><button class="big o" type="button" data-shut>לסגור</button></div>`);$('cd').select()}};
+const copy=async k=>{try{await navigator.clipboard.writeText(TX[k]);for(const m of document.querySelectorAll(`[data-cm="${k}"]`))m.textContent='הועתק. אפשר להדביק בהודעה.'}catch(e){open(`<div class="sh"><h2>מסמנים הכול ומעתיקים</h2><textarea rows="10" dir="auto" id="cd">${esc(TX[k])}</textarea><button class="big o" type="button" data-shut>לסגור</button></div>`);$('cd').select()}};
 
 // ---- taps ----
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,h=location.hash.slice(3);
@@ -675,7 +740,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.pen)penSheet(d.pen);
  else if(d.shift)shift(h,+d.shift);
  else if('mv'in d)moveSheet([...sel]);
- else if('rm'in d){const a=[...sel];sel.clear();bulk(a.map(i=>[i,{x:1}]),'del',many(a.length,'פריט אחד נמחק.','פריטים נמחקו.'))}
+ else if('rm'in d){const a=[...sel];sel.clear();bulk(a.map(i=>[i,{x:1}]),'del',a.length>1?`הורדנו ${a.length} דברים מהרשימה.`:'הורדנו מהרשימה.')}
  else if(d.boat)nameBoat(d.boat);
  else if(d.back){const c=d.back[0],i=d.back.slice(2);commit({...set(c,i,{x:0}),...(c==='i'?logs(V.items[i].l,i,V.items[i].n,'back'):logs(i,'',V.lists[i].n,'back'))})}
  else if(d.got)got1(d.got);
@@ -685,21 +750,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.take){const l=V.lists[h];commit(set('l',h,{w:l.w===d.take?'':d.take}))}
  else if('hide'in d){hideDone=!hideDone;render()}
  else if('eng'in d){eng=!eng;render();scrollTo(0,0)}
- else if(d.copy)copy(faultText(V.boats[d.copy]&&{id:d.copy,...V.boats[d.copy]}));
- else if('cbuy'in d)copy(buyText());
+ else if('older'in d){older=!older;render()}
+ else if(d.unzero)unzero(d.unzero);
+ else if(d.cp)copy(d.cp);
+ else if(d.wa)waSheet(d.wa);
+ else if(d.none)gone(d.none);
  else if(b.id==='me')location.hash='who';
- else if(d.round)round(d.round);
+ else if(d.reset)resetSheet(d.reset);
  else if(d.list)listSheet(V.lists[d.list].k,{id:d.list,...V.lists[d.list]});
  else if(d.new)listSheet(d.new,null,d.b);
  else if('newboat'in d)boatSheet();
  else if(d.xls)save(d.xls);
- else if('code'in d){open(`<div class="sh"><h2>לחבר טלפון נוסף</h2><p>מעתיקים את הקישור ושולחים רק למי שאמור לראות ולשנות את הרשימות.</p><textarea rows="5" dir="ltr" readonly id="cd">${esc(share())}</textarea><button class="big" type="button" id="cp">להעתיק</button><button class="big o" type="button" data-shut>לסגור</button></div>`);$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(share());$('cp').textContent='הועתק'}catch(x){$('cd').select()}}}});
+ else if('code'in d)open(`<div class="sh"><h2>לחבר טלפון נוסף</h2><p>הקישור פותח את כל הרשימות, אז שולחים אותו רק למי שאמור לראות ולשנות אותן.</p>${sendBtns('link',`הקישור לצ׳קליסט המשותף של הסירה. פותחים אותו ובוחרים את השם שלכם:\n${share()}\nהקישור פותח את כל הרשימות, אז לא מעבירים אותו הלאה.`)}<button class="big o" type="button" data-shut>לסגור</button></div>`)});
 $('q').addEventListener('input',search);
-addEventListener('hashchange',render);
+addEventListener('hashchange',()=>{if(Date.now()-said>600)hide();render()});
 addEventListener('pagehide',()=>tell());
 addEventListener('pageshow',()=>{const m=mem('me');if(m&&m!==me){me=m;render()}});
-addEventListener('online',()=>{STORE.wake();flush()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){STORE.wake();flush();render()}});
+addEventListener('online',()=>{STORE.wake(net!=='on');flush()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){STORE.wake(net==='off');flush();render()}});
 
 // ---- other people's changes ----
 let soon,touch=false;for(const[e,v]of[['pointerdown',true],['pointerup',false],['pointercancel',false]])addEventListener(e,()=>{v?touch=true:setTimeout(()=>{touch=false},60)},true);
@@ -709,7 +777,7 @@ const begin=()=>{render();setTimeout(()=>{if(net==='wait'){net='off';render()}},
   if(c==='st'&&got)for(const i in o)if(o[i]?.by!==me&&o[i]?.at>(old[i]?.at||0))fresh[i]=1;
   clearTimeout(soon);soon=setTimeout(function up(){if(touch){soon=setTimeout(up,120);return} // never redraw under a finger
   if(SV.base&&C.every(x=>SV[x]))got=true;mem('copy',SV);merge();render();tell();fresh={};flush();leave()},60)},
- state(s){if(net!==s){net=s;render();if(s==='on')flush()}}})};
+ state(s){if(net!==s){net=s;render();if(s==='on'){flush();STORE.time?.().then(o=>{if(Number.isFinite(o)){OFF=Math.abs(o)<1500?0:Math.round(o);mem('off',OFF)}},()=>{})}}}})};
 // #update: load corrected starting lists from a file. Nothing in the page leads here.
 const update=()=>{open('<div class="sh"><h2>לעדכן את רשימות הפתיחה</h2><input type="file" id="uf" accept=".json"><p id="um" role="status"></p></div>');
  $('uf').onchange=async e=>{let m='הקובץ לא מתאים.';try{const o=JSON.parse(await e.target.files[0].text());if(Object.keys(o.check.items).length>200&&Object.keys(o.bags.items).length>200)m=await STORE.base(o)?'הרשימות עודכנו.':'לא נשמר.'}catch(x){}$('um').textContent=m}};
