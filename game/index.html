@@ -206,7 +206,7 @@ h1,h2,p{margin:0}
 #panel{transition:background .2s}#panel.good .line{animation:yes .34s cubic-bezier(.2,1.5,.4,1)}@keyframes yes{from{opacity:0;transform:scale(.93)}}
 /* the answer that was pressed says at once whether it is right */
 .acts .btn.picked{visibility:visible;animation:pick .22s ease-out}.acts .btn.picked.yes{background:var(--green);color:#fff;box-shadow:none}.acts .btn.picked.no{background:#FFE3D6;color:#A32413;box-shadow:inset 0 0 0 2.500px #C8301F}@keyframes pick{40%{transform:scale(1.03)}}
-#skip{position:absolute;inset:auto 0 10px;text-align:center;font-size:15px;font-weight:700;color:#fff;text-shadow:0 0 3px #05394d,0 1px 7px #05394d;opacity:0;pointer-events:none;z-index:2;animation:skip .25s .7s ease-out forwards}@keyframes skip{to{opacity:.9}}
+#skip{position:absolute;inset:auto auto 10px 50%;transform:translateX(-50%);white-space:nowrap;background:#05364Fd9;border-radius:14px;padding:4px 13px 5px;font-size:15px;font-weight:700;color:#fff;opacity:0;pointer-events:none;z-index:2;animation:skip .25s .7s ease-out forwards}@keyframes skip{to{opacity:.9}}
 .bar{position:relative;height:9px;margin:3px 0 2px}.bar b{position:absolute;top:50%;width:26px;height:14px;margin:-7px -13px 0 0;transition:right .5s ease-out}.bar b svg{display:block;width:26px;height:14px}
 /* people, fenders, flags */
 .mi{transform-box:fill-box;transform-origin:50% 60%;animation:idle 4.6s ease-in-out infinite}.mn:nth-of-type(2n) .mi{animation-duration:5.8s;animation-delay:-2s}.mn:nth-of-type(3n) .mi{animation-duration:3.900s;animation-delay:-1s}@keyframes idle{0%,100%{transform:rotate(-5deg)}45%{transform:rotate(6deg)}70%{transform:rotate(2deg) translateY(-.6px)}}
@@ -234,6 +234,11 @@ h1,h2,p{margin:0}
 .pg{grid-column:1/-1;font-size:17px;font-weight:800;color:#FFCF3F;margin:8px 4px 0}.tp.pl{grid-column:span 3;min-height:64px}
 /* a long list scrolls inside its own page */
 #home{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#wchip.l{right:auto;left:8px}
+/* a long panel is never cut: the picture gives way first, and only then the panel scrolls */
+#game #scene,#game #scene.bob,#game #scene.low{min-height:112px}#panel{flex:0 1 auto;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}#panel>*{flex-shrink:0}
+/* white words over sand and stone get a ground of their own */
+#wchip span{display:inline-block;background:#05364Fd9;border-radius:10px;padding:2px 7px 3px;text-shadow:none;margin:0 -4px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -425,7 +430,7 @@ const lineA=(b,k,sl)=>{const c=CLEATA[k],y=k==='b'||k==='e';return rope(onBoat(b
 function handles(s){
   return(s.handles||[]).map(h=>{const[x,y]=turn(h.x,h.y,s.rot||0);const to=h.to&&turn(...h.to,s.rot||0);return`<g class="h" role="button" tabindex="0" data-id="${h.id}" aria-label="${h.t}">${h.to?`<path d="M${x} ${y}L${to}" stroke="#fff" stroke-width="3.5"/><circle cx="${to[0]}" cy="${to[1]}" r="5" fill="#fff" stroke="#10293B" stroke-width="2"/>`:''}<circle cx="${x}" cy="${y}" r="38" fill="#fff" fill-opacity="0"/><circle class="pulse" cx="${x}" cy="${y}" r="30" fill="#fff" opacity="${h.c===' '?.24:.3}"/><circle cx="${x}" cy="${y}" r="26" fill="none" stroke="#05364F" stroke-width="3" opacity=".5"/><circle cx="${x}" cy="${y}" r="24" fill="${h.c===' '?'#fff':'#0C7484'}" fill-opacity="${h.c===' '?.12:.92}" stroke="#fff" stroke-width="3.6"/>${h.c===' '?'':`<text x="${x}" y="${y+9}" text-anchor="middle" font-family="Assistant,Arial,sans-serif" font-weight="800" font-size="26" fill="#fff">${h.c||'?'}</text>`}</g>`}).join('');
 }
-const marks=s=>(s.marks||[]).map(m=>{const[x,y]=turn(m.x,m.y,s.rot||0);return m.bow?bowSay(x,y,m):m.e?label2(x,y,m):CAPSAY.test(m.t)?capSay(x,y,m):label(x,y,m.t,'#fff',m.c||'#10293B',m.z||19)}).join('');
+const marks=s=>{const at=place(s);return(s.marks||[]).map((m,i)=>{const[x,y]=at[i];return'<g>'+(m.bow?bowSay(x,y,m):m.e?label2(x,y,m):CAPSAY.test(m.t)?capSay(x,y,m):label(x,y,m.t,'#fff',m.c||'#10293B',m.z||19))+'</g>'}).join('')};
 const label2=(x,y,m)=>{const w=Math.max(m.t.length*10.5,m.e.length*8.8)+20;x=Math.max(w/2+3,Math.min(397-w/2,x));return`<rect x="${x-w/2}" y="${y-23}" width="${w}" height="46" rx="18" fill="${m.c||'#10293B'}"/><g text-anchor="middle" font-family="Assistant,Arial,sans-serif" fill="#fff"><text x="${x}" y="${y-3}" direction="rtl" font-weight="800" font-size="18">${m.t}</text><text x="${x}" y="${y+15}" direction="ltr" font-weight="600" font-size="13">(${m.e})</text></g>`};
 /* whole picture as an svg string */
 const layers=s=>[`<g transform="rotate(${s.rot||0} 200 200)">${backdrop(s)}</g>`,windArt(s),`<g transform="rotate(${s.rot||0} 200 200)">${moving(s)}</g>`,marks(s),handles(s)];
@@ -455,6 +460,8 @@ let seaK=0;
 function fitSea(){const box=$('scene'),w=box.clientWidth,h=box.clientHeight,[x,y,a,b]=view||[0,0,400,400];if(!w||!h)return;const k=Math.min(w/a,h/b),px=(x+a/2)%250,py=(y+b/2)%250,d=$('scau').firstChild;
   d.style.transform=`translate(${(-px*k).toFixed(1)}px,${(-py*k).toFixed(1)}px) scale(${k.toFixed(3)})`;
   if(!seaK||k<seaK*.98||k>seaK*1.6){seaK=k*.9;const q=n=>Math.ceil((n/2/seaK+125)/250)*250,i=d.firstChild,X=q($('app').clientWidth),Y=q(Math.min(innerHeight,h*1.7));/* a tile more where the light drifts from */i.style.cssText=`left:${-X}px;top:${-Y-250}px;width:${2*X+250}px;height:${2*Y+250}px;opacity:${i.style.opacity}`}}
+/* the picture gets another height when the panel under it grows: captions look again for a free place */
+if(window.ResizeObserver)new ResizeObserver(()=>{if($('game').hidden||!S.marks?.length||!$('ly3'))return;const h=marks(S),e=$('ly3');if(e.innerHTML!==h)e.innerHTML=h}).observe($('scene'));
 window.addEventListener('resize',()=>{seaK=0;if(!$('game').hidden)fitSea()});
 /* the wake: where the boat has just been, it fades by itself */
 let trail=[],wakeOn=0;
@@ -475,7 +482,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)trail=[]});
 SWAY=(a,b,k,dx,dy,l)=>{if(still||moveOn||!WET[S.scene]||S.wind==null)return'';const w=((S.wind||0)+180)*D,m=Math.min(5,1.5+k*.16),f=(p,q)=>{const x=Math.sin(w)*m*p,y=-Math.cos(w)*m*p,x2=Math.sin(w)*m*q,y2=-Math.cos(w)*m*q;return`M${a[0]} ${a[1]}C${(a[0]+dx*.25-dy/l*k+x).toFixed(1)} ${(a[1]+dy*.25+dx/l*k+y).toFixed(1)} ${(a[0]+dx*.7+dy/l*k+x2).toFixed(1)} ${(a[1]+dy*.7-dx/l*k+y2).toFixed(1)} ${b[0]} ${b[1]}`},z=f(0,0);
   return`<animate attributeName="d" dur="3.400s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.35;.7;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="${z};${f(1,.6)};${f(-.2,.7)};${z}"/>`};
 const layers2=s=>`<g transform="rotate(${s.rot||0} 200 200)">${moving(s)}</g>`;
-function touch(){$('ly3').innerHTML=marks(S);$('ly4').innerHTML=handles(S)}
+function touch(){chipSide();$('ly3').innerHTML=marks(S);$('ly4').innerHTML=handles(S)}
 
 /* ================= motion ================= */
 let run=0;                       /* changes when a round ends, and stops everything older */
@@ -1246,7 +1253,7 @@ const STOPS=[
   {redo:1,pre:async()=>{sc({scene:'bay',noBow:2,boat:{...HOME},chain:ANCHOR,L:tied(),over:P.map(q=>man(...q)).join('')+swimmer(X(88),226,'#2F6E95')});cam(X(180),200,360);await wait(300)},t:'היינו ארבעה. לפני שמתניעים: איפה הרביעי?',tap:{who:[X(88),226,'מישהו במים'],deck:[200,192,'על הסיפון']},ok:'who',act:async(id,ok)=>{if(!ok)return;const p=P.map(q=>man(...q)).join('');await tween(1500,k=>{S.over=p+swimmer(X(88+78*k),226+38*k,'#2F6E95')});S.over=p+man(X(188),238,'#2F6E95');repaint()},y:'מצאתם! סופרים תמיד, ורק אז מתניעים.',n:'על הסיפון רק שלושה. חפשו במים.',why:'מי שליד הסירה נמצא קרוב למדחפים, ומההגה לא רואים אותו. ספירה לוקחת חמש שניות.',tw:'count'},
  ]}},
  {id:'leave',tp:'leave',n:'יוצאים מהמפרץ',k:'צד הרוח ראשון כשנקשרים, ואחרון כשיוצאים. ואז עוגן.',make:c=>{const dry=c.dry,wet=dry==='s'?-1:1;return[
-  {redo:1,pre:async()=>{sc({scene:'bay',wind:c.a,boat:{...HOME},chain:ANCHOR,L:tied()});cam(200,200,400);S.L[c.l].slack=.35;repaint();await wait(300);await cam(200,232,210,1000);S.over=small(wet);repaint()},t:'מתניעים ומסתכלים אחורה. מאיזה צד לא יוצאים מים?',tap:{s:[284,266,'ימין',[242,266]],p:[116,266,'שמאל',[158,266]]},ok:dry,act:async(id,ok)=>{if(!ok)return;S.marks=[say(200,200,`״אין מים מ${SIDE[dry]}!״`,'#C8301F',14)];touch();await wait(1100);S.over=small(1)+small(-1);S.marks=[say(200,200,'תוקן, יוצאים משניהם','#177A46',14)];repaint();touch();await wait(600)},y:'יופי של עין. המים האלה מקררים את המנוע.',n:'כאן דווקא יוצאים מים, וזה טוב.',why:'המנוע שואב מי ים כדי להתקרר ופולט אותם מאחור. אין מים? הוא יתחמם. אומרים מיד, והסקיפר מכבה.'},
+  {redo:1,pre:async()=>{sc({scene:'bay',wind:c.a,boat:{...HOME},chain:ANCHOR,L:tied()});cam(200,200,400);S.L[c.l].slack=.35;repaint();await wait(300);await cam(200,232,236,1000);S.over=small(wet);repaint()},t:'מתניעים ומסתכלים אחורה. מאיזה צד לא יוצאים מים?',tap:{s:[284,266,'ימין',[242,266]],p:[116,266,'שמאל',[158,266]]},ok:dry,act:async(id,ok)=>{if(!ok)return;S.marks=[say(200,200,`״אין מים מ${SIDE[dry]}!״`,'#C8301F',14)];touch();await wait(1100);S.over=small(1)+small(-1);S.marks=[say(200,200,'תוקן, יוצאים משניהם','#177A46',14)];repaint();touch();await wait(600)},y:'יופי של עין. המים האלה מקררים את המנוע.',n:'כאן דווקא יוצאים מים, וזה טוב.',why:'המנוע שואב מי ים כדי להתקרר ופולט אותם מאחור. אין מים? הוא יתחמם. אומרים מיד, והסקיפר מכבה.'},
   {side:1,pre:async()=>{S.over='';S.marks=[];repaint();touch();await cam(200,200,400,800)},t:'משחררים חבלים. מי ראשון?',tap:{s:[...ROCK.bay.s,'חבל ימין'],p:[...ROCK.bay.p,'חבל שמאל']},ok:c.l,act:async(id,ok)=>{if(!ok){S.L[id]=null;repaint();await wait(250);return drift(26,1500)}const to=S.L[id].to;await tween(900,k=>{S.L[id]={to:mix(to,cleat(S.boat,id),k),slack:1-k}});S.L[id]=null;S.marks=[say(200,130,`״${c.E} חופשי!״`,'#177A46')];repaint();touch();await wait(500)},y:'נכון, הוא רפוי ממילא. צד הרוח עוד מחזיק.',n:`זה החבל שהחזיק אותנו! הרוח באה מ${c.W}, אז הוא האחרון.`,en:'lee',why:'בדיוק הפוך מהכניסה. החבל שנקשר ראשון משתחרר אחרון, כי הוא מחזיק אותנו מול הרוח.',tw:'last'},
   {pre:()=>{S.marks=[];touch()},t:'עכשיו גם צד הרוח.',go:'משחררים',act:async()=>{const id=c.w,to=S.L[id].to;await tween(800,k=>{S.L[id]={to:mix(to,cleat(S.boat,id),k),slack:1-k}});S.L[id]=null;S.marks=[say(200,130,`״${c.W} חופשי!״`,'#177A46')];const b={...S.boat};touch();await tween(700,k=>{S.boat=swing(b,...ANCHOR,c.g*5*k)});S.marks=[];touch()},why:'אומרים ״חופשי״ רק כשכל החבל כבר על הסיפון. חבל במים מגיע מהר למדחף.'},
   {t:'הסקיפר: ״להרים עוגן!״ מהחרטום סופרים כמה שרשרת נשארה בחוץ.',hold:'מרימים שרשרת',ms:3200,f:k=>{const b0=swing(HOME,...ANCHOR,c.g*5);S.boat={x:b0.x+(200-b0.x)*k,y:b0.y+(84-b0.y)*k,r:b0.r*(1-k)};countOut(k,[25,20,15,10,5])},act:async()=>{countEnd();S.chain=null;S.marks=[say(200,20,'״עוגן למעלה!״','#177A46')];repaint();touch();await wait(700);S.marks=[];touch();await moveBoat({y:-190},1500,1)},why:'הסירה מתקדמת לאט אל העוגן, והכננת אוספת שרשרת. המספר אומר לסקיפר כמה שרשרת עוד בחוץ. מהחרטום מסמנים ביד לאן השרשרת פונה. ידיים רחוק מהכננת.'},
@@ -1291,6 +1298,8 @@ const STOPS=[
 const CAPI='<svg viewBox="0 0 34 28" aria-hidden="true"><path d="M4 13Q4 3 17 3T30 13L28 17H6Z" fill="#fff" stroke="#0B3547" stroke-width="2.200"/><path d="M6 16.500H28V20.500H6Z" fill="#0B3547"/><path d="M5 20.500H29Q24 26 17 26T5 20.500Z" fill="#0B3547"/><path d="M17 6.500V13M14 8.500H20M13.500 11Q17 15.500 20.500 11" fill="none" stroke="#D08A00" stroke-width="1.700" stroke-linecap="round"/></svg>';
 const CAPRX=/(>|^|[.!?] )((?:ובינתיים )?)(?:הסקיפר(?: אמר)?:? |([^<>]*?), והסקיפר בדיוק אמר )״((?:[^״<]|<(?!\/?(?:p|div|button)\b)[^>]*>)+)״[.!?]?( <small class="eg">.*?<\/small>)?(?: ו(?=ה|לא ))?/g;
 const capify=h=>h.includes('סקיפר')?h.replace(CAPRX,(m,a,b,c,t,e)=>`${a}${b}${c?c+'.':''}<span class="cap"><i>${CAPI}הסקיפר</i><b>״${t}״${e||''}</b></span> `):h;
+/* a closing ״ never drops to a line of its own */
+const glue=h=>h.replace(/([!?.])״/g,'$1\u2060״');
 let capWas='';
 function hailed(){const e=$('panel').querySelector('.cap'),t=e?e.textContent:'';$('panel').classList.toggle('called',!!e);if(!t){capWas='';return}if(t===capWas){e.style.animation='none';return}capWas=t;snd('hail');if(still||!WET[S.scene]||!S.boat)return;
   const k=S.big?1.5:S.k||1,p=turn(...onBoat(S.boat,10*k,-4*k),S.rot||0),g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','hail');g.setAttribute('transform',`translate(${p})`);g.innerHTML='<circle r="16" fill="none" stroke="#FFCF3F" stroke-width="5"/><circle r="16" fill="none" stroke="#FFCF3F" stroke-width="5" style="animation-delay:.18s"/><circle r="16" fill="none" stroke="#FFCF3F" stroke-width="5" style="animation-delay:.36s"/>';svg.append(g);setTimeout(()=>g.remove(),1900)}
@@ -1302,6 +1311,32 @@ const bowSay=(x,y,m)=>{const g=m.l?-1:1,w=m.t.length*11+30,k=m.k||1,X=x+g*(w/2+2
 /* counting the chain aloud: k from 0 to 1 over the numbers in A, each one pops out of the bow */
 function countOut(k,A){const i=Math.min(A.length-1,Math.floor(k*A.length)),f=k*A.length-i,p=onBoat(S.boat,0,-50*(S.k||1));S.haul=1;S.marks=[{x:p[0],y:p[1],t:A[i]+' מטר',bow:1,k:1+.4*Math.max(0,1-f*3.2)}];touch();if(S.ci!==A[i]){S.ci=A[i];buzz(12);snd('call')}}
 const countEnd=()=>{S.haul=0;S.ci=null;S.marks=[];touch()};
+/* ================= captions make room =================
+   a caption never lies on our flag, on the people on board, on a circle to tap, on another caption, on the round flag above or outside the picture:
+   it moves to the nearest free place, and stays there as long as it is free */
+let placeWas={};
+const plate=m=>{const z=m.z||19;if(m.e){const w=Math.max(m.t.length*10.5,m.e.length*8.8)+20;return[-w/2,-23,w,46]}if(CAPSAY.test(m.t)){const w=m.t.length*z*.54+z*2.3;return[-w/2,-z*1.05,w,z*1.9]}const w=m.t.length*z*.56+18;return[-w/2,-z*.85,w,z*1.7]};
+const seen4=()=>{const e=$('scene'),v=view||[0,0,400,400],W=e.clientWidth||390,H=e.clientHeight||400,k=Math.min(W/v[2],H/v[3]);return{k,x:v[0]+v[2]/2-W/2/k,y:v[1]+v[3]/2-H/2/k,w:W/k,h:H/k}};
+const over4=(a,b,g=2)=>{const x=Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])-g,y=Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])-g;return x>0&&y>0?x*y:0};
+/* what may not be hidden, in the picture's own units */
+function busy4(s){const A=[],b=s.boat,rt=s.rot||0,top=s.scene!=='pic'&&s.scene!=='sig'&&s.scene!=='wall'&&s.scene!=='dinghy';
+  if(b&&top){const z=s.big?1.5:s.k||1,p=(x,y)=>turn(...onBoat(b,x*z,y*z),rt);
+    if(s.wind!=null&&s.own!=='x'){const a=((s.own??s.wind)+rt)*D,f=p(0,-15),e=[f[0]-Math.sin(a)*36*z,f[1]+Math.cos(a)*36*z];A.push([Math.min(f[0],e[0])-7*z,Math.min(f[1],e[1])-7*z,Math.abs(f[0]-e[0])+14*z,Math.abs(f[1]-e[1])+14*z,3])}
+    for(const[x,y,n]of[[0,-42,s.noBow],[-30,40,s.noBow>1],[30,40,s.noBow>1]])if(!n){const q=p(x,y);A.push([q[0]-9*z,q[1]-9*z,18*z,18*z,2])}}
+  if(s.dinghy&&top){const q=turn(s.dinghy.x,s.dinghy.y,rt);A.push([q[0]-15,q[1]-15,30,30,1])}
+  for(const h of s.handles||[]){const q=turn(h.x,h.y,rt);A.push([q[0]-27,q[1]-27,54,54,3])}
+  return A}
+function place(s){const M=s.marks||[],at=M.map(m=>turn(m.x,m.y,s.rot||0));if(s!==S||!M.length)return at;
+  const V=seen4(),A=busy4(s),chip=s.wind!=null&&!s.pic&&!$('wchip').classList.contains('l')?[V.x+V.w-88/V.k,V.y,88/V.k,90/V.k,3]:null;if(chip)A.push(chip);
+  M.forEach((m,i)=>{if(!m.bow)return;const w=(m.t.length*11+30)*(m.k||1),g=m.l?-1:1;A.push([at[i][0]+(g>0?20:-20-w),at[i][1]-44,w,40,3])});
+  const was=placeWas.s===s?placeWas.o:{},now={};
+  M.forEach((m,i)=>{if(m.bow)return;const p=plate(m),[x,y]=at[i],cost=(dx,dy)=>{const X=Math.max(V.x+p[2]/2+4,Math.min(V.x+V.w-p[2]/2-4,Math.max(p[2]/2+4,Math.min(396-p[2]/2,x+dx)))),Y=Math.max(V.y-p[1]+3,Math.min(V.y+V.h-p[1]-p[3]-3,y+dy)),r=[X+p[0],Y+p[1],p[2],p[3]];let c=Math.abs(X-x)*.8+Math.abs(Y-y);for(const a of A){const o=over4(r,a);if(o)c+=a[4]*(60+o/6)}return{c,X,Y,r}};
+    let best=null;const w=was[i];if(w){const q=cost(...w);best={...q,c:q.c-26,d:w}}
+    for(const dy of[0,-12,12,-24,24,-36,36,-50,50,-66,66,-84,84,-104,104])for(const dx of[0,-24,24,-48,48,-76,76,-108,108]){const q=cost(dx,dy);if(!best||q.c<best.c-.01)best={...q,d:[dx,dy]}}
+    at[i]=[best.X,best.Y];now[i]=best.d;A.push([...best.r,3])});
+  placeWas={s,o:now};return at}
+/* the round flag steps to the other side when something to tap is under it */
+const chipSide=()=>{const c=$('wchip'),V=seen4(),r=V.x+V.w,H=(S.handles||[]).map(h=>turn(h.x,h.y,S.rot||0)),hit=l=>H.some(([x,y])=>y-26<V.y+90/V.k&&(l?x-26<V.x+88/V.k:x+26>r-88/V.k));c.classList.toggle('l',hit(0)&&!hit(1))};
 /* ================= more pictures: moorings, cleat, sails, tank, dinghy close up ================= */
 Object.assign(T,{lazy:['Lazy line','לייזי ליין','חבל מורינג'],bridle:['Bridle','','שפם'],main:['Main sail','','מפרש ראשי'],jib:['Genoa','גנואה','המפרש הקדמי, חלוץ'],clear:['All clear','','חופשי'],winch:['Winch','ווינץ׳','כננת מפרש'],alight:['Anchor light','','אור עוגן'],hatch:['Hatch','','פתח בסיפון'],kill:['Kill cord','','חוט ביטחון'],reef:['Reef','ריף','לצמצם מפרש'],over:['Over','אובר','סיימתי, תורכם לדבר']});
 /* moorings: a concrete block on the bottom, and a line for each bow. mo.s / mo.p = {m:'low'} on the bottom, {m:'up',to} in the hand, {m:'bow',sl} made fast, {m:'sink',k} going down */
@@ -1349,12 +1384,12 @@ const HOUSE=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-15 2H21V26H-9
 const SY=312,HY=378,FARH='<g><path d="M-23-1H23V30H-23Z" fill="#FFFDF6" stroke="#10293B" stroke-width="2.600"/><path d="M-30 1L0-25 30 1Z" fill="#D8362B" stroke="#10293B" stroke-width="2.600" stroke-linejoin="round"/><rect x="-17" y="7" width="10" height="10" fill="#FFCF3F" stroke="#10293B" stroke-width="1.800"/><rect x="7" y="7" width="10" height="10" fill="#FFCF3F" stroke="#10293B" stroke-width="1.800"/></g>';
 const sideOff=b=>(200-b.x)*(HY-SY)/(SY-b.y-58);
 const deckEye=(b,x=78,y=124,r=64)=>{const o=Math.max(-37,Math.min(37,sideOff(b)*1.05)),off=Math.abs(o)>9,c=off?'#FF6A4D':'#7BE495';
-  return`<g transform="translate(${x} ${y})"><circle r="${r+7}" fill="#02303f" opacity=".35" cx="4" cy="6"/><clipPath id="eyeC"><circle r="${r}"/></clipPath><g clip-path="url(#eyeC)"><rect x="-70" y="-70" width="140" height="140" fill="#BFE6EE"/><path d="M-70-4Q-40-34-8-14T70-18V30H-70Z" fill="#8FBFA0"/><rect x="-70" y="16" width="140" height="22" fill="#EED9A2"/><rect x="-70" y="36" width="140" height="40" fill="#2C93A0"/><path d="M-60 48h22M-10 55h26M28 46h20" stroke="#DFF6F5" stroke-width="2.400" stroke-linecap="round"/><g transform="translate(${o.toFixed(1)} -8) scale(.86)">${FARH}</g>${S.veil?'<rect x="-70" y="-70" width="140" height="140" fill="#04121f" opacity=".45"/>':''}${stone(0,27,16)}<path d="M0-58V${off?4:-37}" stroke="#10293B" stroke-width="7" stroke-linecap="round"/><path d="M0-58V${off?4:-37}" stroke="${c}" stroke-width="4" stroke-linecap="round"/></g><circle r="${r}" fill="none" stroke="#10293B" stroke-width="9"/><circle r="${r}" fill="none" stroke="${c}" stroke-width="5"/></g>${label(x,y+r+22,'מבט מהסיפון','#10293B','#FFFDF6',16)}`};
+  return`<g transform="translate(${x} ${y})"><circle r="${r+7}" fill="#02303f" opacity=".35" cx="4" cy="6"/><clipPath id="eyeC"><circle r="${r}"/></clipPath><g clip-path="url(#eyeC)"><rect x="-70" y="-70" width="140" height="140" fill="#BFE6EE"/><path d="M-70-4Q-40-34-8-14T70-18V30H-70Z" fill="#8FBFA0"/><rect x="-70" y="16" width="140" height="22" fill="#EED9A2"/><rect x="-70" y="36" width="140" height="40" fill="#2C93A0"/><path d="M-60 48h22M-10 55h26M28 46h20" stroke="#DFF6F5" stroke-width="2.400" stroke-linecap="round"/><g transform="translate(${o.toFixed(1)} -8) scale(.86)">${FARH}</g>${S.veil?'<rect x="-70" y="-70" width="140" height="140" fill="#0B2440" opacity=".34"/>':''}${stone(0,27,16)}<path d="M0-58V${off?4:-37}" stroke="#10293B" stroke-width="7" stroke-linecap="round"/><path d="M0-58V${off?4:-37}" stroke="${c}" stroke-width="4" stroke-linecap="round"/></g><circle r="${r}" fill="none" stroke="#10293B" stroke-width="9"/><circle r="${r}" fill="none" stroke="${c}" stroke-width="5"/></g>${label(x,y+r+22,'מבט מהסיפון','#10293B','#FFFDF6',16)}`};
 const sight=(b,eye)=>{const y0=b.y+58,hx=200+sideOff(b),off=Math.abs(hx-200)>8,Y=off?420:HY-34,X=200+(200-b.x)*(Y-SY)/(SY-y0),d=`M${b.x} ${y0}L${X.toFixed(1)} ${Y}`;
   return`<path d="${d}" stroke="#10293B" stroke-width="10" stroke-linecap="round" opacity=".6"/><path d="${d}" stroke="${off?'#FF6A4D':'#fff'}" stroke-width="5.500" stroke-linecap="round"/><circle cx="200" cy="${HY-4}" r="37" fill="#fff" opacity=".32"/><g transform="translate(200 ${HY}) scale(1.550)">${HOUSE(0,0)}</g><circle cx="200" cy="${SY}" r="25" fill="#fff" opacity=".4"/>${stone(200,SY,19)}${label(258,SY,'אבן','#fff','#10293B',18)}${label(268,HY,'בית','#fff','#10293B',18)}${eye?deckEye(b):''}`};
 /* the anchor slips: slowly, one way only, and the house comes out. it ends off the line, as the words under it say */
 const ONLINE={x:200,y:185,r:0},SLIP={x:252,y:196,r:3};
-const lineAt=k=>{S.boat={x:200+52*k,y:185+11*k,r:3*k};S.chain=[200+48*k,28+9*k];S.over=(S.veil||'')+sight(S.boat,1)};
+const lineAt=k=>{S.boat={x:200+52*k,y:185+11*k,r:3*k};S.chain=[200+48*k,28+9*k];if(S.veil)S.under=S.veil;S.over=sight(S.boat,1)};
 const lineScene=(k,o={})=>{sc({scene:'bay',boat:{...HOME},chain:ANCHOR,...o});lineAt(k);repaint();cam(200,245,384)};
 async function lineSlip(){S.marks=[];touch();if(S.boat.x>210)await tween(1100,k=>lineAt(1-k));S.marks=[say(292,150,'לא זזנו',GN,20)];touch();await wait(1300);S.marks=[];touch();await tween(4200,lineAt);S.marks=[say(306,128,'זזנו!',RD,24)];touch();await wait(700)}
 /* swinging around the anchor is not slipping: there and back, and the house comes back behind the stone */
@@ -2343,7 +2378,7 @@ try{const v=JSON.parse(localStorage.getItem('first-line')||'{}');stars=v.stars||
 const save=()=>{try{localStorage.setItem('first-line',JSON.stringify({stars,best,seen,drills,trip,know,visits}))}catch{}};
 let lv=-1,rounds=[],at=0,miss=[],streak=0,step=0,locked=true;
 const starText=n=>`<b>${'★'.repeat(n)}</b>${'★'.repeat(3-n)}`;
-const panel=(html,cls='',tall)=>{const p=$('panel');p.className=cls+(tall?' tall':'');p.innerHTML=/good|bad/.test(cls)?html:capify(html);hailed();panelDone(html)};
+const panel=(html,cls='',tall)=>{const p=$('panel');p.className=cls+(tall?' tall':'');p.innerHTML=glue(/good|bad/.test(cls)?html:capify(html));hailed();panelDone(html)};
 const btn=(id,t,c='')=>`<button class="btn ${c}" data-id="${id}">${t}</button>`;
 
 const head=(a,b,s)=>{$('h1').className=s||'';$('h1').textContent=a;$('sub').innerHTML=b};
@@ -2371,7 +2406,7 @@ function stage(name){run++;stageNew();game=null;tk=null;delete $('app').dataset.
 let view=[0,0,400,400];
 const setView=v=>{view=v;for(const q of[svg,$('sw'),$('sl')])q.setAttribute('viewBox',v.map(n=>+n.toFixed(1)).join(' '));fitSea()};
 /* camera: look at (x,y), w units wide */
-function cam(x=200,y=200,w=400,ms=0){const a=view,b=[x-w/2,y-w/2,w,w];if(!ms){setView(b);return Promise.resolve()}return tween(ms,k=>setView(a.map((n,i)=>n+(b[i]-n)*k)))}
+function cam(x=200,y=200,w=400,ms=0){const a=view,b=[x-w/2,y-w/2,w,w];if(!ms){setView(b);return Promise.resolve()}return tween(ms,k=>setView(a.map((n,i)=>n+(b[i]-n)*k))).then(()=>{if(S.marks?.length||S.handles?.length)touch()})}
 let beats=[],stop=null,snap0=null,hk=0,holding=false,holdT=0,cueOn=false;
 /* what makes it change: ctx = this visit's wind and sides, vary = which wording, extra = a similar question between two steps */
 let ctx=null,vary=[],extra=null,after=null,extras=0;
@@ -2385,7 +2420,7 @@ function mirror(s){
   return{...s,wind:s.wind==null?s.wind:(360-s.wind)%360,boat:B(s.boat),dinghy:B(s.dinghy),chain:X(s.chain),L:s.L?{s:ln(s.L.p),p:ln(s.L.s)}:s.L,mo:s.mo?{s:md(s.mo.p),p:md(s.mo.s)}:s.mo,gear:g?{...g,fs:g.fp,fp:g.fs,ls:g.lp,lp:g.ls}:g,fender:s.fender?other(s.fender):s.fender,marks:[],over:R(s.over),under:R(s.under),view:s.view&&[400-s.view[0]-s.view[2],s.view[1],s.view[2],s.view[3]]}}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const val=(x,...a)=>typeof x==='function'?x(...a):x;
-function windChip(){const c=$('wchip'),on=S.wind!=null&&!S.pic&&!$('game').hidden;c.hidden=!on;if(on)c.innerHTML=`<svg viewBox="-40 -40 80 80" aria-hidden="true">${S.own==='x'?FURL(0,-5,1.7):(a=>flag(24*Math.sin(a*D),-24*Math.cos(a*D),a,1.5))((S.own??S.wind)+(S.rot||0))}</svg>הדגל שלנו`}
+function windChip(){const c=$('wchip'),on=S.wind!=null&&!S.pic&&!$('game').hidden;c.hidden=!on;if(on)c.innerHTML=`<svg viewBox="-40 -40 80 80" aria-hidden="true">${S.own==='x'?FURL(0,-5,1.7):(a=>flag(24*Math.sin(a*D),-24*Math.cos(a*D),a,1.5))((S.own??S.wind)+(S.rot||0))}</svg><span>הדגל שלנו</span>`}
 function sc(o){S={story:1,rot:0,wind:null,L:{},handles:[],...o};paint();windChip();if(!still){svg.classList.remove('fade');void svg.getBoundingClientRect();svg.classList.add('fade')}}
 /* ================= points and ranks =================
    seen['l-stop'] = the highest level finished, seen['p-stop-level'] = the best points there. the rank comes from the sum of the bests */
@@ -2610,7 +2645,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='26.12, 17:24';
+const VER='26.12, 17:47';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -2674,7 +2709,7 @@ async function beat(again){
   touch();
   const o=b.opts?shuffle(val(b.opts).map((t,i)=>btn('o'+i,t,'line'))).join(''):b.offer?offerBtns(b):b.go?btn('go',b.go,'sun')+(b.demo&&!still?btn('demo','לראות שוב','line'):''):b.hold?`<button class="btn hold" data-id="hold"><u></u><span>${b.hold}<small>${pullOf(b)?'לוחצים ומחזיקים, או גוררים בתמונה':'לוחצים ומחזיקים'}</small></span></button>`:b.cue?`<button class="btn cue" data-id="cue">${b.cue.btn}</button>`:`<p class="who">נוגעים בתמונה</p>`;
   stepPanel(val(b.t),`<div class="acts">${o}</div>${b.why?'<button class="ask" data-id="more" aria-expanded="false">'+(stop.full&&b.nm?'רמז':'הסבר')+'</button>':''}${tell(b)}${b.opts||b.tap||b.cue?'':knotStep(b)}`);locked=false;tickOn(b);showPull();
-  if(b.cue){await wait(b.cue.ms||1900,.8);if(locked)return;cueOn=true;const p=$('panel');p.querySelector('.line').innerHTML=capify(b.cue.t);hailed();p.querySelector('.cue').classList.add('now')}
+  if(b.cue){await wait(b.cue.ms||1900,.8);if(locked)return;cueOn=true;const p=$('panel');p.querySelector('.line').innerHTML=glue(capify(b.cue.t));hailed();p.querySelector('.cue').classList.add('now')}
 }
 async function settle(id,ok){
   const b=step1(),r=run,slow=late;late=false;locked=true;mark(ok,b);S.handles=[];touch();const x=$('panel').querySelector('.acts,.who');for(const e of $('panel').querySelectorAll('.acts,.ask'))e.style.visibility='hidden';if($('extra'))$('extra').hidden=true;picked(id,ok,b);
@@ -3097,7 +3132,7 @@ $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin sl
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 }
-if('serviceWorker'in navigator){const BUILD='9520ec774e',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='00cf0afeec',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
