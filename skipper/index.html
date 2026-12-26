@@ -168,10 +168,9 @@ ul{margin:0;padding:0}
 .stage .sk-card{padding:14px 0 6px;gap:6px;overflow:hidden}.stage .sk-card>.sk-h{padding:0 16px;font-size:21px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 54px;border-top:2px solid var(--sk-mist)}.row:has(>[aria-checked=true]){background:var(--sk-good)}
 .item{display:flex;align-items:center;gap:13px;width:100%;min-height:76px;padding:11px 16px;padding-inline-end:4px;text-align:start;background:none}
-.nb{background:none;color:var(--sk-sea);display:grid;place-items:center;padding:0}.nb svg{width:29px}.nb.has{color:var(--sk-tip-ink)}
+.nb{background:none;color:var(--sk-sea);display:grid;place-items:center;padding:0}.nb svg{width:29px}.nb.has{color:var(--sk-tip-ink)}.nb small{display:none;font-size:15px;font-weight:800;line-height:1}.nb.ask{align-content:center;gap:3px}.nb.ask small{display:block}.nb.ask svg{animation:nb .5s 2 alternate}@keyframes nb{to{transform:scale(1.22)}}@media(prefers-reduced-motion:reduce){.nb.ask svg{animation:none}}
 .nt{grid-column:1/-1;padding:0 16px;display:flex;flex-direction:column;gap:9px}.nt:not(:empty){padding-bottom:12px}
 .nq{display:block;width:100%;text-align:start;background:var(--sk-tip);border-radius:var(--sk-r-in);padding:10px 14px;font-size:18px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}.nq b,.nq small{display:block}.nq small{font-size:15px;color:var(--sk-soft);margin-top:2px}
-.na{align-self:flex-start;min-height:46px;border-radius:23px;padding:4px 18px;background:var(--sk-paper);box-shadow:inset 0 0 0 2px var(--sk-line);color:var(--sk-sea);font-weight:800;font-size:17px}
 .nx,.sheet textarea,.sheet select{width:100%;border:2px solid var(--sk-line);border-radius:var(--sk-r-in);background:var(--sk-paper);color:inherit;padding:10px 14px;font-size:18px;font-weight:600;line-height:1.35}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ob>:last-child:nth-child(odd){grid-column:1/-1}.ob{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ob .sk-btn{width:100%;padding:6px 8px;min-height:48px}
@@ -516,10 +515,13 @@ const moveStage=(id,d)=>{const a=LS.map(s=>s.id),p=a.indexOf(id);if(p+d<0||p+d>=
 // ---- notes: on every line, any time; they stay until someone deletes them ----
 const nk=(s,i)=>s+'/'+i,noteOf=(s,i)=>S.n[nk(s,i)]?.x||'';
 const noteBox=(s,i)=>{const x=noteOf(s,i),k=nk(s,i);return noting===k?`<label class="sr" for="nx">הערה</label><textarea id="nx" class="nx" data-nx="${esc(k)}" maxlength="400" rows="2" placeholder="מה לא עובד בדיוק? מה חשוב לזכור?">${esc(x)}</textarea><div class="ob"><button class="sk-btn small" type="button" data-nend>סיום</button>${x?'<button class="sk-btn line small" type="button" data-ndel>למחוק את ההערה</button>':''}<button class="sk-btn line small" type="button" data-line="${esc(i)}">לשנות את הסעיף</button><button class="sk-btn line small" type="button" data-off="${esc(i)}">אין כזה אצלנו</button></div>`
- :x?`<button class="nq" type="button" data-note="${esc(i)}"><span>${esc(x)}</span><small>${when(S.n[k].at)}</small></button>`:justTicked===k?`<button class="na" type="button" data-note="${esc(i)}">+ להוסיף הערה</button>`:''};
+ :x?`<button class="nq" type="button" data-note="${esc(i)}"><span>${esc(x)}</span><small>${when(S.n[k].at)}</small></button>`:''};
+// after a tick the note button beside the line says "הערה" for four seconds, or until the next tick or a scroll. It takes no room, so no line moves under the finger
+let askT;const askNote=()=>{clearTimeout(askT);if(justTicked)askT=setTimeout(noOffer,4000)};
+addEventListener('scroll',()=>{if(justTicked)noOffer()},{passive:true});
 const noOffer=()=>{const k=justTicked;justTicked='';if(k&&k!==noting)paintNote(...k.split('/'))};
 const setNote=(k,x)=>{S.n[k]={x:x.slice(0,400),at:Date.now()};save()};
-const paintNote=(s,i)=>{const r=[...document.querySelectorAll('#stage .row')].find(r=>r.dataset.row===i);if(!r)return;r.querySelector('.nt').innerHTML=noteBox(s,i);r.querySelector('.nb')?.classList.toggle('has',!!noteOf(s,i))};
+const paintNote=(s,i)=>{const r=[...document.querySelectorAll('#stage .row')].find(r=>r.dataset.row===i);if(!r)return;r.querySelector('.nt').innerHTML=noteBox(s,i);const c=r.querySelector('.nb')?.classList;c?.toggle('has',!!noteOf(s,i));c?.toggle('ask',justTicked===nk(s,i)&&noting!==justTicked)};
 const notesIn=s=>items(s).filter(i=>noteOf(s.id,i[0])),notesAll=()=>LS.flatMap(s=>notesIn(s).map(i=>[s,i]));
 const withOff=()=>LS.filter(s=>offOf(s.id).length),offAll=()=>withOff().reduce((n,s)=>n+offOf(s.id).length,0);
 const notesText=()=>LS.filter(s=>notesIn(s).length||offOf(s.id).length).map(s=>s.n+':\n'+[...notesIn(s).map(i=>`- ${i[2]}: ${noteOf(s.id,i[0])}`),...offOf(s.id).map(i=>'- ירד מהרשימה: '+i[1])].join('\n')).join('\n\n');
@@ -646,7 +648,7 @@ const view=s=>{if(ed)return editStage(s);const t=S.t[s.id]||{},n=count(s),a=item
  $('stage').innerHTML=`<header class="head"><div><button class="sk-round back" type="button" data-go="list" aria-label="חזרה לכל השלבים"><svg viewBox="0 0 26 26"><path d="M9 3l10 10L9 23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>${esc(s.n)}</h1><output id="cnt"></output></div><i class="bar"><i id="pr"></i></i></header>
  <main class="sk-wrap stage"><div class="pc">${pic(s.id,1)}<button class="pen" type="button" data-edit>עריכה</button></div>
  ${S.c[s.id]&&!n?`<p class="msg">הרשימה התנקתה. הסימון האחרון היה ${when(S.c[s.id])}.</p>`:''}
- ${s.g.map((g,k)=>`${k===1&&s.gate?`<p class="gate">${esc(s.gate)}</p>`:''}${g[1].length?`<section class="sk-card"><h2 class="sk-h">${esc(g[0])}</h2>${s.id==='enter-bay'&&g[1].some(x=>x[0]==='bottom')?chainGo:''}${g[1].map(([id,w,b,d,f])=>`<div class="row" data-row="${esc(id)}"><button class="item" type="button" role="checkbox" aria-checked="${!!t[id]}" data-tick="${esc(id)}"><span class="tick">${CHECK}</span><span class="txt"><span class="who ${w}">${WHO[w]}</span><b>${esc(b)}</b>${d||extra(f)?`<em>${esc(d||'')}${extra(f)}</em>`:''}</span></button><button class="nb${noteOf(s.id,id)?' has':''}" type="button" data-note="${esc(id)}" aria-label="הערה או שינוי: ${esc(b)}">${PEN}</button><div class="nt">${noteBox(s.id,id)}</div></div>`).join('')}</section>`:''}`).join('')}
+ ${s.g.map((g,k)=>`${k===1&&s.gate?`<p class="gate">${esc(s.gate)}</p>`:''}${g[1].length?`<section class="sk-card"><h2 class="sk-h">${esc(g[0])}</h2>${s.id==='enter-bay'&&g[1].some(x=>x[0]==='bottom')?chainGo:''}${g[1].map(([id,w,b,d,f])=>`<div class="row" data-row="${esc(id)}"><button class="item" type="button" role="checkbox" aria-checked="${!!t[id]}" data-tick="${esc(id)}"><span class="tick">${CHECK}</span><span class="txt"><span class="who ${w}">${WHO[w]}</span><b>${esc(b)}</b>${d||extra(f)?`<em>${esc(d||'')}${extra(f)}</em>`:''}</span></button><button class="nb${noteOf(s.id,id)?' has':''}" type="button" data-note="${esc(id)}" aria-label="הערה או שינוי: ${esc(b)}">${PEN}<small>הערה</small></button><div class="nt">${noteBox(s.id,id)}</div></div>`).join('')}</section>`:''}`).join('')}
  <p class="fin" id="fin" hidden></p>
  ${s.note?`<p class="note">${esc(s.note)}</p>`:''}
  ${s.stop.length?`<div class="sk-card bad stop"><h2 class="sk-h">${s.stopT||'עוצרים אם'}</h2><ul>${s.stop.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
@@ -715,7 +717,7 @@ document.addEventListener('click',e=>{
   $('undo').querySelector('span').textContent='הסירה נמחקה.';$('undo').hidden=false;timer=setTimeout(hideUndo,8000);return}
  if(k&&s){if(expire()){render();return}
   const t=S.t[s.id]??={},id=k.dataset.tick;t[id]?delete t[id]:t[id]=Date.now();if(!Object.keys(t).length)delete S.t[s.id];S.st[s.id]=Date.now();
-  k.setAttribute('aria-checked',!!t[id]);hideUndo();save();progress(s);const was=justTicked;justTicked=t[id]?nk(s.id,id):'';if(was&&was!==justTicked&&noting!==was)paintNote(...was.split('/'));if(noting!==nk(s.id,id))paintNote(s.id,id);return}
+  k.setAttribute('aria-checked',!!t[id]);hideUndo();save();progress(s);const was=justTicked;justTicked=t[id]?nk(s.id,id):'';if(was&&was!==justTicked&&noting!==was)paintNote(...was.split('/'));if(noting!==nk(s.id,id))paintNote(s.id,id);askNote();return}
  if(e.target.closest('[data-clear]')&&s){const old=S.t[s.id];if(!old)return;last={id:s.id,old};delete S.t[s.id];delete S.c[s.id];S.st[s.id]=Date.now();save();render(true);
   $('undo').querySelector('span').textContent='השלב נקי, ומתחילים מחדש.';$('undo').hidden=false;clearTimeout(timer);timer=setTimeout(hideUndo,8000)}
 });
