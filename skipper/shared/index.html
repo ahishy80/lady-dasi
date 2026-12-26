@@ -361,7 +361,10 @@ const STORE=(()=>{const GUEST=false,PRE=GUEST?'ld-bags-':'ld-shared-',get=k=>{tr
  const fam=async(m,p,b)=>req(m,`${L.u}/fam${p}.json?auth=${await token()}`,b);
  // ---- what is seen: both rooms together, and of two copies of the same thing the later one ----
  const both=(a={},b={})=>{const o={...a};for(const i in b)if(!o[i]||(o[i].at||0)<=(b[i].at||0))o[i]=b[i];return o};
- const give=()=>{const sure=GUEST?F.ok:B.ok;for(const c of COLS)cb.part(c,both(B.d[c],F.d[c]),sure);cb.part('base',B.d.base||{},sure);cb.part('people',F.d.people||{},sure);cb.part('log',{...B.g,...F.g},sure)};
+ // Only what has really arrived is shown. Until a room is loaded, what this phone last saw of it stays: nothing goes empty or back in time.
+ const give=()=>{const wait=!GUEST&&api&&!F.ok,f=c=>wait?cb.last(c):F.d[c]||{};
+  if(GUEST?F.ok:B.ok){for(const c of COLS)cb.part(c,both(B.d[c],f(c)),true);cb.part('base',B.d.base||{},true);cb.part('people',f('people'),true)}
+  if(GUEST?F.gk:B.gk)cb.part('log',{...B.g,...(!GUEST&&api&&!F.gk?cb.last('log'):F.g)},true)};
  const close=R=>{for(const e of R.es)e.close();R.es=[]};
  const stream=(R,u,take,lost)=>{const e=new EventSource(u),hit=()=>{beat=Date.now()};R.es.push(e);
   e.addEventListener('put',m=>{hit();const{path,data}=JSON.parse(m.data);take(r=>put(r,path,data))});
@@ -370,14 +373,14 @@ const STORE=(()=>{const GUEST=false,PRE=GUEST?'ld-bags-':'ld-shared-',get=k=>{tr
   e.onerror=()=>lost(e.readyState===2?'closed':'gap')};
  const startB=()=>{clearTimeout(tb);close(B);const lost=w=>{if(w==='cancel'){close(B);cb.state('denied');return}cb.state('off');if(w==='closed'){clearTimeout(tb);tb=setTimeout(startB,8000)}};
   stream(B,at('/d.json'),f=>{B.d=f({...B.d});B.ok=true;give();cb.state('on')},lost);
-  stream(B,at('/log.json?orderBy=%22%24key%22&limitToLast=300'),f=>{B.g=f({...B.g});give()},lost);
+  stream(B,at('/log.json?orderBy=%22%24key%22&limitToLast=300'),f=>{B.g=f({...B.g});B.gk=true;give()},lost);
   req('GET',at('/fam.json')).then(r=>r.ok?r.json():0).then(o=>{if(o===0)return;const a=o?.a||null;if(a!==api){api=a;keep('fam',a)}if(a&&!F.es.length)startF()},()=>{})};
  const startF=async()=>{clearTimeout(tf);if(stop)return;const again=ms=>{clearTimeout(tf);tf=setTimeout(startF,ms)};
   let t;try{t=await token();if(!GUEST&&!ID.b){const r=await req('PUT',at('/boss/'+ID.u+'.json'),Date.now());if(r.ok){ID.b=1;keep('id',ID)}}}catch(e){if(e.message==='join'){cb.state('join');return}F.ok=false;cb.state(GUEST?'off':'fam');again(12000);return}
   close(F);const lost=async w=>{F.ok=w==='gap'?F.ok:false;if(GUEST)cb.state('off');else cb.state('fam');if(w==='gap')return;close(F);
    if(GUEST){const s=await check();if(s==='removed'||s==='join'){cb.state(s);return}}if(w==='cancel'&&!GUEST&&ID){delete ID.b}again(w==='auth'?50:6000)};
   stream(F,`${L.u}/fam/d.json?auth=${t}`,f=>{F.d=f({...F.d});F.ok=true;give();cb.state(GUEST?'on':'fam')},lost);
-  stream(F,`${L.u}/fam/log.json?auth=${t}&orderBy=%22%24key%22&limitToLast=300`,f=>{F.g=f({...F.g});give()},lost);
+  stream(F,`${L.u}/fam/log.json?auth=${t}&orderBy=%22%24key%22&limitToLast=300`,f=>{F.g=f({...F.g});F.gk=true;give()},lost);
   again(Math.max(60000,exp-Date.now()-12e4))}; // before the pass ends, a new one
  const start=()=>{if(!L)return;beat=Date.now();if(GUEST)startF();else{startB();if(api)startF()}};
  // is this phone still one of the group?
@@ -404,7 +407,7 @@ const STORE=(()=>{const GUEST=false,PRE=GUEST?'ld-bags-':'ld-shared-',get=k=>{tr
   async me(d){try{return(await fam('PATCH','/d/people/'+ID.u,d)).ok}catch(e){return false}},now:{'.sv':'timestamp'},
   // for the icon on an iPhone, whose storage is apart from the browser's
   carry:()=>`${ID.r}~${L.g}.${L.a}.${host()}`,adopt(c){const[r,l]=c.split('~');if(!S.link(l))return false;if(!ID)ID={r,u:null};return true},
-  forget(){close(F);stop=true;F.d={};F.g={};F.ok=false}});
+  forget(){close(F);stop=true;F.d={};F.g={};F.ok=F.gk=false}});
  else Object.assign(S,{code:()=>L?code(L):'',
   // turning the family's room on, once, from #family: the rules text with this database's own key in it, and a check that all is in place
   rules:()=>JSON.stringify((KEY=>{
@@ -952,7 +955,7 @@ const mine=()=>{if(GST&&!STORE.demo&&!me&&STORE.uid()){me=STORE.uid();mem('me',m
   if(c==='st'&&got)for(const i in o)if(o[i]?.by!==me&&o[i]?.at>(old[i]?.at||0))fresh[i]=1;
   clearTimeout(soon);soon=setTimeout(function up(){if(touch){soon=setTimeout(up,120);return} // never redraw under a finger
   mine();if((SV.base||GST)&&C.every(x=>SV[x]))got=true;mem('copy',SV);merge();render();tell();fresh={};flush();tidy();leave()},60)},
- place:room,
+ place:room,last:c=>SV[c]||{},
  state(s){if(s==='fam'){render();flush();tidy();return}
   if(s==='removed'||s==='join'){net=s==='removed'?s:'wait';if(s==='removed'||me){for(const k of['copy','queue','in','said','me'])localStorage.removeItem(PRE+k);SV={};Q=[];me=null;got=false;merge()}render();return}
   if(GST&&net==='removed')return;if(net!==s){net=s;render();if(s==='on'){if(!GST)flush();if(GST&&STORE.me&&here()&&Date.now()-(mem('visit')||0)>6e5){mem('visit',Date.now());STORE.me({last:STORE.now})}STORE.time?.().then(o=>{if(Number.isFinite(o)){OFF=Math.abs(o)<1500?0:Math.round(o);mem('off',OFF)}},()=>{}).then(()=>flush())}}}})};
