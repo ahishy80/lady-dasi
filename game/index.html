@@ -260,6 +260,15 @@ h1,h2,p{margin:0}
 /* the main button: a glint, now and then */
 .acts .btn.sun,.btn.sun{position:relative;overflow:hidden}.acts .btn.sun::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#fff0 44%,#ffffff8c 50%,#fff0 56%);transform:translateX(100%);animation:glint2 6s 1.6s ease-in-out infinite;pointer-events:none}@keyframes glint2{0%,80%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 .calm .far-b,.calm .nstar,.calm .beam i,.calm .shoot,.calm .cloud,.calm .stop.done:not(.pill)>i::after,.calm .swim,.calm .fl,.calm .wg,.calm .tapr::before,.calm .tapr::after,.calm .fw i,.calm .fw u,.calm .acts .btn.sun::after{animation:none!important}
+/* ================= living: people at work, pictures on the games, places that woke up ================= */
+.ms .mi{animation-duration:5.8s;animation-delay:-2s}.mp .mi{animation-duration:3.9s;animation-delay:-1s}
+.ha{animation:haul2 .56s ease-in-out infinite}.hb{animation:haul2 .56s -.28s ease-in-out infinite}@keyframes haul2{0%,100%{transform:translateY(-2.4px)}50%{transform:translateY(3px)}}
+.hu{animation:yay .4s ease-in-out infinite alternate}@keyframes yay{to{transform:translateY(-1.8px)}}
+.calm .ha,.calm .hb,.calm .hu{animation:none!important}
+.tp.gm{padding:0 0 8px;overflow:hidden;justify-content:flex-start;gap:0}#home .tp.gm .px{position:static;display:block;flex:none;width:100%;height:auto;aspect-ratio:160/92;margin-bottom:6px;overflow:hidden;pointer-events:none}.tp.gm b{font-weight:800;line-height:1.2;padding:0 6px}.tp.gm small{padding:0 6px}
+.pop2{transform-box:fill-box;transform-origin:50% 70%;animation:pop2 .8s 1.1s cubic-bezier(.3,1.7,.5,1) both}@keyframes pop2{from{opacity:0;transform:scale(.2)}40%{opacity:1}}
+.wv{transform-box:fill-box;transform-origin:0 50%;animation:wv 1.7s ease-in-out infinite alternate}@keyframes wv{from{transform:skewY(-5deg) scaleX(.94)}to{transform:skewY(6deg)}}
+.calm .pop2,.calm .wv{animation:none!important}
 </style>
 </head>
 <body>
@@ -308,7 +317,24 @@ const ANG=[30,60,86,162], randWind=()=>{const a=pick(ANG);return Math.random()<.
 
 /* ================= drawing ================= */
 const hull='M31-75C38-60 42-30 42 0V66Q42 74 36 75H26Q20 74 20 66V-30C20-50 25-68 31-75Z';
-const man=(x,y,c='#E8542B')=>`<g class="mn" transform="translate(${x} ${y})"><g class="mi"><ellipse cx="2.6" cy="3.6" rx="8.6" ry="5.4" fill="#04222f" opacity=".3"/><path d="M-6.4 0Q-8.6-4.6-4.4-7M6.4 0Q8.6-4.6 4.4-7" fill="none" stroke="#10293B" stroke-width="4.6" stroke-linecap="round" opacity=".28"/><path d="M-6.4 0Q-8.4-4.4-4.6-6.6M6.4 0Q8.4-4.4 4.6-6.6" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><circle cx="-4" cy="-7.2" r="1.7" fill="#E0AA84"/><circle cx="4" cy="-7.2" r="1.7" fill="#E0AA84"/><ellipse rx="8.2" ry="4.7" cy=".6" fill="${c}"/><path d="M-5.6 3Q0 5.4 5.6 3" fill="none" stroke="#04222f" stroke-width="1.1" stroke-linecap="round" opacity=".22"/><ellipse cy="-4.6" rx="2.7" ry="2" fill="#E0AA84"/><circle cy="-1.1" r="4.2" fill="#4A2F1C"/><path d="M-2.6-3Q0-4.600 2.600-3" fill="none" stroke="#7A5538" stroke-width="1.2" stroke-linecap="round"/></g></g>`;
+/* ================= people =================
+   a person seen from above: the arms and the feet move. facing up the page, turned by whoever draws them.
+   whoever walks in a picture turns to where they go, by themselves: the same shirt, a moment ago, a little way from here */
+const HATS={'#F2B233':'<circle cy="-1.1" r="4.500" fill="#fff"/><path d="M-4.400-2.200Q0-9.400 4.400-2.200Z" fill="#DDE6EA"/><circle cy="-.9" r="2" fill="#E4ECEF"/>',
+ '#E8542B':'<circle cy="-1.1" r="5.600" fill="#C79A55"/><circle cy="-1.300" r="5.200" fill="#EBCF93"/><circle cy="-1.300" r="3.100" fill="#F5DFAE" stroke="#8C4A2B" stroke-width=".9"/>',
+ '#8A4FD0':'<circle cy="2.800" r="2.300" fill="#2B1A12"/><circle cy="-1.1" r="4.200" fill="#33201A"/><path d="M-2.600-3Q0-4.600 2.600-3" fill="none" stroke="#6A4938" stroke-width="1.200" stroke-linecap="round"/>',
+ '#D8362B':'<circle cy="-1.1" r="4.300" fill="#B9803C"/><path d="M-2.600-3Q0-4.600 2.600-3" fill="none" stroke="#E0B069" stroke-width="1.200" stroke-linecap="round"/>'};
+const HAIR='<circle cy="-1.1" r="4.2" fill="#4A2F1C"/><path d="M-2.6-3Q0-4.600 2.600-3" fill="none" stroke="#7A5538" stroke-width="1.2" stroke-linecap="round"/>';
+/* [left hand, right hand] of each way to stand */
+const HANDS={rest:[[-6.6,-5.4],[6.6,-5.4]],pull:[[-2.6,-10.5],[2.8,-6.5]],hold:[[-6,-10.5],[6,-10.5]],point:[[-6.8,-4],[4.6,-15]],throw:[[-7.4,-3],[7.6,-13]],up:[[-9.6,-9.6],[9.6,-9.6]]};
+const body=(c='#E8542B',pose='rest',w=0,ang=0)=>{const H=HANDS[pose]||HANDS.rest,g=w?w*4.4:0,arm=(i,dx,dy)=>{const q=i?1:-1,x=H[i][0],y=H[i][1]+(i?g:-g),mx=(q*7.4+x)/2+q*(pose==='pull'||pose==='point'?1.6:2),my=y/2-.4,d=`M${q*6.4} 0Q${mx.toFixed(1)} ${my.toFixed(1)} ${x} ${y.toFixed(1)}`;
+   return`<g class="${pose==='pull'?i?'hb':'ha':pose==='up'?'hu':''}"><path d="${d}" fill="none" stroke="#10293B" stroke-width="4.6" stroke-linecap="round" opacity=".28"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><circle cx="${x}" cy="${(y-.6).toFixed(1)}" r="1.8" fill="#E0AA84"/></g>`};
+  return`<g class="mi"><ellipse${ang?` transform="rotate(${-ang.toFixed(0)}) translate(2.6 3.6) rotate(${ang.toFixed(0)})"`:' cx="2.6" cy="3.6"'} rx="8.6" ry="5.4" fill="#04222f" opacity=".3"/>${w?`<ellipse cx="-3.200" cy="${(1+g*1.1).toFixed(1)}" rx="1.900" ry="3.400" fill="#1C3140"/><ellipse cx="3.200" cy="${(1-g*1.1).toFixed(1)}" rx="1.900" ry="3.400" fill="#1C3140"/>`:''}${arm(0)}${arm(1)}<ellipse rx="8.2" ry="4.7" cy=".6" fill="${c}"/><path d="M-5.6 3Q0 5.4 5.6 3" fill="none" stroke="#04222f" stroke-width="1.1" stroke-linecap="round" opacity=".22"/><ellipse cy="-4.6" rx="2.7" ry="2" fill="#E0AA84"/>${HATS[c]||HAIR}</g>`};
+const steps={};
+const man=(x,y,c='#E8542B')=>{const now=performance.now(),q=steps[c]||(steps[c]={x,y,a:0,w:0,t:-1e4,n:0}),dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy);
+  if(now-q.t>500||d>34){q.a=q.w=q.n=0}else if(d>.25){const to=Math.atan2(dx,-dy)/D;q.a+=(((to-q.a)%360+540)%360-180)*Math.min(1,d/5);q.n+=d;q.w=Math.sin(q.n*.55)||.01}else if(now-q.t>90)q.w=0;
+  if(d>.25||now-q.t>500||d>34)q.t=now;q.x=x;q.y=y;
+  return`<g class="mn" transform="translate(${x} ${y})">${q.a?`<g transform="rotate(${q.a.toFixed(0)})">`:''}${body(c,'rest',+q.w.toFixed(1),q.a)}${q.a?'</g>':''}</g>`};
 /* a soft edge without blur: a few faint strokes, one inside the other */
 const soft=(d,c,o,w)=>w.map(q=>`<path d="${d}" fill="${q?'none':c}" stroke="${c}" stroke-width="${q}" stroke-linejoin="round" opacity="${o}"/>`).join('');
 const boatShade=soft(hull,'#02303f',.11,[13,8,4,0])+`<g transform="scale(-1 1)">${soft(hull,'#02303f',.11,[13,8,4,0])}</g><rect x="-28" y="-63" width="56" height="117" fill="#02303f" opacity=".3"/>`;
@@ -507,6 +533,39 @@ function touch(){chipSide();$('ly3').innerHTML=marks(S);$('ly4').innerHTML=handl
 
 /* ================= motion ================= */
 let run=0;                       /* changes when a round ends, and stops everything older */
+/* ================= the three on our deck =================
+   each has a place, and goes to what is happening now: a rope that is being tied, a fender that is hung, the chain that runs.
+   they follow what is already seen in the picture and never what a question asks */
+const POSTS3={b:[3,-53,0,'#F2B233'],s:[29,52,0,'#E8542B'],p:[-29,52,0,'#2D7FB0']};
+let cw={S:null},crewBusy=0,gladT=0;
+function crew3(s,live){const b=s.boat,z=s.big?1.5:s.k||1,now=performance.now(),out=[];
+  const inv=([x,y])=>{const dx=(x-b.x)/z,dy=(y-b.y)/z,a=-(b.r||0)*D;return[dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a)]},to=(p,q)=>Math.atan2(q[0]-p[0],p[1]-q[1])/D;
+  const fresh=live&&cw.S!==S;if(fresh)cw={S,v:{},t:{},at:{},last:now};
+  /* something has just changed: for a moment somebody works on it */
+  const act=(k,v,ms=650)=>{if(!live||still)return 0;v=v==null?'':String(v);if(cw.v[k]!==v){if(cw.v[k]!==undefined||!fresh&&v)cw.t[k]=now+ms;cw.v[k]=v}else if(cw.v[k]===undefined)cw.v[k]=v;return(cw.t[k]||0)>now};
+  const g=s.gear||{},G={b:[...POSTS3.b],s:[...POSTS3.s],p:[...POSTS3.p]},pose={b:'rest',s:'rest',p:'rest'};let busy=0;
+  for(const k of['s','p']){const q=k==='s'?1:-1,L=s.L?.[k],e=s.al?.e!=null&&k==='s'?{to:POST.e,slack:s.al.e}:null,R=L||e;
+    if(R){const p=[q*36,53];G[k]=[q*31,50,to(p,inv(R.to)),G[k][3]];if(act('l'+k,`${Math.round((R.slack||0)*30)},${Math.round(R.to[0]/4)},${Math.round(R.to[1]/4)}`)){pose[k]='pull';busy=1}}else{if(act('l'+k,'',400))busy=1}
+    if(act('f'+k,g['f'+k]?1:0,1100)&&g['f'+k]){G[k]=[q*35,13,q*90,G[k][3]];pose[k]='hold';busy=1}
+    if(act('e'+k,hasStern(g)?1:0,1100)&&hasStern(g)){G[k]=[q*31,60,180,G[k][3]];pose[k]='hold';busy=1}
+    if(s.fender===k){G[k]=[q*36,5,q*90,G[k][3]];pose[k]='hold'}}
+  if(s.fender==='e'){G.s=[8,53,180,G.s[3]];pose.s='hold'}
+  {const c=s.chain&&inv(s.chain),bow=[3,-53];
+    if(act('c',c?Math.round(Math.hypot(c[0],c[1]+60)/3):'')&&c){G.b=[3,-56,to([0,-56],c),G.b[3]];pose.b=s.haul?'pull':'point';busy=1}
+    else if(act('h',s.haul?1:0)&&c){pose.b='pull';busy=1}
+    for(const k of['s','p']){const m=s.mo?.[k];if(act('m'+k,m?m.m+Math.round((m.sl||0)*30):'')&&m?.m==='bow'){G.b=[(k==='s'?1:-1)*24,-53,(k==='s'?1:-1)*28,G.b[3]];pose.b='pull';busy=1}}
+    if(s.al?.b!=null){G.b=[25,-50,to([34,-52],inv(POST.b)),G.b[3]];if(act('ab',Math.round(s.al.b*30))){pose.b='pull';busy=1}}else act('ab','')}
+  const happy=live&&!still&&gladT>now;if(happy)busy=1;
+  const dt=live?Math.min(.05,(now-cw.last)/1000):0;if(live)cw.last=now;
+  for(const k of['s','p','b']){const none=k==='b'?s.noBow:s.noBow===2;if(none){out.push(['','']);if(live)delete cw.at[k];continue}
+    let[x,y,a,c]=G[k],w=0,ps=pose[k];
+    if(live&&!still){const q=cw.at[k]||(cw.at[k]={x,y,a,n:0}),dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy);let want=a;
+      if(d>.4){const st=Math.min(d,Math.max(70,d*3.2)*dt);q.x+=dx/d*st;q.y+=dy/d*st;q.n+=st;w=+Math.sin(q.n*.6).toFixed(1)||.1;if(d>7){want=to([q.x,q.y],[x,y])}busy=1;if(d>4)ps='rest'}else{q.x=x;q.y=y}
+      const da=((want-q.a)%360+540)%360-180;if(Math.abs(da)>1.5){q.a+=Math.sign(da)*Math.min(Math.abs(da),Math.max(200,Math.abs(da)*6)*dt);busy=1}else q.a=want;
+      x=q.x;y=q.y;a=q.a}
+    if(happy&&!w)ps='up';
+    out.push([`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})`,`<g class="mn m${k}">${body(c,ps,w)}</g>`])}
+  if(live)crewBusy=busy;return out}
 /* ================= feel: only what changed is drawn again, the boat has weight, and nobody has to wait =================
    the moving picture is a list of parts, [where it is, what it is]. a part that only moved gets a new place and is not built again, so its flag keeps flying */
 const boxT=(s,b)=>`translate(${b.x} ${b.y}) rotate(${b.r})${s.big?' scale(1.5)':s.k?` scale(${s.k})`:''}`;
@@ -524,8 +583,8 @@ function pieces(s0){
   for(const k of['s','p']){const l=s.L?.[k];if(!l)delete ropeWas[k];put(l?rope(l.from||cleat(b,k),l.to,taut(k,l.slack||0)):'')}
   if(!s.al)for(const k of'beaf')delete ropeWas['a'+k];
   const z=s.big?1.5:k1;put(boatShade,`translate(${b.x+13*z} ${b.y+15*z}) rotate(${b.r}) scale(${z})`);
-  put(s.noBoom?boatArt(s.tint,s.noBow).split('M0-14V43').join('M0-14V-13'):boatArt(s.tint,s.noBow),T);
-  put(gearArt(s.gear),T);put(s.party?`<g class="bunt">${BUNT}</g>`:'',T);
+  put(s.noBoom?boatArt(s.tint,2).split('M0-14V43').join('M0-14V-13'):boatArt(s.tint,2),T);
+  put(gearArt(s.gear),T);for(const[t,h]of crew3(s,s0===S))put(h,t?`${T} ${t}`:'');put(s.party?`<g class="bunt">${BUNT}</g>`:'',T);
   /* the flag is a part of its own: when the boat turns, only the angle changes */
   if(s.wind==null)put('');else if(s.own==='x')put(FURL(0,-15,1.1),T);else put(flag(0,0,-90,1.1),`${T} translate(0 -15) rotate(${(s.own??s.wind)-b.r+90})`);
   const q=Math.min(.22,Math.hypot(N.x,N.y)*.07),fx=s.fender==='s'?47:-47;
@@ -549,8 +608,8 @@ let feelT=0,moveOn=0;
 function rock(x,y,r,ms=900){if(still||!S.boat)return;N.on={S,x,y,r,t:performance.now(),ms};if(!feelT)feelT=requestAnimationFrame(feelStep)}
 function feelStep(){feelT=0;const n=N.on,now=performance.now();let more=Object.values(twang).some(t=>now-t<640);
   if(n){const t=now-n.t;if(t>=n.ms||n.S!==S){N.on=null;N.x=N.y=N.r=0}else{const e=Math.exp(-t/(n.ms*.3))*Math.sin(t/n.ms*4*Math.PI);N.x=n.x*e;N.y=n.y*e;N.r=n.r*e;more=true}}
-  if($('game').hidden)return;drawMoving();if(more&&!feelT)feelT=requestAnimationFrame(feelStep)}
-function repaint(){drawMoving();leaveWake();if(!feelT&&!still&&Object.values(twang).some(t=>performance.now()-t<60))feelT=requestAnimationFrame(feelStep)}
+  if($('game').hidden)return;drawMoving();if((more||crewBusy)&&!feelT)feelT=requestAnimationFrame(feelStep)}
+function repaint(){drawMoving();leaveWake();if(!feelT&&!still&&crewBusy)feelT=requestAnimationFrame(feelStep);if(!feelT&&!still&&Object.values(twang).some(t=>performance.now()-t<60))feelT=requestAnimationFrame(feelStep)}
 /* ---- the pace, and a tap that skips ---- */
 const PACES={slow:.95,mid:.62,fast:.4};let rush=0,quiet=0,tweens=0;const waits=new Set(),pace=()=>PACES[SET.p]||PACES.mid;
 const wait=(ms,own)=>{const r=run;return new Promise(ok=>{if(rush&&!own)return setTimeout(()=>{if(r===run)ok()},0);const w={go(){clearTimeout(t);waits.delete(w);if(r===run)ok()}},t=setTimeout(w.go,ms*(own||pace()));if(!own)waits.add(w)})};
@@ -576,7 +635,7 @@ function steady(){const p=$('panel');if(!p.classList.contains('step1')||$('game'
 let barAt=0;const BARB='<svg viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7Q2 2 8 2H25V12H8Q2 12 1 7Z" fill="#fff" stroke="#0B3547" stroke-width="2" stroke-linejoin="round"/><path d="M10 7H20" stroke="#C8301F" stroke-width="3" stroke-linecap="round"/></svg>';
 function barBoat(){const b=$('panel').querySelector('.bar');if(!b||beats.length<2)return;const k=Math.min(1,(at+(/good/.test($('panel').className)?.95:.45))/beats.length)*100;b.insertAdjacentHTML('beforeend',`<b style="right:${(still||barAt>k?k:barAt).toFixed(1)}%">${BARB}</b>`);const e=b.lastChild;if(!still&&barAt<k){void e.offsetWidth;e.style.right=k.toFixed(1)+'%'}barAt=k}
 /* ---- everyone on deck is glad ---- */
-function glad(long){if(still)return;const c=$('scene').classList;c.remove('cheer','hop');void $('scene').offsetWidth;c.add(long?'cheer':'hop');setTimeout(()=>c.remove(long?'cheer':'hop'),long?2600:800)}
+function glad(long){if(still)return;gladT=performance.now()+(long?2500:750);if(!feelT)feelT=requestAnimationFrame(feelStep);const c=$('scene').classList;c.remove('cheer','hop');void $('scene').offsetWidth;c.add(long?'cheer':'hop');setTimeout(()=>c.remove(long?'cheer':'hop'),long?2600:800)}
 function party(){if(!S.boat||still&&!WET[S.scene])return;S.party=S.k||S.big?3:5;repaint();glad(1)}
 /* ---- rest: after a minute with no touch the small movements stop, for the battery ---- */
 let restT=0;const awake=()=>{$('app').classList.remove('rest');clearTimeout(restT);restT=setTimeout(()=>$('app').classList.add('rest'),60000)};
@@ -2058,7 +2117,7 @@ MORE.push({id:'hang',tp:'marina',play:1,n:'תולים פנדרים',g:'לפני 
 const GDESC={rocks:'לאיזה סלע?',orders:'כמה תספיקו?',fendit:'סירות מכל הכיוונים',stopit:'אין בלמים',throwit:'מכוונים ומחכים'};
 function gamesMenu(){
   toMenu();topic=null;head('משחקונים','כל אחד פחות מדקה וחצי. בלי שיעור, מתי שבא לכם.','sm');
-  $('menu').innerHTML=STOPS.filter(s=>s.play).sort((a,b)=>(b.kn||0)-(a.kn||0)).map(s=>`<button class="tp gm" data-st="${s.id}">${s.n}<small>${trip[s.id]?`<span>${'★'.repeat(+trip[s.id])}</span>${rec(s.id)!=null&&s.unit?' '+s.unit(rec(s.id)):''}`:s.g||GDESC[s.id]||''}</small></button>`).join('')+`<button class="back" data-go="map">חזרה למפה</button>`}
+  $('menu').innerHTML=pxDefs()+STOPS.filter(s=>s.play).sort((a,b)=>(b.kn||0)-(a.kn||0)).map(s=>`<button class="tp gm" data-st="${s.id}">${pxOf(s.id)}<b>${s.n}</b><small>${trip[s.id]?`<span>${'★'.repeat(+trip[s.id])}</span>${rec(s.id)!=null&&s.unit?' '+s.unit(rec(s.id)):''}`:s.g||GDESC[s.id]||''}</small></button>`).join('')+`<button class="back" data-go="map">חזרה למפה</button>`}
 /* ================= every place is a pair: we go in, and then we leave it ================= */
 /* leaving a quay we lie alongside of, with the wind holding us on it: the bow spring stays last */
 const PIV=[184,108], offQ=d=>swing(LYING,...PIV,d);
@@ -2801,7 +2860,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='26.12, 18:56';
+const VER='26.12, 19:09';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -3016,7 +3075,7 @@ function home(){
   const mile=id=>M.mile[id]??M.mile.full,far=Math.max(0,...STOPS.filter(s=>trip[s.id]&&M.mile[s.id]!=null).map(s=>M.mile[s.id])),art=chartArt(M);
   const fresh=s=>!trip[s.id]&&s.id!==cur&&MORE.includes(s)&&STOPS.slice(un+1).some(z=>trip[z.id]);
   const size=`width:${W}px;height:${M.H}px`;
-  sea.innerHTML=`<div id="chart" style="height:${M.H}px"><svg style="${size}" aria-hidden="true">${art.water}</svg><div class="cau"><i></i></div>${mapUnder(M,W)}<svg style="${size}" aria-hidden="true">${art.land}</svg><svg style="${size}" aria-hidden="true"><path d="${wayD(M,0,1e6)}" fill="none" stroke="#fff" stroke-width="3.600" stroke-dasharray="1 10" stroke-linecap="round" opacity=".85"/><g id="wake"></g><g id="wake2"></g></svg>
+  sea.innerHTML=`<div id="chart" style="height:${M.H}px"><svg style="${size}" aria-hidden="true">${art.water}</svg><div class="cau"><i></i></div>${mapUnder(M,W)}<svg style="${size}" aria-hidden="true">${art.land}</svg><svg style="${size}" aria-hidden="true">${wakeUp(M)}</svg><svg style="${size}" aria-hidden="true"><path d="${wayD(M,0,1e6)}" fill="none" stroke="#fff" stroke-width="3.600" stroke-dasharray="1 10" stroke-linecap="round" opacity=".85"/><g id="wake"></g><g id="wake2"></g></svg>
    ${mapOver(M,W)}${mapLife(M,W)}<div id="maph"><h1>חבל ראשון</h1><p>לומדים צעד צעד, בלי שעון.</p></div>
    ${M.sign.map(([n,y,p,ids])=>{const sd=PLACES2[p][1],k=ids.filter(id=>trip[id]).length;return`<h2 class="part${k===ids.length?' all':''}" style="top:${y}px;${sd==='l'?'left:10px;right:auto':sd?'right:10px':'right:16px'}">${n}${sd&&ids.length>1?`<small aria-label="${k} מתוך ${ids.length}">${ids.map(id=>`<i${trip[id]?' class="on"':''}></i>`).join('')}</small>`:''}</h2>`}).join('')}
    ${STOPS.map((s,i)=>{const[x,y]=M.at[s.id],now=s.id===cur;if(s.play)return`<button class="stop play pill${trip[s.id]?' done':''}" data-st="${s.id}" style="top:${y}px;right:${(W-x).toFixed(1)}px;width:${M.col-14}px"><i>${s.kn?KNOTI:BOLT}</i><span>${s.n}${trip[s.id]?`<small>${starText(+trip[s.id])}</small>`:''}</span></button>`;
@@ -3308,6 +3367,84 @@ $('sea').addEventListener('pointerdown',e=>{const c=$('chart');if(c&&!e.target.c
 /* ---- an evening that ended well: fireworks over the water. by day it is still the coloured paper ---- */
 const boomAt=(x,y,c,d)=>`<b style="left:${x}%;top:${y}%">${[...Array(14)].map((_,i)=>`<i style="--a:${(i*360/14).toFixed(0)}deg;--l:${i%2?54:78}px;background:${i%3?c:'#fff'};animation-delay:${d}s"></i>`).join('')}<u style="background:${c};animation-delay:${d}s"></u></b>`;
 function fireworks(){const c=document.createElement('div');c.className='fw';c.innerHTML=boomAt(28,30,'#FFCF3F',.1)+boomAt(70,22,'#FF7D66',.65)+boomAt(50,44,'#7BE0C8',1.2)+boomAt(20,56,'#C9A2FF',1.7)+boomAt(80,54,'#FFCF3F',2.1);$('scene').append(c);[100,650,1200,1700,2100].forEach(t=>setTimeout(()=>{if(c.isConnected)snd('call')},t));setTimeout(()=>c.remove(),3800)}
+/* ================= a small picture on every mini-game: what you do there, before you go in ================= */
+const PX={};
+{const sea=(n=0)=>`<rect width="160" height="92" fill="url(#cSea)"/><path d="${[[18,16],[104,10],[136,50],[46,74],[88,40]].map(([x,y],i)=>`M${(x+n*17)%150} ${y}q6-4 12 0t12 0`).join('')}" fill="none" stroke="#C6F0E6" stroke-width="1.600" stroke-linecap="round" opacity=".45"/>`,
+ R=(d,w=8,c='#FFCF3F',e='#7A5200')=>`<path d="${d}" fill="none" stroke="#02303f" stroke-width="${w+1}" stroke-linecap="round" stroke-linejoin="round" opacity=".22" transform="translate(2.500 3.500)"/><path d="${d}" fill="none" stroke="${e}" stroke-width="${w+2.4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w*.26}" stroke-dasharray="${w*.7} ${w*.8}" stroke-linecap="round" opacity=".6"/>`,
+ boat=(x,y,k,r=0)=>`<use href="#cBoat" transform="translate(${x} ${y}) rotate(${r}) scale(${k})"/>`,
+ dash=(d,c='#fff')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.600" stroke-dasharray="1 6" stroke-linecap="round"/>`,
+ arrow=(x,y,r,c='#FFD23C',k=1)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${k})" d="M0-9L8 2H3.500V10H-3.500V2H-8Z" fill="${c}" stroke="#0B3547" stroke-width="1.600" stroke-linejoin="round"/>`,
+ quay=y=>`<rect y="${y}" width="160" height="92" fill="#E9DBBB"/><rect y="${y}" width="160" height="92" fill="url(#grain)"/><path d="M0 ${y+22}H160M30 ${y+6}V${y+22}M84 ${y+6}V${y+22}M132 ${y+6}V${y+22}" stroke="#B49C74" stroke-width="1" opacity=".6"/><rect y="${y-1}" width="160" height="6" fill="#FBF3E0"/><path d="M0 ${y-1}H160" stroke="#6E5C3C" stroke-width="1.600"/>`,
+ at=(x,y,k,h,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${h}</g>`,
+ cleatB=(x,y,k=1)=>at(x,y,k,'<ellipse cx="3" cy="5" rx="36" ry="9" fill="#02303f" opacity=".25"/><path d="M-34 0Q-34-6-26-6H26Q34-6 34 0T26 6H-26Q-34 6-34 0Z" fill="#8D9AA0" stroke="#33505F" stroke-width="2"/><path d="M-26-3H26" stroke="#E9EDF0" stroke-width="2.400" stroke-linecap="round"/><rect x="-12" y="-9" width="24" height="18" rx="5" fill="#AEBBC0" stroke="#33505F" stroke-width="2"/>'),
+ deck='<rect width="160" height="92" fill="#F4EFE2"/><path d="M0 14H160M0 38H160M0 62H160M0 86H160" stroke="#D8C8A4" stroke-width="1.400"/>';
+Object.assign(PX,{
+ bowl:()=>sea(1)+stone(80,60,27)+R('M75 32C38 42 40 86 80 86S122 42 86 32')+R('M80 20V-6')+R('M75 32C66 40 60 42 54 40')+R('M86 32C98 20 62 14 66 28C68 38 94 34 80 18'),
+ fknot:()=>sea(2)+'<rect x="-4" y="17" width="168" height="10" rx="5" fill="#C9D1D4" stroke="#5F7580" stroke-width="2"/><path d="M0 20H160" stroke="#fff" stroke-width="2" opacity=".8"/>'+R('M80 52V30')+R('M70 32V12M90 32V12')+R('M68 30L92 14')+at(80,72,1.9,'<rect x="-2.500" y="-8" width="9" height="20" rx="4.500" fill="#02303f" opacity=".25"/><rect x="-4.500" y="-10" width="9" height="20" rx="4.500" fill="#FBFAF5" stroke="#2B4658"/><path d="M-4-4h8M-4 4h8" stroke="#1D6F96" stroke-width="2.600"/>'),
+ cleat:()=>deck+cleatB(80,48,1.5)+R('M-6 84C30 84 40 66 60 62')+R('M60 62C78 58 86 40 106 34')+R('M106 62C84 58 76 40 54 34')+R('M54 34C44 30 40 44 48 50M106 34C118 30 122 46 112 52')+R('M60 62C78 58 86 40 106 34'),
+ mline:()=>sea(3)+at(38,66,.95,'<path d="M-26-16H26L30 14H-30Z" fill="#B9C6C2"/><path d="M-30 14H30V21H-30Z" fill="#7C8F8B"/><circle cy="-10" r="8" fill="none" stroke="#22383f" stroke-width="4"/>')+'<path d="M100-6Q96 34 122 44L170 54V-6Z" fill="#F4EFE2" stroke="#8CA0AB" stroke-width="2.400"/>'+R('M38 52C54 20 84 26 128 20',9,'#DDE9C6','#5B7A4A')+at(134,20,.6,'')+cleatB(134,20,.62)+R('M124 27L146 13M124 13L146 27',6,'#DDE9C6','#5B7A4A'),
+ orders:()=>sea()+boat(38,54,.4,18)+at(100,46,1.15,'<path d="M-22-7L14-24V24L-22 7Z" fill="#FFF6DE" stroke="#0B3547" stroke-width="2.600" stroke-linejoin="round"/><path d="M-22-9H-32Q-36-9-36-5V5Q-36 9-32 9H-22Z" fill="#E8542B" stroke="#0B3547" stroke-width="2.600"/><path d="M-26 9L-22 24H-13L-16 9" fill="#E8542B" stroke="#0B3547" stroke-width="2.600" stroke-linejoin="round"/><ellipse cx="14" rx="5" ry="24" fill="#E8542B" stroke="#0B3547" stroke-width="2.600"/>')+'<path d="M128 34L142 26M131 46H147M128 58L142 66" stroke="#FFD23C" stroke-width="4.500" stroke-linecap="round"/>',
+ rocks:()=>sea()+'<path d="M-4 74Q40 60 80 78T164 70V96H-4Z" fill="#F0DFA8" stroke="#fff" stroke-width="2.400"/>'+stone(30,68,13)+stone(130,68,13)+dash('M66 54L36 64')+dash('M94 54L124 64')+boat(80,28,.42),
+ shore:()=>sea()+'<path d="M112-4Q122 40 164 52V-4Z" fill="#F0DFA8" stroke="#fff" stroke-width="2.400"/>'+stone(134,20,14)+thin('M20 62Q44 84 78 58',3)+at(88,52,.95,swimmer(0,0),0)+at(116,66,1,jelly(0,0,0))+at(64,24,.85,jelly(0,0,1))+boat(14,40,.4,-60),
+ mob:()=>sea(2)+dash('M52 50L104 40','#FFD23C')+boat(32,54,.4,78)+at(124,36,1.15,swimmer(0,0))+'<path d="M96 66q13-16 26 0t26 0" fill="none" stroke="#E4FBF5" stroke-width="5" stroke-linecap="round" opacity=".8"/>',
+ count:()=>sea(4)+'<path d="M-4 80Q50 70 90 80T164 76V96H-4Z" fill="#E6D3A0" opacity=".9"/>'+chainPath(80,-6,80,62)+at(80,68,1.5,'<path d="M0 4V-14M-9-6Q-8 5 0 5T9-6" fill="none" stroke="#032836" stroke-width="4.200" stroke-linecap="round"/>')+[[112,20,'20'],[48,38,'15'],[112,56,'10']].map(([x,y,t])=>`<rect x="${x-17}" y="${y-12}" width="34" height="24" rx="12" fill="#fff"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#0B3547">${t}</text>`).join(''),
+ haul:()=>sea()+boat(46,30,.52,0)+thin('M64 60C84 90 100 62 112 74S140 62 150 70',3.4)+at(120,34,1.15,prop(0,0,1)).replace('class="spin"','')+at(64,58,.1,''),
+ hang:()=>sea(1)+boat(34,46,.86)+[8,46].map(y=>at(77,y,1.35,fend(0,0))).join('')+'<rect x="67" y="66" width="18" height="30" rx="9" fill="none" stroke="#FFD23C" stroke-width="3" stroke-dasharray="4 4"/>'+at(136,52,.7,mono(0,0,'#B5533C'))+arrow(106,46,-90),
+ throwit:()=>sea()+'<rect x="116" y="-2" width="48" height="98" fill="#E9DBBB"/><rect x="116" y="-2" width="48" height="98" fill="url(#grain)"/><rect x="113" y="-2" width="7" height="98" fill="#FBF3E0"/>'+boat(26,52,.5)+dash('M44 74Q80-6 126 40')+at(84,24,1.2,coil(0,0))+at(138,52,1.35,body('#8A4FD0','up'),-90),
+ fendit:()=>sea(2)+boat(80,46,.5)+[[104,38],[104,58],[56,38],[56,58]].map(([x,y])=>at(x,y,.7,fend(0,0))).join('')+at(146,40,.5,mono(0,0,'#2F6E95'),-90)+at(12,60,.5,mono(0,0,'#B5533C'),90)+arrow(120,40,-90,'#FF7D66',.75)+arrow(41,60,90,'#FF7D66',.75),
+ stopit:()=>sea()+quay(70)+boat(80,22,.46)+'<path d="M112 54V66" stroke="#FFD23C" stroke-width="3"/><path d="M104 53H120M104 67H120" stroke="#FFD23C" stroke-width="3.400" stroke-linecap="round"/>'+arrow(48,46,180,'#fff',.9)+bol(40,80)+bol(120,80),
+ hook:()=>sea(3)+'<path d="M-6 96V52Q30 50 44 70T60 96Z" fill="#F4EFE2" stroke="#8CA0AB" stroke-width="2.400"/>'+at(26,76,1.4,body('#8A4FD0','hold'),50)+'<path d="M36 66L108 34" stroke="#10293B" stroke-width="5" stroke-linecap="round"/><path d="M36 66L108 34" stroke="#E9EDF0" stroke-width="2.600" stroke-linecap="round"/><path d="M104 28Q116 24 116 35T106 41" fill="none" stroke="#10293B" stroke-width="4.500" stroke-linecap="round"/>'+R('M126 100C112 78 142 56 116 36C108 24 128 14 122-6',4,'#DDE9C6','#5B7A4A')+'<circle cx="116" cy="36" r="17" fill="none" stroke="#FFD23C" stroke-width="3" stroke-dasharray="5 4"/>',
+ letgo:()=>sea()+quay(66)+bol(44,76)+bol(116,76)+thin('M94 46L116 74',3.2)+thin('M66 46C58 58 50 54 42 60',3.2)+'<circle cx="116" cy="74" r="15" fill="none" stroke="#FFD23C" stroke-width="3" stroke-dasharray="5 4"/>'+boat(80,16,.52)+arrow(142,30,0,'#fff',.9),
+ errand:()=>sea(2)+'<path d="M-6 74Q34 80 66 58" fill="none" stroke="#fff" stroke-width="9" opacity=".25" stroke-linecap="round"/><path d="M-6 74Q34 80 66 58" fill="none" stroke="#fff" stroke-width="2.600" opacity=".8" stroke-linecap="round"/>'+at(76,50,1.35,'<use href="#cDin"/>',56)+at(130,28,1,'<ellipse rx="15" ry="11" fill="#EBCF93" stroke="#8C6A2B" stroke-width="1.600"/><ellipse rx="7" ry="5.500" cy="-1" fill="#F5DFAE" stroke="#8C4A2B" stroke-width="2"/>')+at(134,70,1,'<circle r="10" fill="#fff"/><path d="M0-10A10 10 0 0 1 8.700 5L0 0ZM-8.700 5A10 10 0 0 0 0 10V0Z" fill="#E8542B"/><circle r="10" fill="none" stroke="#0B3547" stroke-width="1.600"/>')+at(40,24,.8,swimmer(0,0,'#2F6E95')),
+ nudge:()=>sea(1)+boat(94,48,.5,-24)+at(43,29,1.15,'<use href="#cDin"/>',70)+'<path d="M112 14A40 40 0 0 1 134 50" fill="none" stroke="#FFD23C" stroke-width="4" stroke-linecap="round"/><path d="M126 46L134 58L142 45Z" fill="#FFD23C"/>'});}
+const pxDefs=()=>`<svg style="position:absolute;width:0;height:0;inset:auto" aria-hidden="true"><defs><linearGradient id="cSea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14748C"/><stop offset="1" stop-color="#2AA3A6"/></linearGradient><g id="cBoat"><g transform="translate(13 15)">${boatShade}</g>${boatArt()}</g><g id="cDin"><g transform="translate(4 5)">${soft(RIB,'#02303f',.13,[7,3,0])}</g>${dinghyArt}${dinghyCrew}</g></defs></svg>`;
+const pxOf=id=>PX[id]?`<svg class="px" viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PX[id]()}</svg>`:'';
+/* ================= places that wake up =================
+   every stop that was passed adds something to its place on the map, and a whole place gets flags, lights and people. it all follows from the progress that is already saved, nothing new is kept.
+   a thing that is new since the map was last seen comes up a moment after the boat has arrived */
+let woke=null;
+const PENC=['#E23B2E','#FFCF3F','#2F9E9A','#fff'];
+/* a string of flags, or of lights, between two points */
+const garland=(a,b,sag,n,lamp)=>{const q=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+sag*4*t*(1-t)],c=[(a[0]+b[0])/2,(a[1]+b[1])/2+sag*2];
+  return`<path d="M${a}Q${c} ${b}" fill="none" stroke="#0B3547" stroke-width="1.300" opacity=".8"/>`+[...Array(n)].map((_,i)=>{const p=q((i+.5)/n);return lamp?`<circle cx="${p[0].toFixed(1)}" cy="${(p[1]+2).toFixed(1)}" r="8" fill="#FFD76A" opacity=".32"/><circle cx="${p[0].toFixed(1)}" cy="${(p[1]+2).toFixed(1)}" r="2.600" fill="#FFF2C0"/>`:`<path d="M${(p[0]-4.500).toFixed(1)} ${p[1].toFixed(1)}h9l-4.500 9.500z" fill="${PENC[i%4]}" stroke="#0B3547" stroke-width=".7"/>`}).join('')};
+const pole2=(x,y,h=20)=>`<path d="M${x+3} ${y+3}l9 6" stroke="#02303f" stroke-width="3" opacity=".25" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="3.600" fill="#0B3547"/><circle cx="${x-.8}" cy="${y-.8}" r="1.700" fill="#CFE0E6"/>`;
+const who=(x,y,c,r=0,p='rest',k=.62)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${body(c,p,0,r)}</g>`;
+const swims=(x,y,c,k=.62)=>`<g transform="translate(${x} ${y}) scale(${k})">${swimmer(0,0,c)}</g>`;
+const float2=(x,y,c)=>`<circle cx="${x+2}" cy="${y+3}" r="8" fill="none" stroke="#02303f" stroke-width="6" opacity=".2"/><circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${c}" stroke-width="6"/><circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="6.300 6.300"/><circle cx="${x}" cy="${y}" r="3.400" fill="#4A2F1C"/>`;
+const towel=(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-5" y="-11" width="12" height="24" fill="#3b2c14" opacity=".2"/><rect x="-7" y="-13" width="12" height="24" rx="1.500" fill="${c}"/><path d="M-7-8h12M-7 6h12" stroke="#fff" stroke-width="2"/></g>`;
+const table2=(x,y,c)=>`<circle cx="${x+3}" cy="${y+4}" r="7" fill="#3b2c14" opacity=".25"/><circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#C9B58C" stroke-width="1"/><circle cx="${x-2}" cy="${y-1}" r="1.700" fill="#E8542B"/><circle cx="${x+2.500}" cy="${y+2}" r="1.700" fill="#2F9E9A"/>`+who(x-12,y,c,90,'rest',.5)+who(x+12,y,'#17678C',-90,'rest',.5);
+const wflag=(x,y,c='#E23B2E',k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0V-24" stroke="#0B3547" stroke-width="2.400" stroke-linecap="round"/><g class="wv"><path d="M1-24Q8-28 13-24T24-24V-12Q18-8 13-12T1-12Z" fill="${c}" stroke="#0B3547" stroke-width=".9"/><path d="M1-18Q8-22 13-18T24-18" fill="none" stroke="#fff" stroke-width="2.600"/></g></g>`;
+const yacht=(x,y,r,k,c,deckhand)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${mono(0,0,c)}${deckhand?`<g transform="translate(0 32)">${body(deckhand,'up')}</g>`:''}</g>`;
+/* what each place gets: one thing for every stop, in order, and the last one when all of it is done */
+function wakes(M){
+  const o=[],{W,col}=M,add=(id,h)=>o.push([id,h]);
+  for(const p of M.spot){const{art,sd,top,bot,main}=p,f=sd==='r'?-1:1,x=v=>sd==='r'?W-v:v,Y=i=>M.at[main[i]]?.[1],mid=i=>(Y(i)+(Y(i+1)??Y(i)+98))/2,all=main.every(id=>trip[id]),done=i=>trip[main[i]];
+    if(art==='start'){if(done(0)){const[a,b]=M.at[main[0]];add(main[0],float2(a-64,b+44,'#E8542B')+wflag(a-22,b-24,'#E8542B',.8))}continue}
+    if(art==='bay'){const e=col+30;
+      if(done(0))add(main[0],yacht(e+30,mid(0)-2,90,.42,'#2F6E95','#F7C948')+`<path d="M${e+4} ${mid(0)-4}L${col+4} ${mid(0)-12}M${e+4} ${mid(0)+2}L${col+4} ${mid(0)+12}" stroke="#FFD23C" stroke-width="2"/>`);
+      if(done(1))add(main[1],swims(e+22,mid(1)-2,'#D8362B')+float2(e+48,mid(1)+8,'#E8542B')+swims(e+72,mid(1)-8,'#17678C'));
+      if(done(2))add(main[2],umb(col-10,bot+4,'#D9503A')+towel(col+14,bot-2,24,'#2F9E9A')+who(col+6,bot+20,'#F7C948',-30)+umb(col-52,bot+14,'#1D7FA8'));
+      if(all)add('all-bay',pole2(col+36,top+2)+pole2(24,top-20)+garland([24,top-20],[col+36,top+2],7,12)+garland([col+36,top+2],[col+10,top+76],-2,5))}
+    if(art==='marina'){const e=col+2;
+      if(done(0))add(main[0],yacht(x(e+64),bot+34,-90*f,.42,'#8A4FD0','#F7C948')+who(x(e-16),mid(0)-14,'#D8362B',90*f,'up')+who(x(e-16),mid(0)+12,'#17678C',90*f));
+      if(done(1))add(main[1],table2(x(col-54),bot+4,'#D8362B')+umb(x(26),bot-2,'#F2A93B')+table2(x(col-98),bot+8,'#F2B233'));
+      if(all)add('all-marina',pole2(x(e-8),top-8)+pole2(x(18),top-14)+garland([x(18),top-14],[x(e-8),top-8],8,12)+garland([x(e-8),top-8],[x(e-8),top+70],0,5)+wflag(x(e+38)-2,top-14,'#2F6E95',.9))}
+    if(art==='pier'){const e=col-4,a=Y(0),b=Y(1);
+      if(done(0))add(main[0],who(e-6,a+12,'#D8362B',90)+`<path d="M${e} ${a+12}q12-3 20 8" fill="none" stroke="#8C6B40" stroke-width="2" stroke-linecap="round"/><path d="M${e+20} ${a+20}v10" stroke="#fff" stroke-width=".9" opacity=".8"/>`+gull(e+30,a-26,.7));
+      if(done(1))add(main[1],yacht(e+22,bot-2,0,.44,'#D9744C','#F7C948')+table2(col-40,bot-18,'#8A4FD0'));
+      if(all)add('all-pier',pole2(e-6,top-14)+pole2(12,top-16)+garland([12,top-16],[e-6,top-14],8,11)+garland([e-6,top-14],[e-6,top+74],0,5)+wflag(e-6,bot+6,'#E23B2E',.9))}
+    if(art==='moor'){const e=col+2;
+      if(done(0))add(main[0],yacht(x(e+62),top+24,-90*f,.4,'#3E8E6E','#E8542B')+who(x(e-16),mid(0)+10,'#D8362B',90*f,'up'));
+      if(done(1))add(main[1],table2(x(col-64),bot+6,'#F2B233')+who(x(e-18),bot-16,'#17678C',60*f)+who(x(e-20),bot+4,'#D8362B',110*f));
+      if(all)add('all-moor',pole2(x(e-8),top-8)+pole2(x(16),top-14)+garland([x(16),top-14],[x(e-8),top-8],9,11,1)+garland([x(e-8),top-8],[x(e-8),bot+8],0,9,1))}
+    if(art==='fort'&&done(0)){const c=[Math.max(66,col*.5),top+104],r=Math.min(58,col*.42);add('full',[0,1,2,3,4].map(i=>{const g=t=>{const q=(t*72-90)*D;return[c[0]+Math.cos(q)*r*.92,c[1]+Math.sin(q)*r*.92]};return garland(g(i),g(i+1),4,5,1)}).join('')+wflag(c[0]-3,c[1]-10,'#E23B2E',1.25)+who(c[0]+r*.62,c[1]+r*1.02,'#F7C948',0,'up')+who(c[0]+r*.32,c[1]+r*1.1,'#D8362B',0,'up')+yacht(c[0]+r*1.62,c[1]+r*.5,24,.42,'#2F6E95','#E8542B'))}
+    if(art==='isles')main.forEach((id,i)=>{if(!done(i))return;const[a,b]=M.at[id];add(id,terrace(a+20,b-34,17,14)+`<circle cx="${a+28}" cy="${b-26}" r="13" fill="#FFD76A" opacity=".35"/><rect x="${a+24}" y="${b-30}" width="4" height="5" fill="#FFE9A0"/><rect x="${a+30}" y="${b-30}" width="4" height="5" fill="#FFE9A0"/>`+wflag(a-20,b-16,PENC[i%3],.75)+`<g transform="translate(${a-31} ${b+27}) rotate(${i%2?70:-50}) scale(.62)">${dinghyArt}</g>`)});
+    if(art==='cove'){const e=col+34;
+      if(done(0))add(main[0],`<g transform="translate(${e+18} ${mid(0)-6}) rotate(64) scale(.8)">${dinghyArt}${dinghyCrew}</g><path d="M${e} ${mid(0)+4}Q${e-14} ${mid(0)+12} ${e-24} ${mid(0)+8}" fill="none" stroke="#fff" stroke-width="2.400" opacity=".7" stroke-linecap="round"/>`+swims(e+60,mid(0)+6,'#17678C'));
+      if(done(1))add(main[1],umb(col-8,bot+2,'#2F9E9A')+`<g transform="translate(${col+18} ${bot-6}) rotate(-40) scale(.78)">${dinghyArt}</g><g transform="translate(${col-4} ${bot+24}) rotate(-52) scale(.78)">${dinghyArt}</g>`+who(col+36,bot+6,'#D8362B',-60));
+      if(all)add('all-cove',pole2(col+36,top+2)+pole2(24,top-20)+garland([24,top-20],[col+36,top+2],7,12))}
+  }return o}
+const wakeUp=M=>{const o=wakes(M),was=woke;woke=new Set(o.map(q=>q[0]));return o.map(([id,h])=>`<g class="liv${was&&!was.has(id)?' pop2':''}">${h}</g>`).join('')};
 /* home picture */
 const H={id:'w2',scene:'bay',rot:0,wind:60,quiet:true,boat:{...HOME},chain:ANCHOR,L:{s:{to:ROCK.bay.s}},dinghy:{x:128,y:262,r:235}};
 $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${layers(H).join('')}</svg>`;
@@ -3332,7 +3469,7 @@ home();
  SET.c=SET.c==='0'?'0':'1';SETS.push(['c','ספירת משחקים',[['1','פועלת'],['0','כבויה']]]);
  const face=setFace;setFace=()=>{face();const p=document.createElement('p');p.textContent='סופרים כמה שיחקו ואיפה עצרו, בלי שמות.';$('setbody').querySelector('p').before(p);if(SET.c==='0')off()}}
 }
-if('serviceWorker'in navigator){const BUILD='b29940f87f',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='df0c57ba26',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
