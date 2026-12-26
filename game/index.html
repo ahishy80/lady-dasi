@@ -15,7 +15,7 @@
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" media="print">
 <style>
 :root{color-scheme:light;--ink:#0B3547;--paper:#fff;--sea:#0C7484;--sun:#FFCF3F;--red:#C8301F;--green:#177A46;--teal:linear-gradient(#149DA0,#0C7484)}
 *{box-sizing:border-box;min-width:0}
@@ -146,7 +146,7 @@ h1,h2,p{margin:0}
 .fade{animation:fd .5s ease-out}@keyframes fd{from{opacity:0}}
 .conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-14px;width:10px;height:14px;border-radius:2px;animation:drop 1.9s ease-in forwards}@keyframes drop{to{transform:translateY(480px) rotate(540deg);opacity:.2}}
 @media(max-height:600px){#wchip svg{width:50px;height:50px}#bar{height:52px}#maph h1{font-size:30px}#maph{padding-top:8px}.stop{margin-right:-22px}.stop i{width:42px;height:42px}#scene.bob{min-height:170px}.stop span{font-size:17px}.stop.now span{padding:5px 12px}#foot{padding:8px 12px 10px}#foot button{min-height:46px}#panel.step1{min-height:180px}.step1 .line{font-size:21px}#title{padding-bottom:8px}#title h1{font-size:40px}#title p{font-size:16px;line-height:1.3}#panel{padding:11px 14px 12px;gap:8px;margin:0 8px 8px;border-radius:22px;min-height:224px}.say{font-size:20px}.tp{min-height:62px;font-size:16px;padding:5px 4px}.tp.dr{min-height:52px}.lv{min-height:48px;padding-block:5px}#menu{gap:7px;padding-block:10px 12px}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.calm *,.calm *::before{animation:none!important;transition:none!important}
 .kn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:8px;border-radius:23px;padding:4px 14px;background:#FFF7DC;color:#0B3547;font-weight:600;font-size:17px;box-shadow:inset 0 0 0 2px #F0C64A}.kn svg{flex:none;width:28px;height:28px}.kn b{font-weight:800}
 .kno{position:fixed;inset:0;z-index:60;display:grid;place-content:center;padding:20px;background:#05364Fe6}.kno>div{background:#fff;border-radius:26px;padding:20px;max-width:380px;font-size:20px;font-weight:700;display:grid;gap:14px}
 /* the voyage map */
@@ -165,12 +165,12 @@ h1,h2,p{margin:0}
 #map{position:relative}#maph h1{font-size:38px}
 @media(max-height:600px){.stop{margin:0}.stop span{font-size:17px}.stop.pill{min-height:44px}.stop.pill span{font-size:15px}}
 @media(max-width:359px){.stop span{font-size:17px}.stop.pill span{font-size:14.500px}.stop.pill i{width:30px;height:30px}}
-@media(prefers-reduced-motion:reduce){.cau i{animation:none!important}}
+.calm .cau i{animation:none!important}
 /* sheets */
 #scene .sheet{pointer-events:none}#scau{position:absolute;inset:0}#scau>div{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}#scau i{position:absolute;background:var(--caus);background-size:250px;animation:drift 38s linear infinite;will-change:transform}
 #app[data-lv="2"]::after{background:none}
 #map,#scene{animation:soft .5s ease-out}@keyframes soft{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){#scau i,#map,#scene{animation:none!important}}
+.calm #scau i,.calm #map,.calm #scene{animation:none!important}
 /* sounds, touches, certificate */
 .snd{flex:none;width:46px;height:46px;border-radius:50%;background:#05364Fd9;color:#fff;padding:0;display:grid;place-items:center}.snd svg{width:26px;height:26px}.snd[aria-pressed="true"]{color:var(--sun)}#foot #low .snd{flex:none;width:46px;height:46px;min-height:46px;padding:0;color:#fff;background:#ffffff24}#foot #low .snd[aria-pressed="true"]{color:var(--sun)}
 .ring{pointer-events:none}.ring ellipse{fill:none;stroke:#fff;stroke-width:4;opacity:0;animation:ring 1.300s ease-out both}@keyframes ring{from{transform:scale(.7);opacity:.75}to{transform:scale(1.700);opacity:0}}
@@ -182,15 +182,48 @@ h1,h2,p{margin:0}
 #cert .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cert .two button{min-height:52px;border-radius:26px;background:#ffffff24;color:#fff;font-weight:800;font-size:18px;box-shadow:inset 0 0 0 2px #ffffff80}#cert .two button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 #cert .btn:disabled{opacity:.55}#cert p{font-size:15px;font-weight:600;text-align:center;line-height:1.35;color:#DCEBEF}
 #cert .wait{margin:auto;text-align:center;display:grid;gap:12px;justify-items:center}#cert .wait svg{width:150px;height:220px;overflow:visible}#cert .wait h2{font-size:28px;font-weight:800;line-height:1.2}#cert .wait p{font-size:18px}#cert .wait .btn{padding:0 26px}
-@media(prefers-reduced-motion:reduce){.ring ellipse,#cert{animation:none!important}}
+.calm .ring ellipse,.calm #cert{animation:none!important}
 /* the skipper's call */
 .cap{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 7px;padding:7px 12px 7px 14px;border-radius:18px;background:var(--sun);color:var(--ink);box-shadow:inset 0 0 0 2.500px #0B3547,0 4px 0 #0b354740;animation:capin .42s cubic-bezier(.2,1.5,.4,1) both}.cap:last-child{margin-bottom:0}.cap i{flex:none;display:grid;justify-items:center;font-style:normal;font-size:13px;line-height:1.1;font-weight:800}.cap i svg{width:34px;height:28px}.cap b{font-size:24px;line-height:1.2;font-weight:800}.cap .order{display:inline;font-size:30px;color:inherit;background:none;padding:0;margin:0;animation:none}
 @keyframes capin{from{transform:scale(.88);opacity:0}}
 .hail{pointer-events:none}.hail circle{fill:none;stroke:#FFCF3F;stroke-width:5;opacity:0;animation:hail 1.100s ease-out both}@keyframes hail{from{transform:scale(1);opacity:.95}to{transform:scale(4.600);opacity:0}}
 @media(max-height:600px){.cap{padding:5px 11px;border-radius:15px}.cap b{font-size:21px}.cap i svg{width:28px;height:23px}}
-@media(prefers-reduced-motion:reduce){.cap,.hail circle{animation:none!important}}
+.calm .cap,.calm .hail circle{animation:none!important}
 /* yellow with the cap is the skipper's alone: beside a call the button is dark */
 #panel.called .btn.sun{background:#0B3547;color:#fff}
+/* ---- feel ---- */
+.btn{box-shadow:inset 0 -4px 0 #02303f38,0 3px 8px #02303f2e;transition:transform .09s,box-shadow .09s,opacity .16s}
+.btn.line{box-shadow:inset 0 0 0 2px #9FC3C9,inset 0 -5px 0 #D5E6E9}
+.btn:active,.kn:active{transform:translateY(3px) scale(.985);box-shadow:inset 0 0 0 2px #0002}
+.btn.line:active{background:#DDF0F2;box-shadow:inset 0 0 0 2.500px var(--sea)}
+#foot button,.stop,#goto,.snd,#quit{transition:transform .1s}#foot button:active,#goto:active,.snd:active,#quit:active{transform:scale(.95)}.stop:active{transform:translateY(-50%) scale(.95)}
+.step1 .line{animation:in .2s ease-out}.step1 .acts{margin-top:auto;animation:in .2s ease-out both}
+#panel{transition:background .2s}#panel.good .line{animation:yes .34s cubic-bezier(.2,1.5,.4,1)}@keyframes yes{from{opacity:0;transform:scale(.93)}}
+/* the answer that was pressed says at once whether it is right */
+.acts .btn.picked{visibility:visible;animation:pick .22s ease-out}.acts .btn.picked.yes{background:var(--green);color:#fff;box-shadow:none}.acts .btn.picked.no{background:#FFE3D6;color:#A32413;box-shadow:inset 0 0 0 2.500px #C8301F}@keyframes pick{40%{transform:scale(1.03)}}
+#skip{position:absolute;inset:auto 0 10px;text-align:center;font-size:15px;font-weight:700;color:#fff;text-shadow:0 0 3px #05394d,0 1px 7px #05394d;opacity:0;pointer-events:none;z-index:2;animation:skip .25s .7s ease-out forwards}@keyframes skip{to{opacity:.9}}
+.bar{position:relative;height:9px;margin:3px 0 2px}.bar b{position:absolute;top:50%;width:26px;height:14px;margin:-7px -13px 0 0;transition:right .5s ease-out}.bar b svg{display:block;width:26px;height:14px}
+/* people, fenders, flags */
+.mi{transform-box:fill-box;transform-origin:50% 60%;animation:idle 4.6s ease-in-out infinite}.mn:nth-of-type(2n) .mi{animation-duration:5.8s;animation-delay:-2s}.mn:nth-of-type(3n) .mi{animation-duration:3.900s;animation-delay:-1s}@keyframes idle{0%,100%{transform:rotate(-5deg)}45%{transform:rotate(6deg)}70%{transform:rotate(2deg) translateY(-.6px)}}
+.hop .mi{animation:hop .36s ease-out 2}.cheer .mi{animation:hop .42s ease-out 6}.cheer .mn:nth-of-type(2n) .mi{animation-delay:.12s}@keyframes hop{45%{transform:translateY(-3px) scale(1.22)}}
+.popin{transform-box:fill-box;transform-origin:center;animation:popin .38s cubic-bezier(.3,1.8,.5,1)}@keyframes popin{from{transform:scale(.3)}}
+.boom{animation:boom .4s cubic-bezier(.2,1.8,.4,1)}@keyframes boom{from{transform:scale(.2)}}
+.bunt path{animation:soft .3s ease-out}
+/* between the map and a stop */
+#scene,#map{animation:none}#scene.dive{animation:dive .36s ease-out}@keyframes dive{from{opacity:0;transform:scale(1.16)}}@keyframes rise{from{transform:translateY(46px);opacity:0}}
+#map.back{animation:backm .3s ease-out}@keyframes backm{from{opacity:0;transform:scale(1.07)}}
+.fade{animation-duration:.26s}
+/* life on the map */
+.gull,.fish{position:absolute;pointer-events:none;z-index:1}.gull{width:34px;height:16px;top:0;left:0;animation:gull 21s linear infinite}.gull svg,.fish svg{width:100%;height:100%;overflow:visible;display:block}.gull path{animation:flapw .7s ease-in-out infinite alternate}@keyframes flapw{to{transform:scaleY(.35)}}.gull svg{transform-origin:center}
+@keyframes gull{from{transform:translate(-60px,60px)}to{transform:translate(680px,-150px)}}
+.fish{width:46px;height:30px}.fish path{transform-origin:50% 100%;animation:fish 9s ease-in-out infinite;opacity:0}@keyframes fish{0%,84%{opacity:0;transform:translate(16px,12px) rotate(-50deg)}88%{opacity:1}92%{transform:translate(0,-8px)}96%{opacity:1}100%{opacity:0;transform:translate(-16px,12px) rotate(50deg)}}
+.stop.now i{will-change:box-shadow}
+/* settings */
+#foot #low #setb{display:flex;align-items:center;gap:7px;text-decoration:none;border-radius:23px;background:#ffffff24;min-height:46px;padding:0 15px 0 17px}#setb svg{width:24px;height:24px}#foot #low{justify-content:flex-start}#foot #low #mine{margin-inline-end:auto}
+#set{position:absolute;inset:0;z-index:6;background:#05364Fb3;display:flex;align-items:flex-end;padding:10px;animation:soft .18s ease-out}#set>div{width:100%;max-height:100%;overflow:auto;background:#fff;border-radius:26px;padding:16px 16px max(16px,env(safe-area-inset-bottom,0px));animation:rise .26s ease-out}#set h2{font-size:24px;font-weight:800;margin-bottom:8px}#setbody{display:grid;gap:12px}.srow{display:flex;align-items:center;gap:12px}.srow>b{flex:0 0 66px;font-weight:800;font-size:18px}.seg{flex:1;display:flex;background:#E3EEF0;border-radius:24px;padding:4px}.seg button{flex:1;min-height:46px;border-radius:21px;background:none;font-weight:700;font-size:16.500px;padding:0 4px}.seg button[aria-pressed="true"]{background:var(--sea);color:#fff}#set p{font-size:16px;text-align:center;color:#3F6473}
+/* larger letters */
+.bigt #panel{zoom:1.14}.bigt #set>div,.bigt #cert p{zoom:1.08}
+#app.rest *,#app.rest *::before,#app.rest *::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -216,7 +249,8 @@ h1,h2,p{margin:0}
 const $=i=>document.getElementById(i), D=Math.PI/180;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const still=window.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
+const SET=(()=>{try{return JSON.parse(localStorage.getItem('first-line-set'))||{}}catch{return{}}})();let still=false;
+function setApply(){still=SET.m?SET.m==='calm':!!window.matchMedia?.('(prefers-reduced-motion:reduce)').matches;const c=document.documentElement.classList;c.toggle('calm',still);c.toggle('bigt',SET.t==='big')}setApply();
 /* rotate point (x,y) around (cx,cy), clockwise on screen */
 const turn=(x,y,deg,cx=200,cy=200)=>{const c=Math.cos(deg*D),s=Math.sin(deg*D);return[cx+(x-cx)*c-(y-cy)*s,cy+(x-cx)*s+(y-cy)*c]};
 const SIDE={s:'ימין',p:'שמאל'}, other=s=>s==='s'?'p':'s';
@@ -238,7 +272,7 @@ const ANG=[30,60,86,162], randWind=()=>{const a=pick(ANG);return Math.random()<.
 
 /* ================= drawing ================= */
 const hull='M31-75C38-60 42-30 42 0V66Q42 74 36 75H26Q20 74 20 66V-30C20-50 25-68 31-75Z';
-const man=(x,y,c='#E8542B')=>`<g class="mn" transform="translate(${x} ${y})"><ellipse cx="2.6" cy="3.6" rx="8.6" ry="5.4" fill="#04222f" opacity=".3"/><path d="M-6.4 0Q-8.6-4.6-4.4-7M6.4 0Q8.6-4.6 4.4-7" fill="none" stroke="#10293B" stroke-width="4.6" stroke-linecap="round" opacity=".28"/><path d="M-6.4 0Q-8.4-4.4-4.6-6.6M6.4 0Q8.4-4.4 4.6-6.6" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><circle cx="-4" cy="-7.2" r="1.7" fill="#E0AA84"/><circle cx="4" cy="-7.2" r="1.7" fill="#E0AA84"/><ellipse rx="8.2" ry="4.7" cy=".6" fill="${c}"/><path d="M-5.6 3Q0 5.4 5.6 3" fill="none" stroke="#04222f" stroke-width="1.1" stroke-linecap="round" opacity=".22"/><ellipse cy="-4.6" rx="2.7" ry="2" fill="#E0AA84"/><circle cy="-1.1" r="4.2" fill="#4A2F1C"/><path d="M-2.6-3Q0-4.600 2.600-3" fill="none" stroke="#7A5538" stroke-width="1.2" stroke-linecap="round"/></g>`;
+const man=(x,y,c='#E8542B')=>`<g class="mn" transform="translate(${x} ${y})"><g class="mi"><ellipse cx="2.6" cy="3.6" rx="8.6" ry="5.4" fill="#04222f" opacity=".3"/><path d="M-6.4 0Q-8.6-4.6-4.4-7M6.4 0Q8.6-4.6 4.4-7" fill="none" stroke="#10293B" stroke-width="4.6" stroke-linecap="round" opacity=".28"/><path d="M-6.4 0Q-8.4-4.4-4.6-6.6M6.4 0Q8.4-4.4 4.6-6.6" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><circle cx="-4" cy="-7.2" r="1.7" fill="#E0AA84"/><circle cx="4" cy="-7.2" r="1.7" fill="#E0AA84"/><ellipse rx="8.2" ry="4.7" cy=".6" fill="${c}"/><path d="M-5.6 3Q0 5.4 5.6 3" fill="none" stroke="#04222f" stroke-width="1.1" stroke-linecap="round" opacity=".22"/><ellipse cy="-4.6" rx="2.7" ry="2" fill="#E0AA84"/><circle cy="-1.1" r="4.2" fill="#4A2F1C"/><path d="M-2.6-3Q0-4.600 2.600-3" fill="none" stroke="#7A5538" stroke-width="1.2" stroke-linecap="round"/></g></g>`;
 /* a soft edge without blur: a few faint strokes, one inside the other */
 const soft=(d,c,o,w)=>w.map(q=>`<path d="${d}" fill="${q?'none':c}" stroke="${c}" stroke-width="${q}" stroke-linejoin="round" opacity="${o}"/>`).join('');
 const boatShade=soft(hull,'#02303f',.11,[13,8,4,0])+`<g transform="scale(-1 1)">${soft(hull,'#02303f',.11,[13,8,4,0])}</g><rect x="-28" y="-63" width="56" height="117" fill="#02303f" opacity=".3"/>`;
@@ -358,21 +392,6 @@ const DINGHY=`<rect x="-2000" y="-2000" width="4400" height="2290" fill="#CFE9F2
 /* point on our boat -> scene coordinates */
 const onBoat=(b,x,y)=>turn(b.x+x,b.y+y,b.r,b.x,b.y);
 const cleat=(b,k)=>onBoat(b,k==='s'?36:-36,53);
-function moving(s){
-  const b=s.boat;let g=s.under||'';
-  if(!b)return g+(s.scene==='sig'||s.scene==='pic'?lit(s.over||''):s.over||'');
-  if(s.wash)g+=`<g opacity=".5" fill="#EFFFFB">${[-31,31].map(q=>[0,1,2,3,4].map(i=>{const p=onBoat(b,(q+Math.sin(i*2.3+b.y*.2)*5)*(s.k||1),(82+i*9)*(s.k||1));return`<circle cx="${p[0]}" cy="${p[1]}" r="${(5-i*.7)*(s.k||1)}"/>`}).join('')).join('')}</g>`;
-  if(s.mo)g+=moArt(s);
-  if(s.chain){const q=onBoat(b,0,-54*(s.k||1));g+=chainPath(...q,...s.chain);if(s.haul)g+=`<path d="M${s.chain[0]} ${s.chain[1]}L${q[0]} ${q[1]}" stroke="#EAF6F7" stroke-width="3.200" stroke-dasharray="5 3.500"/>`}
-  if(s.al)for(const k of'beaf')if(s.al[k]!=null)g+=lineA(b,k,s.al[k]);
-  for(const k of['s','p']){const l=s.L?.[k];if(l)g+=rope(l.from||cleat(b,k),l.to,l.slack||0)}
-  const z=s.big?1.5:s.k||1;g+=`<g transform="translate(${b.x+13*z} ${b.y+15*z}) rotate(${b.r}) scale(${z})">${boatShade}</g>`;
-  g+=`<g transform="translate(${b.x} ${b.y}) rotate(${b.r})${s.big?' scale(1.5)':s.k?` scale(${s.k})`:''}">${s.noBoom?boatArt(s.tint,s.noBow).split('M0-14V43').join('M0-14V-13'):boatArt(s.tint,s.noBow)}${gearArt(s.gear)}${s.wind==null?'':s.own==='x'?FURL(0,-15,1.1):flag(0,-15,(s.own??s.wind)-b.r,1.1)}${s.fender==='e'?sfendArt(0,1.5):s.fender?`<rect x="${s.fender==='s'?41:-53}" y="-12" width="12" height="34" rx="6" fill="#FBFAF5" stroke="#10293B" stroke-width="2"/><path d="M${s.fender==='s'?41:-53}-4h12M${s.fender==='s'?41:-53} 14h12" stroke="#17678C" stroke-width="4"/>`:''}</g>`;
-  if(s.shore)g+=shoreArt(s);
-  if(s.dinghy)g+=`<g transform="translate(${s.dinghy.x+7} ${s.dinghy.y+8}) rotate(${s.dinghy.r})${s.big?' scale(1.7)':''}">${soft(RIB,'#02303f',.13,[7,3,0])}</g><g transform="translate(${s.dinghy.x} ${s.dinghy.y}) rotate(${s.dinghy.r})${s.big?' scale(1.7)':''}">${dinghyArt}${s.dinghy.line==='zig'?zig(0,0,13):s.dinghy.line==='coil'?coil(0,0,6):''}${s.dinghy.empty?'':dinghyCrew}</g>`;
-  if(s.bang)g+=`<path transform="translate(${s.bang})" d="M0-30L8-11 27-18 17 0 32 12 12 14 8 32-4 17-22 26-16 8-32-2-13-8-16-26-3-13Z" fill="#FFD23C" stroke="#C8301F" stroke-width="4"/>`;
-  return g+(s.over||'');
-}
 const label=(x,y,t,c='#10293B',bg='#FFFDF6',size=17)=>{const w=t.length*size*.56+18;x=Math.max(w/2+4,Math.min(396-w/2,x));return`<rect x="${x-w/2}" y="${y-size*.85}" width="${w}" height="${size*1.7}" rx="${size*.85}" fill="${bg}"/><text x="${x}" y="${y+size*.36}" text-anchor="middle" direction="rtl" font-family="Assistant,Arial,sans-serif" font-weight="800" font-size="${size}" fill="${c}">${t}</text>`};
 const glints=`<g class="glint" fill="#FFF6D8" opacity=".6">${[[40,40],[330,70],[90,120],[300,150],[20,170],[370,20],[-60,90],[460,130],[130,-30],[290,-60],[150,20],[250,90],[60,230],[350,220]].map(([x,y])=>`<path d="M${x-10} ${y}Q${x} ${y-1.7} ${x+10} ${y}Q${x} ${y+1.7} ${x-10} ${y}ZM${x-2} ${y+6}q7-1.300 14 0-7 1.300-14 0Z"/>`).join('')}</g>`;
 /* the wind is read from flags, as at sea: the cloth streams away from where the wind comes from. a = where it comes FROM */
@@ -413,10 +432,10 @@ function skyLight(h){const[c,o]=lightAt(h),low=Math.max(0,Math.min(1,(h-.5)/.35)
   return(o>.01?box4(c,(o*.9).toFixed(3)):'')+(low?`<radialGradient id="gLow" gradientUnits="userSpaceOnUse" cx="-20" cy="60" r="430"><stop stop-color="#FFD27A" stop-opacity=".5"/><stop offset=".5" stop-color="#FF9A4A" stop-opacity=".12"/><stop offset="1" stop-color="#FF9A4A" stop-opacity="0"/></radialGradient>${box4('url(#gLow)',low.toFixed(2))}<g class="glint" stroke="#FFF1C4" stroke-width="3" stroke-linecap="round" opacity="${(low*.55).toFixed(2)}">${[[24,96,30],[70,120,22],[12,142,26],[96,78,18],[52,58,24],[118,134,14],[-30,112,26],[-60,70,30],[36,176,16]].map(([x,y,l])=>`<path d="M${x} ${y}h${l}"/>`).join('')}</g>`:'')}
 /* the water's own colour by the hour, laid right on the water and under all that is drawn in it */
 const seaTurn=(t,h)=>{const o=Math.max(0,Math.min(1,(h-.5)/.03));if(!o||S.spots)return t;t=t.replaceAll('#gWeed','#gWeedE');const i=t.indexOf('/>')+2,c=seaAt(h);return t.slice(0,i)+`<radialGradient id="gWeedE"><stop stop-color="${c[3]}" stop-opacity=".42"/><stop offset="1" stop-color="${c[3]}" stop-opacity="0"/></radialGradient><linearGradient id="gEve" gradientUnits="userSpaceOnUse" x1="-40" y1="20" x2="430" y2="330">${c.map((q,j)=>`<stop offset="${[0,.3,.66,1][j]}" stop-color="${q}"/>`).join('')}</linearGradient>`+box4('url(#gEve)',o.toFixed(2))+t.slice(i)};
-function paint(){const wet=WET[S.scene],full=backdrop(S),m=wet&&NETRX.exec(full),rot=h=>`<g transform="rotate(${S.rot||0} 200 200)">${h}</g>`,rest=['',windArt(S),rot(moving(S)),marks(S),handles(S)];
+function paint(){const wet=WET[S.scene],full=backdrop(S),m=wet&&NETRX.exec(full),rot=h=>`<g transform="rotate(${S.rot||0} 200 200)">${h}</g>`,P=pieces(S),rest=['',windArt(S),rot(gOf(P)),marks(S),handles(S)];
   $('sw').innerHTML=m?rot(seaTurn(full.slice(0,m.index),hourNow())):'';$('sl').innerHTML=m?rot(full.slice(m.index+m[0].length))+skyLight(hourNow()):rot(full);
   const c=$('scau');c.hidden=!m;if(m)c.firstChild.firstChild.style.opacity=m[1];
-  trail=[];svg.innerHTML=rest.map((h,i)=>`<g id="ly${i}">${h}</g>`).join('');windChip();fitSea()}
+  trail=[];svg.innerHTML=rest.map((h,i)=>`<g id="ly${i}">${h}</g>`).join('');drawn={g:$('ly2').firstElementChild,P,rot:S.rot||0};windChip();fitSea()}
 /* the light keeps the scale of the picture under it, whatever the camera does */
 let seaK=0;
 function fitSea(){const box=$('scene'),w=box.clientWidth,h=box.clientHeight,[x,y,a,b]=view||[0,0,400,400];if(!w||!h)return;const k=Math.min(w/a,h/b),px=(x+a/2)%250,py=(y+b/2)%250,d=$('scau').firstChild;
@@ -431,27 +450,107 @@ function leaveWake(){if(still||!WET[S.scene])return;const now=performance.now();
     trail.push({k,t:now,bx:o.x,by:o.y,x:o.x,y:o.y,w,f:0})}
   if(trail.length>1&&!wakeOn){wakeOn=1;requestAnimationFrame(drawWake)}}
 const WAKE=2600;
-function drawWake(){const g=$('ly0'),now=performance.now();trail=trail.filter((t,i)=>now-t.t<WAKE||(i===trail.length-1));let h='';
+let wakeOdd=0;
+function drawWake(){if((wakeOdd^=1)&&!document.hidden&&!$('game').hidden)return requestAnimationFrame(drawWake);const g=$('ly0'),now=performance.now();trail=trail.filter((t,i)=>now-t.t<WAKE||(i===trail.length-1));let h='';
   for(const k of['b','d']){const T=trail.filter(t=>t.k===k);for(let i=2;i<T.length;i++){const a=T[i-1],b=T[i];if(a.f!==b.f||!a.f)continue;const age=(now-a.t)/WAKE;if(age>=1)continue;const L=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/L,ny=(b.x-a.x)/L,q=a.w*(.75+age*.7),q2=b.w*(.75+(now-b.t)/WAKE*.7),o=(1-age)**1.4;
       h+=`<path d="M${(a.x+nx*q).toFixed(1)} ${(a.y+ny*q).toFixed(1)}L${(b.x+nx*q2).toFixed(1)} ${(b.y+ny*q2).toFixed(1)}L${(b.x-nx*q2).toFixed(1)} ${(b.y-ny*q2).toFixed(1)}L${(a.x-nx*q).toFixed(1)} ${(a.y-ny*q).toFixed(1)}Z" fill="#EFFFFB" opacity="${(o*.16).toFixed(3)}"/><path d="M${(a.x+nx*q).toFixed(1)} ${(a.y+ny*q).toFixed(1)}L${(b.x+nx*q2).toFixed(1)} ${(b.y+ny*q2).toFixed(1)}M${(a.x-nx*q).toFixed(1)} ${(a.y-ny*q).toFixed(1)}L${(b.x-nx*q2).toFixed(1)} ${(b.y-ny*q2).toFixed(1)}" stroke="#fff" stroke-width="${(1+a.w*.09*(1-age*.5)).toFixed(1)}" stroke-linecap="round" opacity="${(o*.6).toFixed(3)}"/>`}}
   if(g)g.innerHTML=h?`<g transform="rotate(${S.rot||0} 200 200)">${h}</g>`:'';
   if(h&&!document.hidden&&!$('game').hidden)requestAnimationFrame(drawWake);else{wakeOn=0;if(g)g.innerHTML=''}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)trail=[]});
-function repaint(){$('ly2').innerHTML=layers2(S);leaveWake()}
 /* a slack line sways a little, down the same wind the flags show */
-if(!still)SWAY=(a,b,k,dx,dy,l)=>{if(!WET[S.scene]||S.wind==null)return'';const w=((S.wind||0)+180)*D,m=Math.min(5,1.5+k*.16),f=(p,q)=>{const x=Math.sin(w)*m*p,y=-Math.cos(w)*m*p,x2=Math.sin(w)*m*q,y2=-Math.cos(w)*m*q;return`M${a[0]} ${a[1]}C${(a[0]+dx*.25-dy/l*k+x).toFixed(1)} ${(a[1]+dy*.25+dx/l*k+y).toFixed(1)} ${(a[0]+dx*.7+dy/l*k+x2).toFixed(1)} ${(a[1]+dy*.7-dx/l*k+y2).toFixed(1)} ${b[0]} ${b[1]}`},z=f(0,0);
+SWAY=(a,b,k,dx,dy,l)=>{if(still||moveOn||!WET[S.scene]||S.wind==null)return'';const w=((S.wind||0)+180)*D,m=Math.min(5,1.5+k*.16),f=(p,q)=>{const x=Math.sin(w)*m*p,y=-Math.cos(w)*m*p,x2=Math.sin(w)*m*q,y2=-Math.cos(w)*m*q;return`M${a[0]} ${a[1]}C${(a[0]+dx*.25-dy/l*k+x).toFixed(1)} ${(a[1]+dy*.25+dx/l*k+y).toFixed(1)} ${(a[0]+dx*.7+dy/l*k+x2).toFixed(1)} ${(a[1]+dy*.7-dx/l*k+y2).toFixed(1)} ${b[0]} ${b[1]}`},z=f(0,0);
   return`<animate attributeName="d" dur="3.400s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.35;.7;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="${z};${f(1,.6)};${f(-.2,.7)};${z}"/>`};
 const layers2=s=>`<g transform="rotate(${s.rot||0} 200 200)">${moving(s)}</g>`;
 function touch(){$('ly3').innerHTML=marks(S);$('ly4').innerHTML=handles(S)}
 
 /* ================= motion ================= */
 let run=0;                       /* changes when a round ends, and stops everything older */
-const wait=ms=>{const r=run;return new Promise(ok=>setTimeout(()=>{if(r===run)ok()},ms*.8))};
-function tween(ms,f){const r=run;return new Promise(ok=>{
-  if(still||ms<=0){f(1);repaint();return ok()}
-  const t0=performance.now();
-  ms*=.8;const step=t=>{if(r!==run)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));f(k<.5?2*k*k:1-(2-2*k)**2/2);repaint();k<1?requestAnimationFrame(step):ok()};
+/* ================= feel: only what changed is drawn again, the boat has weight, and nobody has to wait =================
+   the moving picture is a list of parts, [where it is, what it is]. a part that only moved gets a new place and is not built again, so its flag keeps flying */
+const boxT=(s,b)=>`translate(${b.x} ${b.y}) rotate(${b.r})${s.big?' scale(1.5)':s.k?` scale(${s.k})`:''}`;
+const N={x:0,y:0,r:0,on:null};let twang={},ropeWas={};
+function pieces(s0){
+  if(s0===S&&ropeWas.S!==S)ropeWas={S,fresh:1};
+  let s=s0,b=s.boat;const A=[],put=(h,t='')=>A.push([t,h]);put(s.under||'');
+  if(!b){put(s.scene==='sig'||s.scene==='pic'?lit(s.over||''):s.over||'');return A}
+  if(N.on&&N.on.S===s0){b={...b,x:b.x+N.x,y:b.y+N.y,r:b.r+N.r};s={...s0,boat:b}}
+  const T=boxT(s,b),k1=s.k||1,now=performance.now(),taut=(k,sl)=>{const w=ropeWas[k];if(!still&&s0===S){if(sl<.05&&(w===undefined||w>.05)&&!ropeWas.fresh)twang[k]=now;ropeWas[k]=sl}const t=twang[k]?now-twang[k]:1e4;return sl<.05&&t<620?Math.sin(t/31)*.3*Math.exp(-t/190):sl};
+  put(s.wash?`<g opacity=".5" fill="#EFFFFB">${[-31,31].map(q=>[0,1,2,3,4].map(i=>{const p=onBoat(b,(q+Math.sin(i*2.3+b.y*.2)*5)*k1,(82+i*9)*k1);return`<circle cx="${p[0]}" cy="${p[1]}" r="${(5-i*.7)*k1}"/>`}).join('')).join('')}</g>`:'');
+  put(s.mo?moArt(s):'');
+  let c='';if(s.chain){const q=onBoat(b,0,-54*k1);c=chainPath(...q,...s.chain);if(s.haul)c+=`<path d="M${s.chain[0]} ${s.chain[1]}L${q[0]} ${q[1]}" stroke="#EAF6F7" stroke-width="3.200" stroke-dasharray="5 3.500"/>`}put(c);
+  for(const k of'beaf')put(s.al?.[k]!=null?lineA(b,k,taut('a'+k,s.al[k])):'');
+  for(const k of['s','p']){const l=s.L?.[k];if(!l)delete ropeWas[k];put(l?rope(l.from||cleat(b,k),l.to,taut(k,l.slack||0)):'')}
+  if(!s.al)for(const k of'beaf')delete ropeWas['a'+k];
+  const z=s.big?1.5:k1;put(boatShade,`translate(${b.x+13*z} ${b.y+15*z}) rotate(${b.r}) scale(${z})`);
+  put(s.noBoom?boatArt(s.tint,s.noBow).split('M0-14V43').join('M0-14V-13'):boatArt(s.tint,s.noBow),T);
+  put(gearArt(s.gear),T);put(s.party?`<g class="bunt">${BUNT}</g>`:'',T);
+  /* the flag is a part of its own: when the boat turns, only the angle changes */
+  if(s.wind==null)put('');else if(s.own==='x')put(FURL(0,-15,1.1),T);else put(flag(0,0,-90,1.1),`${T} translate(0 -15) rotate(${(s.own??s.wind)-b.r+90})`);
+  const q=Math.min(.22,Math.hypot(N.x,N.y)*.07),fx=s.fender==='s'?47:-47;
+  put(s.fender==='e'?`<g class="popin">${sfendArt(0,1.5)}</g>`:s.fender?`<g class="popin"><rect x="${fx-6}" y="-12" width="12" height="34" rx="6" fill="#FBFAF5" stroke="#10293B" stroke-width="2"/><path d="M${fx-6}-4h12M${fx-6} 14h12" stroke="#17678C" stroke-width="4"/></g>`:'',s.fender&&s.fender!=='e'&&q>.01?`${T} translate(${fx} 5) scale(${(1-q).toFixed(3)} ${(1+q*.6).toFixed(3)}) translate(${-fx} -5)`:T);
+  put(s.shore?shoreArt(s):'');
+  const d=s.dinghy,dz=s.big?' scale(1.7)':'';put(d?soft(RIB,'#02303f',.13,[7,3,0]):'',d?`translate(${d.x+7} ${d.y+8}) rotate(${d.r})${dz}`:'');
+  put(d?dinghyArt+(d.line==='zig'?zig(0,0,13):d.line==='coil'?coil(0,0,6):'')+(d.empty?'':dinghyCrew):'',d?`translate(${d.x} ${d.y}) rotate(${d.r})${dz}`:'');
+  put(s.bang?`<g class="boom"><path d="M0-30L8-11 27-18 17 0 32 12 12 14 8 32-4 17-22 26-16 8-32-2-13-8-16-26-3-13Z" fill="#FFD23C" stroke="#C8301F" stroke-width="4"/></g>`:'',s.bang?`translate(${s.bang})`:'');
+  put(s.over||'');if(s0===S)ropeWas.fresh=0;return A}
+const BUNT=[1,-1].map(g=>`<path d="M${g*4}-58Q${g*46}-30 ${g*42} 58" fill="none" stroke="#10293B" stroke-width="1.200"/>`+[.08,.2,.32,.44,.56,.68,.8,.92].map((t,i)=>{const q=1-t,x=g*(q*q*4+2*q*t*46+t*t*42),y=-(q*q*58)-2*q*t*30+t*t*58,a=Math.atan2(2*q*28+2*t*88,g*(2*q*42-2*t*4))/D;return`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a+(g>0?180:0)).toFixed(0)})" d="M-5 0H5L0 11Z" fill="${['#E23B2E','#FFCF3F','#2F9E9A','#fff'][i%4]}" stroke="#10293B" stroke-width=".8"/>`}).join('')).join('');
+const gOf=P=>P.map(([t,h])=>`<g${t?` transform="${t}"`:''}>${h}</g>`).join('');
+function moving(s){return gOf(pieces(s))}
+let drawn={g:null,P:[]};
+function drawMoving(){const P=pieces(S),l=$('ly2');let g=l&&l.firstElementChild;if(!l)return;
+  if(!g||g!==drawn.g||P.length!==drawn.P.length||g.children.length!==P.length){l.innerHTML=`<g transform="rotate(${S.rot||0} 200 200)">${gOf(P)}</g>`;drawn={g:l.firstElementChild,P,rot:S.rot||0};return}
+  if((S.rot||0)!==drawn.rot){drawn.rot=S.rot||0;g.setAttribute('transform',`rotate(${drawn.rot} 200 200)`)}
+  let e=g.firstElementChild;for(let i=0;i<P.length;i++,e=e.nextElementSibling){const a=P[i],o=drawn.P[i];if(a[0]!==o[0])a[0]?e.setAttribute('transform',a[0]):e.removeAttribute('transform');if(a[1]!==o[1])e.innerHTML=a[1]}
+  drawn.P=P}
+/* a boat that stops rocks a little and settles. the lines and the chain follow, because they are drawn from it */
+let feelT=0,moveOn=0;
+function rock(x,y,r,ms=900){if(still||!S.boat)return;N.on={S,x,y,r,t:performance.now(),ms};if(!feelT)feelT=requestAnimationFrame(feelStep)}
+function feelStep(){feelT=0;const n=N.on,now=performance.now();let more=Object.values(twang).some(t=>now-t<640);
+  if(n){const t=now-n.t;if(t>=n.ms||n.S!==S){N.on=null;N.x=N.y=N.r=0}else{const e=Math.exp(-t/(n.ms*.3))*Math.sin(t/n.ms*4*Math.PI);N.x=n.x*e;N.y=n.y*e;N.r=n.r*e;more=true}}
+  if($('game').hidden)return;drawMoving();if(more&&!feelT)feelT=requestAnimationFrame(feelStep)}
+function repaint(){drawMoving();leaveWake();if(!feelT&&!still&&Object.values(twang).some(t=>performance.now()-t<60))feelT=requestAnimationFrame(feelStep)}
+/* ---- the pace, and a tap that skips ---- */
+const PACES={slow:.95,mid:.62,fast:.4};let rush=0,quiet=0,tweens=0;const waits=new Set(),pace=()=>PACES[SET.p]||PACES.mid;
+const wait=(ms,own)=>{const r=run;return new Promise(ok=>{if(rush&&!own)return setTimeout(()=>{if(r===run)ok()},0);const w={go(){clearTimeout(t);waits.delete(w);if(r===run)ok()}},t=setTimeout(w.go,ms*(own||pace()));if(!own)waits.add(w)})};
+function tween(ms,f){const r=run,me=++tweens;return new Promise(ok=>{
+  if(still||ms<=0||rush){f(1);repaint();return rush?setTimeout(()=>{if(r===run)ok()},0):ok()}
+  const t0=performance.now(),b0=S.boat&&{...S.boat},s0=S;ms*=pace();
+  const step=t=>{if(r!==run)return;const k=rush?1:Math.min(1,Math.max(0,(t-t0)/ms));moveOn=k<1;f(k<.5?2*k*k:1-(2-2*k)**2/2);repaint();if(k<1)return requestAnimationFrame(step);
+    const b=S.boat;if(b&&b0&&s0===S){const x=b.x-b0.x,y=b.y-b0.y,q=b.r-b0.r,d=Math.hypot(x,y),z=S.k||1;if(d>5||Math.abs(q)>3)setTimeout(()=>{if(r===run&&me===tweens&&S===s0)rock(d?x/d*Math.min(2.6,d*.05)*z:0,d?y/d*Math.min(2.6,d*.05)*z:0,Math.sign(q)*Math.min(1.7,Math.abs(q)*.09))},40)}
+    ok()};
   requestAnimationFrame(step)})}
+const skipHint=on=>{const e=$('skip');if(e)e.hidden=!on||still};
+$('scene').insertAdjacentHTML('beforeend','<p id="skip" hidden>נוגעים כדי לדלג</p>');
+function hurry(){if(rush||!locked||lv!=='story'||game||!beats.length||$('game').hidden)return;rush=1;for(const w of[...waits])w.go()}
+/* a second tap that was meant to skip must not press the button that has just come up under it */
+const calmTap=()=>{skipHint(0);if(rush){rush=0;quiet=performance.now()+380}};
+for(const q of['scene','panel'])$(q).addEventListener('pointerdown',hurry);
+document.addEventListener('click',e=>{if(performance.now()<quiet&&e.target.closest('#panel,#scene')){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('touchstart',()=>{},{passive:true});
+/* ---- the panel keeps its height inside a stop, so the picture stays put and the button stays under the thumb ---- */
+let panH=0;
+function steady(){const p=$('panel');if(!p.classList.contains('step1')||$('game').hidden||SET.t==='big')return;p.style.minHeight='';const h=p.offsetHeight||0,max=($('app').clientHeight||0)*.44;panH=Math.min(max,Math.max(panH,h));if(panH)p.style.minHeight=panH+'px'}
+/* ---- a small boat on the progress line ---- */
+let barAt=0;const BARB='<svg viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7Q2 2 8 2H25V12H8Q2 12 1 7Z" fill="#fff" stroke="#0B3547" stroke-width="2" stroke-linejoin="round"/><path d="M10 7H20" stroke="#C8301F" stroke-width="3" stroke-linecap="round"/></svg>';
+function barBoat(){const b=$('panel').querySelector('.bar');if(!b||beats.length<2)return;const k=Math.min(1,(at+(/good/.test($('panel').className)?.95:.45))/beats.length)*100;b.insertAdjacentHTML('beforeend',`<b style="right:${(still||barAt>k?k:barAt).toFixed(1)}%">${BARB}</b>`);const e=b.lastChild;if(!still&&barAt<k){void e.offsetWidth;e.style.right=k.toFixed(1)+'%'}barAt=k}
+/* ---- everyone on deck is glad ---- */
+function glad(long){if(still)return;const c=$('scene').classList;c.remove('cheer','hop');void $('scene').offsetWidth;c.add(long?'cheer':'hop');setTimeout(()=>c.remove(long?'cheer':'hop'),long?2600:800)}
+function party(){if(!S.boat||still&&!WET[S.scene])return;S.party=S.k||S.big?3:5;repaint();glad(1)}
+/* ---- rest: after a minute with no touch the small movements stop, for the battery ---- */
+let restT=0;const awake=()=>{$('app').classList.remove('rest');clearTimeout(restT);restT=setTimeout(()=>$('app').classList.add('rest'),60000)};
+for(const n of['pointerdown','keydown'])document.addEventListener(n,awake,{passive:true});awake();
+if(window.ResizeObserver)new ResizeObserver(()=>{if(!$('game').hidden)fitSea()}).observe($('scene'));
+/* what every panel does, and the first look at a stop */
+function panelDone(html){if(html.includes('class="acts"'))calmTap();steady();barBoat()}
+function stageNew(){rush=moveOn=0;panH=0;barAt=0;ropeWas={};twang={};$('panel').style.minHeight='';skipHint(0)}
+function dive(){if(still)return;$('scene').classList.add('dive');$('panel').animate?.([{transform:'translateY(46px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1)'})}
+function picked(id,ok,b){const p=$('panel').querySelector(`[data-id="${typeof id==='number'?'o'+id:id}"]`);if(p&&(b.opts||b.cue))p.classList.add('picked',ok?'yes':'no');rush=0;if(b.act)skipHint(1)}
+/* life on the map: two gulls, a boat far away, a fish that jumps */
+const GULL='<svg viewBox="0 0 34 16"><path d="M1 5Q9-2 17 9Q25-2 33 5Q25 3 17 13Q9 3 1 5Z" fill="#fff" stroke="#0B354766" stroke-width="1"/></svg>';
+const mapLife=(M,W)=>{const at=(q,dx=0)=>{const p=sailAt(M,M.mile.full*q);return`left:${Math.max(6,Math.min(W-52,p[0]+dx)).toFixed(0)}px;top:${p[1].toFixed(0)}px`};
+  return still?'':`<div class="gull" style="margin-top:${(M.H*.2).toFixed(0)}px;animation-delay:-6s">${GULL}</div><div class="gull" style="margin-top:${(M.H*.24).toFixed(0)}px;animation-delay:-7.200s;scale:.75">${GULL}</div><div class="gull" style="margin-top:${(M.H*.66).toFixed(0)}px;animation-delay:-14s">${GULL}</div>`
+  +[.18,.47,.8].map((q,i)=>`<div class="fish" style="${at(q,i%2?-60:44)}"><svg viewBox="0 0 46 30"><path style="animation-delay:-${i*3.100+1}s" d="M8 20Q18 6 33 13L41 7Q39 15 42 21L33 17Q20 25 8 20Z" fill="#CFE6EE" stroke="#0B354799" stroke-width="1.200"/></svg></div>`).join('')};
+for(const l of document.querySelectorAll('link[media=print]'))l.media='all';
 /* swing the boat around a fixed point (positive = clockwise) */
 const swing=(base,px,py,deg)=>{const[x,y]=turn(base.x,base.y,deg,px,py);return{x,y,r:base.r+deg}};
 /* wind on the right pushes the stern left: clockwise around the anchor */
@@ -556,7 +655,7 @@ const swimmer=(x,y,c='#E8542B')=>`<g transform="translate(${x} ${y})"><circle r=
 const TROUBLE=[
  ()=>({q:'חבל צף מאחורי הסירה.',s:{scene:'bay',boat:{...HOME},chain:ANCHOR,over:rope([166,238],[186,300],1)},
    o:['צועקים: ״חבל במים מאחור!״','מחכים לראות אם הוא ישקע','מבקשים: ״קצת אחורה!״'],w:'הסקיפר עובר לניוטרל מיד, ואתם מושכים את החבל פנימה. חבל במדחף עוצר את המנוע.',en:'neutral'}),
- ()=>({q:'העץ והבית בחוף היו בקו אחד. עכשיו לא.',s:{scene:'crowd',spots:[],empty:true,boat:{...HOME,x:170,r:4},chain:[196,28],over:`<path d="M170 240L214 400" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/><path d="M196 336h32v26h-32z" fill="#FBFAF5" stroke="#10293B" stroke-width="2"/><path d="M190 338l22-18 22 18z" fill="#C8301F"/>`+tree(268,374,18)},
+ ()=>({q:'הבית בחוף היה בדיוק מאחורי האבן. עכשיו לא.',s:{scene:'bay',boat:{...SLIP},chain:[248,37],over:sight(SLIP,1),view:[8,53,384,384]},
    o:['צועקים: ״אנחנו זזים!״','מותחים את החבל מאחור','זה בטח רק הגלים'],w:'העוגן נגרר. מרימים אותו ומתחילים שוב. זה רגיל וקורה לכולם.',en:'drift'}),
  ()=>{const a=randWind(),l=other(windward(a));return{q:'הרוח מזיזה אותנו. מה צועקים?',s:{scene:'crowd',wind:a,boat:swing(HOME,...ANCHOR,windward(a)==='s'?13:-13),chain:ANCHOR},
    o:[`״נסחפים ${l==='s'?'ימינה':'שמאלה'}!״`,`״נסחפים ${l==='s'?'שמאלה':'ימינה'}!״`,'לא צועקים, הסקיפר רואה הכול'],w:`הרוח ${from(a)}, ולכן נסחפים ל${SIDE[l]}. הסקיפר לא רואה את הפינות מאחור. אתם העיניים שלו.`,en:'drift'}},
@@ -1231,7 +1330,21 @@ const loopPic=(shut,mx)=>big('#F4F0E4')+'<path d="M-2000 70H2400M-2000 136H2400M
 const shoes=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g fill="#02303f" opacity=".22" transform="translate(4 5)"><rect x="-24" y="-30" width="20" height="56" rx="10"/><rect x="4" y="-30" width="20" height="56" rx="10"/></g><g fill="#17678C"><rect x="-24" y="-30" width="20" height="56" rx="10"/><rect x="4" y="-30" width="20" height="56" rx="10"/></g><path d="M-20-6H-8M-20 2H-8M8-6H20M8 2H20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
 const cup=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-14-22H14L11 18Q0 24 -11 18Z" fill="#D8362B"/><path d="M14-12Q30-10 24 4T12 8" fill="none" stroke="#D8362B" stroke-width="6"/><ellipse cy="-22" rx="14" ry="4" fill="#5B3A22"/></g>`;
 const HOUSE=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-15 2H21V26H-9Z" fill="#3b2c14" opacity=".25"/><rect x="-14" y="-4" width="28" height="24" fill="#fff" stroke="#10293B" stroke-width="2"/><path d="M-19-3L0-20 19-3Z" fill="#D8362B"/></g>`;
-const sight=(b,k=1)=>{const y0=b.y+70;return`<path d="M${b.x} ${y0}L200 316" stroke="#fff" stroke-width="3" stroke-dasharray="7 7"/><path d="M200 316L${200+(200-b.x)*.9} 420" stroke="#fff" stroke-width="3" stroke-dasharray="7 7" opacity=".8"/>`+stone(200,318,13)+HOUSE(200,392)};
+/* the line on the shore: a stone, and a house right behind it. on the line it is white and whole. when the boat moves, the house comes out from behind the stone.
+   the small round picture is what the crew sees from the deck: there the house is on the side the boat went to */
+const SY=312,HY=378,FARH='<g><path d="M-23-1H23V30H-23Z" fill="#FFFDF6" stroke="#10293B" stroke-width="2.600"/><path d="M-30 1L0-25 30 1Z" fill="#D8362B" stroke="#10293B" stroke-width="2.600" stroke-linejoin="round"/><rect x="-17" y="7" width="10" height="10" fill="#FFCF3F" stroke="#10293B" stroke-width="1.800"/><rect x="7" y="7" width="10" height="10" fill="#FFCF3F" stroke="#10293B" stroke-width="1.800"/></g>';
+const sideOff=b=>(200-b.x)*(HY-SY)/(SY-b.y-58);
+const deckEye=(b,x=78,y=124,r=64)=>{const o=Math.max(-37,Math.min(37,sideOff(b)*1.05)),off=Math.abs(o)>9,c=off?'#FF6A4D':'#7BE495';
+  return`<g transform="translate(${x} ${y})"><circle r="${r+7}" fill="#02303f" opacity=".35" cx="4" cy="6"/><clipPath id="eyeC"><circle r="${r}"/></clipPath><g clip-path="url(#eyeC)"><rect x="-70" y="-70" width="140" height="140" fill="#BFE6EE"/><path d="M-70-4Q-40-34-8-14T70-18V30H-70Z" fill="#8FBFA0"/><rect x="-70" y="16" width="140" height="22" fill="#EED9A2"/><rect x="-70" y="36" width="140" height="40" fill="#2C93A0"/><path d="M-60 48h22M-10 55h26M28 46h20" stroke="#DFF6F5" stroke-width="2.400" stroke-linecap="round"/><g transform="translate(${o.toFixed(1)} -8) scale(.86)">${FARH}</g>${S.veil?'<rect x="-70" y="-70" width="140" height="140" fill="#04121f" opacity=".45"/>':''}${stone(0,27,16)}<path d="M0-58V${off?4:-37}" stroke="#10293B" stroke-width="7" stroke-linecap="round"/><path d="M0-58V${off?4:-37}" stroke="${c}" stroke-width="4" stroke-linecap="round"/></g><circle r="${r}" fill="none" stroke="#10293B" stroke-width="9"/><circle r="${r}" fill="none" stroke="${c}" stroke-width="5"/></g>${label(x,y+r+22,'מבט מהסיפון','#10293B','#FFFDF6',16)}`};
+const sight=(b,eye)=>{const y0=b.y+58,hx=200+sideOff(b),off=Math.abs(hx-200)>8,Y=off?420:HY-34,X=200+(200-b.x)*(Y-SY)/(SY-y0),d=`M${b.x} ${y0}L${X.toFixed(1)} ${Y}`;
+  return`<path d="${d}" stroke="#10293B" stroke-width="10" stroke-linecap="round" opacity=".6"/><path d="${d}" stroke="${off?'#FF6A4D':'#fff'}" stroke-width="5.500" stroke-linecap="round"/><circle cx="200" cy="${HY-4}" r="37" fill="#fff" opacity=".32"/><g transform="translate(200 ${HY}) scale(1.550)">${HOUSE(0,0)}</g><circle cx="200" cy="${SY}" r="25" fill="#fff" opacity=".4"/>${stone(200,SY,19)}${label(258,SY,'אבן','#fff','#10293B',18)}${label(268,HY,'בית','#fff','#10293B',18)}${eye?deckEye(b):''}`};
+/* the anchor slips: slowly, one way only, and the house comes out. it ends off the line, as the words under it say */
+const ONLINE={x:200,y:185,r:0},SLIP={x:252,y:196,r:3};
+const lineAt=k=>{S.boat={x:200+52*k,y:185+11*k,r:3*k};S.chain=[200+48*k,28+9*k];S.over=(S.veil||'')+sight(S.boat,1)};
+const lineScene=(k,o={})=>{sc({scene:'bay',boat:{...HOME},chain:ANCHOR,...o});lineAt(k);repaint();cam(200,245,384)};
+async function lineSlip(){S.marks=[];touch();if(S.boat.x>210)await tween(1100,k=>lineAt(1-k));S.marks=[say(292,150,'לא זזנו',GN,20)];touch();await wait(1300);S.marks=[];touch();await tween(4200,lineAt);S.marks=[say(306,128,'זזנו!',RD,24)];touch();await wait(700)}
+/* swinging around the anchor is not slipping: there and back, and the house comes back behind the stone */
+function lineSway(){lineScene(0);const s=S;let t=0;if(!still)loop(dt=>{if(S!==s)return false;t+=dt;s.boat=swing(HOME,...ANCHOR,-9*Math.sin(t*1.150));s.over=sight(s.boat,1);repaint()})}
 /* ================= nine more stops ================= */
 const GN='#177A46', RD='#C8301F';
 const moAll=m=>({s:{...m},p:{...m}}), sternTied=()=>({s:{to:ROCK.quay.s},p:{to:ROCK.quay.p}});
@@ -1269,7 +1382,7 @@ const MORE=[
   {pre:()=>{S.marks=[];S.bang=0;S.dinghy={x:200,y:334,r:180,empty:1};repaint();touch()},t:'הולכים לאכול. מה עם הדינגי?',opts:['מושכים אותו גבוה על החוף וקושרים','משאירים על החול, חוזרים עוד מעט'],act:async i=>{const d=S.dinghy;if(!i){await tween(800,k=>{S.dinghy={...d,y:334+30*k}});S.under='';S.over=stone(236,372,11)+thin('M200 352L232 370');repaint();return wait(500)}await tween(1700,k=>{S.dinghy={...d,x:200+g*50*k,y:334-70*k,r:180+g*50*k}});S.marks=[say(X(50),226,'ביי!',RD)];touch();await wait(500)},y:'הוא יחכה לכם שם בלילה.',n:'גל אחד קצת יותר גבוה, והוא הפליג בלעדיכם.',why:'גם בים שקט מגיעים גלים מסירות שעוברות. חבל קצר לעץ או לאבן, וזהו.',tw:'beach'},
  ]}},
  {id:'night',tp:'bay',n:'לילה בעוגן',k:'אור לבן למעלה, דינגי צמוד, ומי שמרגיש משהו מעיר.',make:c=>{const g=c.g;return[
-  {pre:async()=>{sc({scene:'bay',boat:{...HOME},chain:ANCHOR,over:sight(HOME)});cam(200,240,380);await wait(400)},t:'לפני הלילה בחרנו אבן ובית בקו אחד. למה?',opts:['אם הקו נשבר, אנחנו זזים','כדי למצוא את המסעדה'],act:async i=>{if(i)return;const b={...HOME};await tween(1300,k=>{S.boat={x:200+g*56*k,y:185+18*k,r:0};S.chain=[200+g*50*k,40+6*k];S.over=sight(S.boat)});S.marks=[say(200,130,'הקו נשבר!',RD)];touch();await wait(600);S.marks=[];await tween(700,k=>{S.boat={x:200+g*56*(1-k),y:203-18*k,r:0};S.chain=[200+g*50*(1-k),46-18*k];S.over=sight(S.boat)});S.boat=b;S.chain=ANCHOR;S.over=sight(b);repaint();touch()},y:'שני דברים בקו אחד מגלים כל תזוזה.',n:'גם, אבל יש סיבה טובה יותר.',why:'מהסיפון קשה להרגיש שהעוגן נגרר. בודקים את הקו עוד פעם אחרי עשר דקות.',tw:'drag'},
+  {pre:async()=>{lineScene(0);await wait(400)},t:'לפני הלילה בחרנו אבן בחוף ובית בדיוק מאחוריה. למה?',opts:['כדי לדעת אם הסירה זזה','כדי למצוא את המסעדה'],act:async i=>{if(i)return;await lineSlip();await wait(500);S.marks=[];touch();await tween(900,k=>lineAt(1-k))},y:'אם הבית יוצא הצידה מאחורי האבן, זזנו.',n:'גם, אבל יש סיבה טובה יותר.',why:'קשה להרגיש שהעוגן נגרר על הקרקעית, ולכן בודקים בעיניים. הבית עדיין מאחורי האבן? מסתכלים שוב אחרי עשר דקות.',tw:'drag'},
   {pre:async()=>{sc({scene:'open',big:1,boat:{x:200,y:250,r:0},chain:[200,-60]});cam(200,150,300);await wait(300)},t:'נשארים כאן ללילה. מחברים שפם.',go:'חבל מכל חרטום',act:async()=>{await tween(700,k=>{S.over=thin(`M154 152Q170 ${130-20*k} ${154+46*k} ${152-80*k}`,3.4)});await tween(700,k=>{S.over=thin('M154 152L200 72',3.4)+thin(`M246 152L${246-46*k} ${152-80*k}`,3.4)});S.marks=[say(200,44,'שפם')];touch();await wait(900)},en:'bridle',why:'שני החבלים מורידים את המשיכה מהכננת, והסירה עומדת ישר ושקטה יותר. ידיים ליד השרשרת רק כשהסקיפר אומר.'},
   {pre:async()=>{sc({scene:'pic',pic:sidePic,over:sails(0,0)+DARK(0,0)});cam(200,170,400);await wait(300)},t:'עומדים בעוגן, וחושך. איפה מדליקים אור?',tap:{top:[214,42,'ראש התורן'],bow:[324,222,'החרטומים']},ok:'top',act:async(id,ok)=>{S.over=sails(0,0)+DARK(ok,!ok);repaint();await wait(800)},y:'אור לבן אחד, למעלה. רואים אותו מכל צד.',n:'אדום וירוק אומרים: אנחנו נוסעים. בעוגן עומדים.',en:'alight',why:'לבן למעלה אומר לכולם: סירה עומדת, תעקפו. ככה גם אתם מזהים סירות בלילה.',tw:'lights'},
   {pre:async()=>{sc({scene:'bay',boat:{...HOME},chain:ANCHOR,dinghy:{x:200,y:290,r:0,empty:1},under:thin('M200 246L200 272',1.6)});cam(200,210,330);await wait(300)},t:'הולכים לישון. מה עם הדינגי?',opts:['מרימים אותו, או קושרים קצר','משאירים על חבל ארוך'],act:async i=>{if(!i){S.under='';await tween(900,k=>{S.dinghy={x:200,y:290-42*k,r:90*k,empty:1}});return}await tween(1500,k=>{const y=290+20*Math.sin(k*3),x=200+g*66*k;S.dinghy={x,y:y-50*k*k,r:-g*80*k,empty:1};S.under=thin(`M200 246Q${x} ${y+20} ${x} ${y-50*k*k}`,1.6)});S.bang=[200+g*56,244];repaint();await wait(300)},y:'שקט בלילה, והוא יהיה שם גם בבוקר.',n:'כל הלילה: בום. בום. בום.',en:'dink',why:'דינגי חופשי מתנגש בסירה, והחבל שלו מגיע למדחפים. בבוקר הוא הדבר הראשון שבודקים.'},
@@ -1377,7 +1490,7 @@ const surprise=(c,pl)=>{const lee=c.l==='s'?'ימינה':'שמאלה',up=c.w==='
 const cheer=t=>async()=>{S.marks=[say(200,S.boat.y+(S.scene==='along'?0:-100),t,GN)];touch();await wait(700)};
 const lastQ=pl=>pl==='bay'||pl==='crowd'?pick([
   {nm:'הסיום',to:'swim',t:'קשורים, וחם. מתי קופצים?',opts:['כשהמנועים כבויים, והסקיפר אומר ״אפשר״','עכשיו, הסירה כבר עומדת'],y:'ועם סולם למטה.',n:'הסירה עומדת, והמדחפים עוד מסתובבים.',en:'stern',why:'ליד הסולם נמצאים המדחפים. להנאה מכבים לגמרי ומחכים למילה.'},
-  {nm:'הסיום',to:'night',t:'קשורים. איך נדע אם העוגן נגרר?',opts:['בוחרים אבן ובית בקו אחד','נרגיש את זה'],y:'אם הקו נשבר, זזנו.',n:'מהסיפון כמעט לא מרגישים תזוזה איטית.',why:'שני דברים בחוף, אחד מאחורי השני. בודקים שוב אחרי עשר דקות.'}]):pick([
+  {nm:'הסיום',to:'night',t:'קשורים. איך נדע אם העוגן נגרר?',opts:['בודקים שהבית נשאר בדיוק מאחורי האבן','נרגיש את זה'],act:async i=>{if(i)return;S.marks=[];touch();S.over=(S.over||'')+sight(S.boat);repaint();await cam(200,245,384,600);await wait(900)},y:'אם הבית כבר לא מאחורי האבן, זזנו.',n:'מהסיפון כמעט לא מרגישים תזוזה איטית.',why:'בוחרים אבן בחוף ובית בדיוק מאחוריה. בודקים שוב אחרי עשר דקות.'}]):pick([
   {nm:'הסיום',to:'knot',t:'הסקיפר שואל אם אפשר לכבות את המנוע.',opts:['בודקים כל חבל ואומרים ״קשור!״','״כן, נראה בסדר״'],y:'כל חבל נבדק, ורק אז שקט.',n:'״נראה״ זה לא ״קשור״.',en:'fast',why:'המנוע הוא מה שמחזיק אותנו, עד שכל החבלים קשורים.'},
   {nm:'הסיום',to:'marina',t:'שכן נחמד על הרציף מציע לכם כוס יין. יורדים?',opts:['אחרי שהסקיפר אומר שסיימנו','כן, כבר קשורים'],y:'היין לא בורח.',n:'רגע, המנוע עוד עובד, והסקיפר עוד צריך אתכם.',why:'עד שהסקיפר אומר ״סיימנו״ כל אחד נשאר בעמדה שלו.'}]);
 const fin=q=>({pre:no,act:()=>wait(400),...q});
@@ -1874,6 +1987,7 @@ const WORDS={
 /* ================= more similar questions: for the new stops, and more for the old ones ================= */
 const deckP=()=>{sc({scene:'open',big:1,boat:{x:200,y:200,r:0},under:wake});cam(200,190,400)}, dockP=()=>{sc({scene:'quay',boat:{...QUAY},chain:[200,-60],gear:{fs:1,fp:1},L:{s:{to:ROCK.quay.s},p:{to:ROCK.quay.p}}});cam(200,200,340)};
 const cleatP=()=>{sc({scene:'pic',pic:cleatPic(1)});cam(200,200,420)}, dinP=()=>{sc({scene:'open',over:DINB()+manB(200,262,'#E8542B')+manB(200,150,'#F7C948')});cam(200,200,400)}, beachP=()=>{sc({scene:'bay',boat:{...HOME},chain:ANCHOR,L:tied(),dinghy:{x:200,y:334,r:180,empty:1}});cam(200,250,300)};
+const nightLine=()=>lineScene(1,{veil:'<rect x="-2000" y="-2000" width="4400" height="4400" fill="#04121f" opacity=".55"/>'});
 const nightP=()=>{sc({scene:'pic',pic:sidePic,over:sails(0,0)+DARK(1,0)});cam(200,170,400)}, sailP=()=>{sc({scene:'pic',pic:sidePic,over:sails(1,1)});cam(200,170,400)}, winchP=()=>{sc({scene:'pic',pic:winch(40)});cam(200,200,420)}, showerP=()=>{sc({scene:'pic',pic:showerPic,over:tank(.5,0)});cam(200,200,420)}, headsP=()=>{sc({scene:'pic',pic:HEADS});cam(200,220,420)}, cabinP=()=>{sc({scene:'pic',pic:cabin(0),over:cup(150,166)});cam(200,200,420)}, radioP=()=>{sc({scene:'pic',pic:RADIO});cam(200,200,420)}, moorP=()=>moScene({wind:0}), loopP=()=>{sc({scene:'pic',pic:loopPic(0)});cam(200,200,420)};
 const Q=(t,a,b,y,n,why)=>({t,opts:[a,b],y,n,why});
 const add=(k,...q)=>{WORDS[k].push(...q)};
@@ -1902,7 +2016,7 @@ Object.assign(WORDS,{
    Q('המנוע לא נדלק. מה בודקים קודם?','אם חוט הביטחון מחובר','אם יש מישהו חזק יותר שימשוך','נכון. בלי החוט הוא לא נדלק.','גם החזק ביותר לא יתניע מנוע נעול.','זו הסיבה הכי נפוצה וגם הכי קלה.')],
  beach:[beachP,Q('יוצאים לחוף עם הדינגי. מה לוקחים?','משוטים ופנס אם חוזרים בחושך','כלום, חוזרים עוד מעט','נכון. מנוע קטן נכבה דווקא בדרך חזרה.','והמנוע לא נדלק, והרוח מהחוף.','גם טלפון בשקית אטומה. ואומרים למי שנשאר בסירה מתי חוזרים.'),
    Q('יש גלים קטנים בחוף. איך יורדים מהדינגי?','מהצד שפונה לים','מהצד שפונה לחוף','נכון. שהגל לא ידחוף אותו עליכם.','הגל הבא דוחף את הדינגי על הרגליים.','דינגי עם מנוע הוא כבד. לא עומדים בינו לבין החוף.')],
- drag:[()=>{sc({scene:'bay',boat:{...HOME},chain:ANCHOR,over:sight(HOME)});cam(200,240,380)},Q('הסירה זזה מצד לצד סביב העוגן. נגררים?','לא בהכרח. בודקים את הקו כמה דקות','כן, מיד מרימים עוגן','נכון. סירה על עוגן תמיד קצת נעה.','היא רק מסתובבת סביב העוגן, וזה רגיל.','נדנוד הלוך וחזור זה רגיל. תזוזה לכיוון אחד בלבד זה עוגן שנגרר.'),
+ drag:[lineSway,Q('הסירה זזה מצד לצד סביב העוגן. נגררים?','לא בהכרח. מסתכלים כמה דקות על האבן והבית','כן, מיד מרימים עוגן','נכון. סירה על עוגן תמיד קצת נעה.','הבית יוצא הצידה וחוזר אל מאחורי האבן. זה רגיל.','נדנוד הלוך וחזור זה רגיל. תזוזה לכיוון אחד בלבד זה עוגן שנגרר.'),
    Q('סירה אחרת מתקרבת אלינו לאט, ואין עליה אף אחד.','קוראים לסקיפר ומכינים פנדרים','מחכים שהיא תעבור','נכון. העוגן שלה כנראה נגרר.','היא לא עוברת. היא מגיעה.','צופרים, מאירים, ומכינים פנדרים בצד שאליו היא באה.')],
  lights:[nightP,Q('בלילה רואים אור אדום מתקרב. מה זה אומר?','סירה בתנועה, רואים את צד שמאל שלה','סירה שעומדת בעוגן','נכון. אדום הוא שמאל, גם אצלה.','מי שעומד בעוגן מדליק אור לבן. אדום זה מישהו שנוסע.','אדום וירוק אומרים שהסירה נוסעת. אומרים לסקיפר איזה צבע ובאיזו שעה.'),
    Q('הולכים בלילה על הסיפון. עם איזה פנס?','אדום, או חלש מאוד','הכי חזק שיש','נכון. העיניים נשארות רגילות לחושך.','ועכשיו הסקיפר לא רואה כלום לכמה דקות.','אור לבן חזק מסנוור את כולם. לא מאירים לכיוון ההגה.')],
@@ -2016,7 +2130,7 @@ try{const v=JSON.parse(localStorage.getItem('first-line')||'{}');stars=v.stars||
 const save=()=>{try{localStorage.setItem('first-line',JSON.stringify({stars,best,seen,drills,trip,know,visits}))}catch{}};
 let lv=-1,rounds=[],at=0,miss=[],streak=0,step=0,locked=true;
 const starText=n=>`<b>${'★'.repeat(n)}</b>${'★'.repeat(3-n)}`;
-const panel=(html,cls='',tall)=>{const p=$('panel');p.className=cls+(tall?' tall':'');p.innerHTML=/good|bad/.test(cls)?html:capify(html);hailed()};
+const panel=(html,cls='',tall)=>{const p=$('panel');p.className=cls+(tall?' tall':'');p.innerHTML=/good|bad/.test(cls)?html:capify(html);hailed();panelDone(html)};
 const btn=(id,t,c='')=>`<button class="btn ${c}" data-id="${id}">${t}</button>`;
 
 const head=(a,b,s)=>{$('h1').className=s||'';$('h1').textContent=a;$('sub').innerHTML=b};
@@ -2039,7 +2153,7 @@ function openTopic(id){
 }
 const back=()=>lv==='story'||lv==='drill'||lv===-1||!topic?home():openTopic(topic);
 const follow=p=>typeof p==='string'?openWhy(p.slice(4)):open(p);
-function stage(name){run++;game=null;tk=null;delete $('app').dataset.lv;$('badge')?.remove();$('map').hidden=true;$('home').hidden=true;cam();$('wchip').hidden=true;$('game').hidden=false;$('clock').hidden=true;$('score').hidden=true;$('scene').className='';$('dots').innerHTML='';$('name').textContent=name}
+function stage(name){run++;stageNew();game=null;tk=null;delete $('app').dataset.lv;$('badge')?.remove();$('map').hidden=true;$('home').hidden=true;cam();$('wchip').hidden=true;$('game').hidden=false;$('clock').hidden=true;$('score').hidden=true;$('scene').className='';$('dots').innerHTML='';$('name').textContent=name}
 /* ================= the trip: one stop, one step at a time ================= */
 let view=[0,0,400,400];
 const setView=v=>{view=v;for(const q of[svg,$('sw'),$('sl')])q.setAttribute('viewBox',v.map(n=>+n.toFixed(1)).join(' '));fitSea()};
@@ -2102,7 +2216,7 @@ const nextLv=id=>{const d=doneLv(id);return level<3&&d>=level?level+1:0};
 /* the end of a stop */
 function arrive(){
   if(stop.full)return fullEnd();
-  run++;trip[stop.id]=1;keepWind();visits[stop.id]=(visits[stop.id]||0)+1;S.handles=[];touch();tk=null;$('clock').hidden=true;
+  run++;trip[stop.id]=1;keepWind();visits[stop.id]=(visits[stop.id]||0)+1;S.handles=[];touch();party();tk=null;$('clock').hidden=true;
   const id=stop.id,first=level===1;bank(id,level,sum,()=>{const nx=nextFrom(stop),up=nextLv(id),st=starsOf(),g=STOPS.find(s=>s.play&&!trip[s.id]&&AFTER[s.id]===id),B=[...(first&&g?[btn('play-'+g.id,`${BOLT}<span>משחקון: ${g.n}</span>`,'line gmb')]:[]),...(poolOf(id).length?[btn('pr-'+id,'שאלות לתרגול','line')]:[]),...(up&&!first?[btn('lv-'+up,'עוד סיבוב','line')]:[])].slice(0,2);
     panel(`<p class="line">${stop.k}</p>${first?'':`<p class="stars" aria-label="${st} כוכבים מתוך 3">${starText(st)}</p>`}${rankBar()}<div class="acts">${btn('onward',nx?`הבאה: ${nx.n}`:'חזרה למפה','sun')}${B.length>1?`<div class="two">${B.join('')}</div>`:B.join('')}</div>`,'step1 good');
     if(!still)confetti()})}
@@ -2152,7 +2266,7 @@ const HARD={
   H3('על הכננת, חבל אחד עלה על השני ונתקע.','עוצרים וקוראים לסקיפר','מסובבים מהר יותר','מכניסים אצבע ומשחררים','נכון. קודם מורידים את המתח.','ככה הוא רק ננעל חזק יותר, והאצבע איתו.','חבל על כננת מחזיק מאות קילו. ידיים רחוק, עד שאין מתח.',winchP)],
  deck:[H3('צריך להגיע לחרטום, ושתי הידיים מלאות.','מניחים משהו. יד אחת לסירה','הולכים לאט, עם שתיהן','רצים בין שני גלים','נכון. או מעבירים מיד ליד.','גל אחד, ואין במה להיאחז.','תמיד יד אחת לסירה, ויד אחת לעבודה.',deckP),
   H3('חושך, פתח פתוח, וחבל על הסיפון.','מאירים, סוגרים, ומסדרים','עוברים מעל בזהירות','הולכים מסביב, על הגג','נכון. גם מי שאחריכם יעבור שם.','אתם עברתם. מי שאחריכם לא ראה.','מה שאפשר למעוד עליו מסדרים מיד, ולא רק עוקפים.',atNight)],
- night:[H3('שלוש בלילה, והאבן והבית כבר לא בקו אחד.','מעירים את הסקיפר מיד','בודקים שוב בבוקר','נותנים עוד שרשרת לבד','נכון. אולי זזנו, ואולי לא. הוא יבדוק.','אם העוגן נגרר, הסלעים קרובים יותר בכל דקה.','אף סקיפר לא כועס על זה שהעירו אותו לשווא.',nightP),
+ night:[H3('שלוש בלילה, והבית שבחרנו כבר לא מאחורי האבן.','מעירים את הסקיפר מיד','בודקים שוב בבוקר','נותנים עוד שרשרת לבד','נכון. אולי זזנו, ואולי לא. הוא יבדוק.','אם העוגן נגרר, הסלעים קרובים יותר בכל דקה.','אף סקיפר לא כועס על זה שהעירו אותו לשווא.',nightLine),
   H3('רואים אדום וירוק ביחד, ישר מולכם.','סירה באה ישר אלינו','סירה מתרחקת מאיתנו','סירה שעומדת בעוגן','נכון. אומרים לסקיפר מיד.','מאחור רואים לבן. ומי שעומד מדליק לבן למעלה.','אדום בצד שמאל שלה, ירוק בצד ימין שלה. רואים את שניהם רק מהחרטום.',()=>{atNight();S.over+='<circle cx="190" cy="52" r="7" fill="#35e07a"/><circle cx="190" cy="52" r="16" fill="#35e07a" opacity=".3"/><circle cx="212" cy="52" r="7" fill="#ff3b2b"/><circle cx="212" cy="52" r="16" fill="#ff3b2b" opacity=".3"/>';repaint()})],
  life:[H3('המים במכל ירדו לרבע, ויש עוד יום שלם.','אומרים לכולם ומקצרים מקלחות','ממלאים מים מהים','לא אומרים, כדי שלא יילחצו','נכון. ככה מספיק לכולם.','מים מלוחים הורסים את המכל, ושתיקה גומרת אותו.','מים מתוקים הם הדבר הראשון שנגמר. מי שמסתבן בברז סגור חוסך חצי.',showerP),
   H3('יש לכם בחילה, והתור שלכם לבשל.','מחליפים תור ועולים לאוויר','יורדים מהר ומסיימים','שוכבים קצת בתא','נכון. מישהו אחר ישמח להחליף.','למטה, בלי לראות אופק, זה רק מחמיר.','אוויר, אופק ומים. ומי שמרגיש ראשון אומר ראשון.',()=>{sc({scene:'open',big:1,boat:{x:200,y:200,r:0},under:wake});cam(200,190,400)})],
@@ -2227,7 +2341,8 @@ const LESSON={
   [()=>LP(loopPic(0,0)),'לא עומדים בתוך לולאה של חבל.','כשהחבל נמתח הלולאה נסגרת בבת אחת, והרגל בתוכה.']]],
  night:[0,[
   [nightP,'כשעומדים בעוגן בלילה, מדליקים אור לבן בראש התורן.','האור אומר לסירות אחרות: כאן מישהו עומד.'],
-  [()=>LB({over:sight(HOME)},[200,240,380]),'בוחרים אבן ובית שעומדים בקו אחד. אם הקו נשבר, זזנו.','זאת הדרך הכי פשוטה לראות שהעוגן מחזיק.']]],
+  [()=>lineScene(0),'בוחרים אבן בחוף ובית בדיוק מאחוריה.','מהסיפון רואים אותם אחד מאחורי השני. לפי הקו הזה נדע בלילה אם הסירה זזה.'],
+  [()=>lineScene(0),'הבית כבר לא מאחורי האבן? זזנו.','הבית והאבן לא זזים. אם הבית יוצא הצידה, הסירה היא שזזה: העוגן לא מחזיק, ונגרר על הקרקעית.',()=>lineSlip()]]],
  life:[0,[
   [()=>LP(showerPic,{over:tank(.6,0)}),'המים במכל נגמרים מהר. מסבנים בברז סגור.','המכל אחד לכולם. ברז פתוח שוטף החוצה הרבה מים בכל דקה.'],
   [()=>LP(HEADS),'נייר לא נכנס לאסלה. הוא הולך לפח הקטן.','הצינור של האסלה דק מאוד, ונסתם בקלות.'],
@@ -2236,7 +2351,7 @@ const LESSON={
 /* the cards, put into a stop. after them the scene is back where it was */
 function withLesson(s,list){
   const q=level===1&&LESSON[s.id];if(!q)return list;const cards=q[1],where=Math.min(q[0],list.findIndex(b=>b.opts||b.tap));let back=null;
-  const L=cards.map(([pic,t,why],i)=>({lesson:1,t,why,go:'הלאה',pre:async()=>{if(!i&&where)back=clone(Object.assign(S,{view:[...view]}));pic();await wait(500)}}));
+  const L=cards.map(([pic,t,why,demo],i)=>({lesson:1,demo,t,why,go:'הלאה',pre:async()=>{if(!i&&where)back=clone(Object.assign(S,{view:[...view]}));pic();await wait(500);if(demo)await demo()}}));
   const nx=list[where],pre=nx.pre;const next={...nx,pre:async()=>{if(back){S=clone(back);const v=S.view;S.marks=[];paint();setView(v);windChip()}await pre?.()}};
   return[...list.slice(0,where),...L,next,...list.slice(where+1)]}
 /* the way: the next lesson. games are for whoever wants, after the lesson they belong to */
@@ -2282,7 +2397,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='26.12, 15:20';
+const VER='26.12, 15:52';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -2327,7 +2442,7 @@ function openStory(id,L){
   const s=STOPS.find(x=>x.id===id);game=null;if(s.play)return openGame(s);if(!L&&doneLv(id))return againMenu(s);race=0;level=L||1;sum=row=0;asked=[];stop=s;lastStop=id;topic=s.tp;lv='story';stage(s.n);$('app').dataset.lv=level;$('scene').className='bob';
   /* every visit starts from the other side */
   const n=visits[id]||0,w=n?(n%2?'p':'s'):pick(['s','p']);
-  ctx=s.full?fullCtx():context(w,!!(n%2),n%2?'s':'p');hint=[];if(level>1&&!s.full){const q=pick([30,60,95,120]);ctx.a=ctx.w==='s'?q:360-q}ctx=sameWind(s)||ctx;beats=build(s,ctx);hardAt=HARD[id]?shuffle(beats.map((b,i)=>(b.opts||b.tap)&&b.y?i:-1).filter(i=>i>=0)).slice(0,level-1):[];vary=[];extra=null;after=null;extras=0;at=0;miss=[];rounds=[];beat()}
+  ctx=s.full?fullCtx():context(w,!!(n%2),n%2?'s':'p');hint=[];if(level>1&&!s.full){const q=pick([30,60,95,120]);ctx.a=ctx.w==='s'?q:360-q}ctx=sameWind(s)||ctx;beats=build(s,ctx);hardAt=HARD[id]?shuffle(beats.map((b,i)=>(b.opts||b.tap)&&b.y?i:-1).filter(i=>i>=0)).slice(0,level-1):[];vary=[];extra=null;after=null;extras=0;at=0;miss=[];rounds=[];beat();dive()}
 async function beat(again){
   run++;const r=run;$('scene').classList.remove('drag');locked=true;holding=false;hk=0;cueOn=false;retry=!!again;tk=null;$('clock').hidden=true;let fresh=!again;
   if(stop.prac&&(again||!beats[at].t)){beats[at]=drawQ(again?[beats[at].tw,beats[at].from]:0);fresh=true}
@@ -2340,18 +2455,18 @@ async function beat(again){
       else{S=clone(snap0);if(o.side)S=mirror(S);const v=S.view;paint();setView(v);windChip()}}}
   const b=step1();
   stepPanel(val(b.t));
-  if(fresh&&b.pre){await b.pre();if(r!==run)return}
+  if(fresh&&b.pre){skipHint(1);await b.pre();if(r!==run)return}
   S.handles=[];S.view=view;snap0=clone(S);
   if(b.tap)S.handles=Object.entries(val(b.tap)).map(([id,h])=>({id,x:h[0],y:h[1],t:h[2],to:h[3],c:' '}));
   touch();
-  const o=b.opts?shuffle(val(b.opts).map((t,i)=>btn('o'+i,t,'line'))).join(''):b.go?btn('go',b.go,'sun'):b.hold?`<button class="btn hold" data-id="hold"><u></u><span>${b.hold}<small>${pullOf(b)?'לוחצים ומחזיקים, או גוררים בתמונה':'לוחצים ומחזיקים'}</small></span></button>`:b.cue?`<button class="btn cue" data-id="cue">${b.cue.btn}</button>`:`<p class="who">נוגעים בתמונה</p>`;
+  const o=b.opts?shuffle(val(b.opts).map((t,i)=>btn('o'+i,t,'line'))).join(''):b.go?btn('go',b.go,'sun')+(b.demo&&!still?btn('demo','להראות שוב','line'):''):b.hold?`<button class="btn hold" data-id="hold"><u></u><span>${b.hold}<small>${pullOf(b)?'לוחצים ומחזיקים, או גוררים בתמונה':'לוחצים ומחזיקים'}</small></span></button>`:b.cue?`<button class="btn cue" data-id="cue">${b.cue.btn}</button>`:`<p class="who">נוגעים בתמונה</p>`;
   stepPanel(val(b.t),`<div class="acts">${o}</div>${b.why?'<button class="ask" data-id="more" aria-expanded="false">'+(stop.full&&b.nm?'רמז':'הסבר')+'</button>':''}${tell(b)}${b.opts||b.tap||b.cue?'':knotBtn(knotOf(b))}`);locked=false;tickOn(b);showPull();
-  if(b.cue){await wait(b.cue.ms||1900);if(locked)return;cueOn=true;const p=$('panel');p.querySelector('.line').innerHTML=capify(b.cue.t);hailed();p.querySelector('.cue').classList.add('now')}
+  if(b.cue){await wait(b.cue.ms||1900,.8);if(locked)return;cueOn=true;const p=$('panel');p.querySelector('.line').innerHTML=capify(b.cue.t);hailed();p.querySelector('.cue').classList.add('now')}
 }
 async function settle(id,ok){
-  const b=step1(),r=run,slow=late;late=false;locked=true;mark(ok,b);S.handles=[];touch();const x=$('panel').querySelector('.acts,.who');for(const e of $('panel').querySelectorAll('.acts,.ask'))e.style.visibility='hidden';if($('extra'))$('extra').hidden=true;
+  const b=step1(),r=run,slow=late;late=false;locked=true;mark(ok,b);S.handles=[];touch();const x=$('panel').querySelector('.acts,.who');for(const e of $('panel').querySelectorAll('.acts,.ask'))e.style.visibility='hidden';if($('extra'))$('extra').hidden=true;picked(id,ok,b);
   if(!ok&&!extra)miss[at]=1;
-  await b.act?.(id,ok);if(r!==run)return;
+  await b.act?.(id,ok);if(r!==run)return;if(!ok)rock(2.4,0,1.6,700);else if(b.opts||b.tap||b.cue)glad();
   const k=extra?extra.key:b.tw;
   if(!ok){if(k){know[k]=0;save()}
     return stepPanel((slow?'נגמר הזמן. ':'')+val(b.n,id),`<div class="acts"><div class="row">${btn('again',extra||stop.prac||b.side||b.redo||b.alt?'שאלה דומה':'עוד פעם')}${b.why?btn('more','למה?','line'):''}</div></div>${tell(b)}${knotBtn(knotOf(b))}`,'bad')}
@@ -2372,7 +2487,7 @@ function forward(){
   at++;return at<beats.length?beat():stop.prac?pracEnd():arrive()}
 /* the boat sails to the next stop on the map, and we go in */
 let goT=0;$('sea').addEventListener('pointerdown',()=>{goT++});
-function goOn(s){const r=run,k=++goT;if(s)setTimeout(()=>{if(r===run&&k===goT&&!$('map').hidden)openStory(s.id,s.play||!doneLv(s.id)?0:Math.min(3,doneLv(s.id)+1))},still?900:2300)}
+function goOn(s){const r=run,k=++goT;if(s)setTimeout(()=>{if(r===run&&k===goT&&!$('map').hidden)openStory(s.id,s.play||!doneLv(s.id)?0:Math.min(3,doneLv(s.id)+1))},still?900:1650)}
 function confetti(){{const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:22},(_,k)=>`<i style="left:${4+k*4.3}%;background:${['#F7C948','#C8301F','#177A46','#fff','#F2701D'][k%5]};animation-delay:${(k*7%11)*.06}s"></i>`).join('');$('scene').append(c);setTimeout(()=>c.remove(),3200)}
 }
 function holdRun(){
@@ -2390,11 +2505,13 @@ function storyPress(id){
   if(id.startsWith?.('lv-'))return openStory(stop.id,+id.slice(3));
   if(id==='anew')return openStory(stop.id,level);
   if(id==='next')return forward();if(id==='again')return beat(extra?extra.key:true);if(id==='onward'){const g=nextFrom(stop);aim=g&&g.id;home();aim=null;return stop.full?(leftOf().length?0:certOpen()):goOn(g)}if(id==='extraq')return openTopic(topic);
+  if(id==='demo'&&!locked)return again2();
   if(locked||id==='hold')return;const b=step1();
   if(id==='go')return settle(id,true);
   if(id==='cue')return settle(id,cueOn);
   if(b.opts)return settle(+id.slice(1),id==='o0');
   if(b.tap)settle(id,id===b.ok)}
+async function again2(){const r=run,b=step1(),A=$('panel').querySelectorAll('.acts,.ask');locked=true;rush=0;skipHint(1);for(const e of A)e.style.visibility='hidden';await b.demo();if(r!==run)return;calmTap();for(const e of A)e.style.visibility='';locked=false}
 function toggleMore(name){const x=$('extra'),b=$('panel').querySelector('[data-id=more]');x.hidden=!x.hidden;b.textContent=x.hidden?name:'לסגור';b.setAttribute('aria-expanded',!x.hidden);if(!x.hidden)x.scrollIntoView?.({block:'nearest',behavior:still?'auto':'smooth'})}
 /* the map */
 let meAt=null,lastStop=null;
@@ -2488,7 +2605,7 @@ function chartArt(M,done){
 let theMap=null;
 const wakeArt=(M,s,s0=0)=>{if(s-s0<.5)return'';const d=wayD(M,s0,s);return`<path d="${d}" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/><path d="${d}" fill="none" stroke="#DDFFF6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`};
 function home(){
-  run++;lv=-1;topic=null;tk=null;delete $('app').dataset.lv;$('badge')?.remove();$('game').hidden=true;$('home').hidden=true;$('map').hidden=false;
+  run++;lv=-1;topic=null;tk=null;delete $('app').dataset.lv;$('badge')?.remove();$('game').hidden=true;$('home').hidden=true;if($('map').hidden&&!still){$('map').classList.remove('back');void $('map').offsetWidth;$('map').classList.add('back')}$('map').hidden=false;
   const sea=$('sea'),W=sea.clientWidth||390,M=theMap=plan(W,innerHeight<=600),un=STOPS.findIndex(s=>aim?s.id===aim:!s.play&&!trip[s.id]),got=STOPS.some(s=>trip[s.id]),cur=(un<0?STOPS.find(s=>s.full):STOPS[un]).id,was=meAt&&M.at[meAt]?meAt:cur;meAt=cur;
   const num={};{let k=0;for(const s of STOPS)if(!s.play&&!s.full&&!isMore(s))num[s.id]=++k}
   /* the wake reaches as far as the way was really sailed */
@@ -2496,7 +2613,7 @@ function home(){
   const fresh=s=>!trip[s.id]&&s.id!==cur&&MORE.includes(s)&&STOPS.slice(un+1).some(z=>trip[z.id]);
   const size=`width:${W}px;height:${M.H}px`;
   sea.innerHTML=`<div id="chart" style="height:${M.H}px"><svg style="${size}" aria-hidden="true">${art.water}</svg><div class="cau"><i></i></div><svg style="${size}" aria-hidden="true">${art.land}</svg><svg style="${size}" aria-hidden="true"><path d="${wayD(M,0,1e6)}" fill="none" stroke="#fff" stroke-width="3.600" stroke-dasharray="1 10" stroke-linecap="round" opacity=".85"/><g id="wake"></g><g id="wake2"></g></svg>
-   <div id="maph"><h1>חבל ראשון</h1><p>לומדים צעד צעד, בלי שעון.</p></div>
+   ${mapLife(M,W)}<div id="maph"><h1>חבל ראשון</h1><p>לומדים צעד צעד, בלי שעון.</p></div>
    ${M.sign.map(([n,y,p,ids])=>{const sd=PLACES2[p][1],k=ids.filter(id=>trip[id]).length;return`<h2 class="part${k===ids.length?' all':''}" style="top:${y}px;${sd==='l'?'left:10px;right:auto':sd?'right:10px':'right:16px'}">${n}${sd&&ids.length>1?`<small aria-label="${k} מתוך ${ids.length}">${ids.map(id=>`<i${trip[id]?' class="on"':''}></i>`).join('')}</small>`:''}</h2>`}).join('')}
    ${STOPS.map((s,i)=>{const[x,y]=M.at[s.id],now=s.id===cur;if(s.play)return`<button class="stop play pill${trip[s.id]?' done':''}" data-st="${s.id}" style="top:${y}px;right:${(W-x).toFixed(1)}px;width:${M.col-14}px"><i>${s.kn?KNOTI:BOLT}</i><span>${s.n}${trip[s.id]?`<small>${starText(+trip[s.id])}</small>`:''}</span></button>`;
      return`<button class="stop${trip[s.id]?' done':''}${now?' now':''}${isMore(s)?' far':''}" data-st="${s.id}" style="top:${y}px;right:${(W-x-23).toFixed(1)}px;max-width:${isMore(s)?W/2-24:PLACES2[PARTS.findIndex(p=>p[1].includes(s.id))][1]==='r'?x+17:x-M.col+24}px"><i>${trip[s.id]?'✓':s.full?'★':isMore(s)?'+':num[s.id]}</i><span>${s.n}${now?`<small>${un<0?'סיימתם את המסלול!':got?'אתם כאן':'מתחילים כאן'}</small>`:trip[s.id]?pips(s.id):fresh(s)?'<small class="new">חדש</small>':''}</span></button>`}).join('')}
@@ -2511,7 +2628,7 @@ function home(){
   if(was===cur)return;
   if(still){put(...sit(cur));sea.scrollTop=scr(M.at[cur][1]);return}
   /* sailing there, along the way */
-  const a=sit(was),b=sit(cur),s0=M.mile[was],s1=M.mile[cur],along=on(was)&&on(cur),len=along?Math.abs(s1-s0):Math.hypot(a[0]-b[0],a[1]-b[1]),T=Math.min(2100,900+len*4.2),r=run,t0=performance.now(),y0=sea.scrollTop,y1=scr(M.at[cur][1]);
+  const a=sit(was),b=sit(cur),s0=M.mile[was],s1=M.mile[cur],along=on(was)&&on(cur),len=along?Math.abs(s1-s0):Math.hypot(a[0]-b[0],a[1]-b[1]),T=Math.min(1450,600+len*3),r=run,t0=performance.now(),y0=sea.scrollTop,y1=scr(M.at[cur][1]);
   const f=t=>{if(r!==run||$('map').hidden||$('me')!==me)return;const q=Math.max(0,Math.min(1,(t-t0)/T)),k=q*q*(3-2*q);
     if(along){const s=s0+(s1-s0)*k,p=sailAt(M,s);put(p[0],p[1],p[2]+(s1<s0?180:0),Math.max(far,s))}else put(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[0]-a[0],a[1]-b[1])/D);
     if(!drag2)sea.scrollTop=y0+(y1-y0)*k;q<1?requestAnimationFrame(f):seeGo()};
@@ -2746,13 +2863,28 @@ $('cert').addEventListener('click',async e=>{const k=e.target.closest('[data-c]'
   if(k==='go'){if(canShare()){try{await navigator.share({files:[certFile]});return}catch(x){if(x?.name==='AbortError')return}}
     const a=document.createElement('a');a.href=certUrl;a.download='תעודת-צוות.png';document.body.append(a);a.click();a.remove();$('certs').textContent='לא נשמרה? לוחצים לחיצה ארוכה על התמונה ובוחרים לשמור אותה.'}});
 $('map').addEventListener('click',e=>{if(e.target.closest('[data-cert]'))certOpen()});
+/* ================= settings: one small sheet, with good defaults ================= */
+const GEAR='<svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 8h9M19 8h5M4 20h5M15 20h9"/><circle cx="16" cy="8" r="3"/><circle cx="12" cy="20" r="3"/></svg>';
+const SETS=[['s','צלילים',[['1','פועלים'],['0','כבויים']]],['m','תנועה',[['full','מלאה'],['calm','רגועה']]],['p','קצב',[['slow','איטי'],['mid','רגיל'],['fast','מהיר']]],['t','אותיות',[['mid','רגילות'],['big','גדולות']]]];
+const setNow=k=>k==='s'?(SOUND.on?'1':'0'):k==='m'?(still?'calm':'full'):SET[k]||'mid';
+function setFace(){const b=$('setbody');b.innerHTML=SETS.map(([k,n,o])=>`<div class="srow"><b id="st-${k}">${n}</b><div class="seg" role="group" aria-labelledby="st-${k}">${o.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${setNow(k)===v}">${t}</button>`).join('')}</div></div>`).join('')+`<p>נוגעים בתמונה כדי לדלג על אנימציה.</p>${kept()?'<button class="btn line" data-k="wipe">להתחיל מחדש</button>':''}<button class="btn sun" data-k="x">לסגור</button>`}
+function setOpen(){let e=$('set');if(!e){e=document.createElement('div');e.id='set';e.setAttribute('role','dialog');e.setAttribute('aria-label','הגדרות');e.innerHTML='<div><h2>הגדרות</h2><div id="setbody"></div></div>';$('app').append(e);
+    e.addEventListener('click',v=>{if(v.target===e)return setClose();const b=v.target.closest('button');if(!b)return;const k=b.dataset.k,q=b.dataset.v;if(k==='x')return setClose();if(k==='wipe'){setClose();return toWipe()}
+      if(k==='s'){if((q==='1')!==SOUND.on)document.querySelector('.snd').click()}else{SET[k]=q;try{localStorage.setItem('first-line-set',JSON.stringify(SET))}catch{}setApply()}
+      const f=`[data-k="${k}"][data-v="${q}"]`;setFace();e.querySelector(f)?.focus()})}
+  setFace();e.hidden=false;e.querySelector('[data-k=x]').focus()}
+function setClose(){$('set').hidden=true;$('setb').focus();if(!$('map').hidden&&setClose.m!==still)home();setClose.m=still}
+setClose.m=still;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('set')&&!$('set').hidden)setClose()});
+{const b=$('low').querySelector('[data-m="wipe"]');b.outerHTML=`<button data-m="set" id="setb">${GEAR}הגדרות</button>`}
+$('setb').addEventListener('click',e=>{e.stopPropagation();setOpen()});
 /* home picture */
 const H={id:'w2',scene:'bay',rot:0,wind:60,quiet:true,boat:{...HOME},chain:ANCHOR,L:{s:{to:ROCK.bay.s}},dinghy:{x:128,y:262,r:235}};
 $('art').innerHTML=`<svg viewBox="0 40 400 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${layers(H).join('')}</svg>`;
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 }
-if('serviceWorker'in navigator){const BUILD='128729f829',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='8691fb80a7',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
