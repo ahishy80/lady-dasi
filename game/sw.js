@@ -1,5 +1,5 @@
 // Keeps the game on the phone. VERSION changes with every build; an update shows the next time it is opened.
-const VERSION='4189dcc8c2',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts';
+const VERSION='c568a43011',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts';
 const FILES=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(MINE)&&k!==NAME&&k!==FONTS)await caches.delete(k);await self.clients.claim()})()));
