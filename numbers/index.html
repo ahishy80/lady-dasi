@@ -139,10 +139,10 @@ function show(list){
   $('say').textContent='בלי שמות. כל טלפון נספר פעם אחת.';
   $('a').innerHTML=`<div class="three"><div><b>${all}</b><span>שיחקו</span></div><div><b>${week}</b><span>בשבוע האחרון</span></div><div><b>${pc(back,all)}%</b><span>חזרו ביום אחר</span></div></div>`;
   /* where each one is up to now: in the middle of a place, or after it was finished */
-  const last={},none=P.filter(r=>!r.s).length;for(const r of P)if(r.s&&N.n[r.s]){const e=last[r.s]??={mid:0,end:0};r.b>=100?e.end++:e.mid++}
+  const last={},some=r=>Object.keys(r.d||{}).length>0,none=P.filter(r=>!r.s&&!some(r)).length,before=P.filter(r=>!r.s&&some(r)).length;for(const r of P)if(r.s&&N.n[r.s]){const e=last[r.s]??={mid:0,end:0};r.b>=100?e.end++:e.mid++}
   const L=Object.entries(last).map(([i,e])=>[i,e.mid+e.end,e]).sort((a,b)=>b[1]-a[1]||ids.indexOf(a[0])-ids.indexOf(b[0]));
   const how=e=>!e.end?'עצרו באמצע':!e.mid?'סיימו ולא המשיכו':`${e.mid} באמצע, ${e.end} אחרי שסיימו`;
-  $('b').innerHTML=`<h2 class="sk-h">איפה הרוב עצרו</h2><div class="top">${L.slice(0,3).map(([i,n,e])=>`<div><b>${pc(n,all)}%</b><p>${esc(N.n[i])}<small>${how(e)}</small></p></div>`).join('')}${none?`<div><b>${pc(none,all)}%</b><p>במפה<small>נכנסו ולא התחילו</small></p></div>`:''}</div><p class="sk-small" style="margin-top:12px">זה המקום האחרון של כל אחד עד עכשיו. מי שימשיך לשחק יופיע במקום חדש.</p>`;
+  $('b').innerHTML=`<h2 class="sk-h">איפה הרוב עצרו</h2><div class="top">${[...L.slice(0,3).map(([i,n,e])=>[n,N.n[i],how(e)]),[none,'במפה','נכנסו ולא התחילו'],[before,'במפה','סיימו שלבים לפני שהספירה התחילה, ומאז נכנסו ולא המשיכו']].filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(([n,t,h])=>`<div><b>${pc(n,all)}%</b><p>${esc(t)}<small>${h}</small></p></div>`).join('')}</div><p class="sk-small" style="margin-top:12px">זה המקום האחרון של כל אחד עד עכשיו. מי שימשיך לשחק יופיע במקום חדש.</p>`;
   const did=i=>P.filter(r=>r.d&&r.d[i]).length;
   $('c').innerHTML=`<h2 class="sk-h">כמה סיימו כל שלב</h2>`+N.parts.map(([t,x])=>`<p class="part">${esc(t)}</p>`+x.map(i=>{const n=pc(did(i),all),s=last[i]?last[i].mid+last[i].end:0;return`<div class="row"><span>${esc(N.n[i])}${s?` <small>${s===1?'אחד עצר':s+' עצרו'} כאן</small>`:''}</span><em>${n}%</em><div class="bar"><i style="width:${n}%"></i></div></div>`}).join('')).join('');
   for(const x of'abc')$(x).hidden=false}
