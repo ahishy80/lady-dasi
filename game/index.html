@@ -275,12 +275,19 @@ h1,h2,p{margin:0}
 @keyframes washa{from{transform:translate(calc(var(--wx,0px)*-1),calc(var(--wy,7px)*-1));opacity:.25}to{transform:none;opacity:1}}@keyframes washb{from{transform:none;opacity:.95}to{transform:translate(calc(var(--wx,0px)*-.8),calc(var(--wy,7px)*-.8));opacity:.3}}
 #sky,#fly{position:absolute;inset:0;overflow:hidden}#sky .cs{position:absolute;left:50%;top:50%;width:0;height:0;animation:skyin 3s ease-out both}@keyframes skyin{from{opacity:0}}
 #sky i{position:absolute;left:-820px;top:-210px;width:320px;height:210px;background:radial-gradient(closest-side at 38% 55%,#04283f2e,#04283f1c 55%,#04283f00),radial-gradient(closest-side at 64% 42%,#04283f2a,#04283f18 55%,#04283f00),radial-gradient(closest-side at 52% 68%,#04283f22,#04283f00);animation:csh 84s linear infinite;animation-delay:-42s;will-change:transform}#sky i.c2{top:20px;width:260px;height:170px;animation-duration:106s;animation-delay:-60s}@keyframes csh{to{transform:translate(1500px,30px)}}
-#fly .gu{position:absolute;left:-70px;top:24%;width:54px;animation:gfly 31s linear infinite;animation-delay:-3s;will-change:transform}#fly .gu.two{width:40px;top:31%;animation-delay:-2.2s}#fly svg{position:static;display:block;width:100%;height:auto;overflow:visible;transform:rotate(68deg)}#fly .sh{position:absolute;inset:0;opacity:.2}
+#fly .gu{position:absolute;left:-70px;top:24%;width:54px;animation:gfly 31s linear infinite;animation-delay:-3s;will-change:transform}#fly .gu.gw{width:40px;top:31%;animation-delay:-2.2s}#fly svg{position:static;display:block;width:100%;height:auto;overflow:visible;transform:rotate(68deg)}#fly .sh{position:absolute;inset:0;opacity:.2}
 @keyframes gfly{0%{transform:none}28%,100%{transform:translate(calc(100vw + 130px),-200px)}}#fly .bd{animation:gflap .7s ease-in-out infinite alternate;transform-origin:0 2px}@keyframes gflap{from{transform:scaleX(1)}to{transform:scaleX(.72)}}
 .calm .fom{animation:none!important;opacity:.7}.calm #sky,.calm #fly{display:none}
 #under{position:absolute;inset:0;transform-origin:50% 50%}#scene #under{pointer-events:none}
 .arr{margin:.1em 0 .4em;color:var(--soft,#3F6473);font-size:1rem;line-height:1.45}
 .drips circle{opacity:0;animation:drp .34s ease-in both}@keyframes drp{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(5px,9px)}}.drips ellipse{opacity:0;transform-box:fill-box;transform-origin:center;animation:drr .9s ease-out both}@keyframes drr{0%{opacity:0;transform:scale(.15)}20%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
+
+/* under the water, in a round window */
+#uw{position:absolute;top:2px;left:8px;width:clamp(116px,34vw,168px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #fff,0 6px 16px #02303f80;opacity:0;transform:scale(.6);transform-origin:20% 10%;transition:opacity .3s,transform .35s cubic-bezier(.2,1.3,.4,1);pointer-events:none;z-index:1}#uw.on{opacity:1;transform:none}#scene #uw svg{position:static;display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}
+.calm #uw{transition:none}
+.pl>.mi{animation:heave .56s ease-in-out infinite!important}@keyframes heave{0%,100%{transform:translateY(-1.400px)}50%{transform:translateY(2px)}}
+.calm .pl>.mi{animation:none!important}
+@media(max-height:600px){.sum{gap:4px}.sum span{font-size:13px;padding:1px 8px}}
 </style>
 </head>
 <body>
@@ -343,10 +350,10 @@ const body=(c='#E8542B',pose='rest',w=0,ang=0)=>{const H=HANDS[pose]||HANDS.rest
    return`<g class="${pose==='pull'?i?'hb':'ha':pose==='up'?'hu':''}"><path d="${d}" fill="none" stroke="#10293B" stroke-width="4.6" stroke-linecap="round" opacity=".28"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><circle cx="${x}" cy="${(y-.6).toFixed(1)}" r="1.8" fill="#E0AA84"/></g>`};
   return`<g class="mi"><ellipse${ang?` transform="rotate(${-ang.toFixed(0)}) translate(2.6 3.6) rotate(${ang.toFixed(0)})"`:' cx="2.6" cy="3.6"'} rx="8.6" ry="5.4" fill="#04222f" opacity=".3"/>${w?`<ellipse cx="-3.200" cy="${(1+g*1.1).toFixed(1)}" rx="1.900" ry="3.400" fill="#1C3140"/><ellipse cx="3.200" cy="${(1-g*1.1).toFixed(1)}" rx="1.900" ry="3.400" fill="#1C3140"/>`:''}${arm(0)}${arm(1)}<ellipse rx="8.2" ry="4.7" cy=".6" fill="${c}"/><path d="M-5.6 3Q0 5.4 5.6 3" fill="none" stroke="#04222f" stroke-width="1.1" stroke-linecap="round" opacity=".22"/><ellipse cy="-4.6" rx="2.7" ry="2" fill="#E0AA84"/>${HATS[c]||HAIR}</g>`};
 const steps={};
-const man=(x,y,c='#E8542B')=>{const now=performance.now(),q=steps[c]||(steps[c]={x,y,a:0,w:0,t:-1e4,n:0}),dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy);
+const man=(x,y,c='#E8542B',ps='rest')=>{const now=performance.now(),q=steps[c]||(steps[c]={x,y,a:0,w:0,t:-1e4,n:0}),dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy);
   if(now-q.t>500||d>34){q.a=q.w=q.n=0}else if(d>.25){const to=Math.atan2(dx,-dy)/D;q.a+=(((to-q.a)%360+540)%360-180)*Math.min(1,d/5);q.n+=d;q.w=Math.sin(q.n*.55)||.01}else if(now-q.t>90)q.w=0;
   if(d>.25||now-q.t>500||d>34)q.t=now;q.x=x;q.y=y;
-  return`<g class="mn" transform="translate(${x} ${y})">${q.a?`<g transform="rotate(${q.a.toFixed(0)})">`:''}${body(c,'rest',+q.w.toFixed(1),q.a)}${q.a?'</g>':''}</g>`};
+  return`<g class="mn" transform="translate(${x} ${y})">${q.a?`<g transform="rotate(${q.a.toFixed(0)})">`:''}${body(c,ps,+q.w.toFixed(1),q.a)}${q.a?'</g>':''}</g>`};
 /* a soft edge without blur: a few faint strokes, one inside the other */
 /* ================= one sun =================
    it stands behind the top left corner of every picture, whatever the picture is turned by. low in the morning and the evening, so shadows are long; high at noon.
@@ -446,7 +453,7 @@ const HOME={x:200,y:185,r:0}, QUAY={x:200,y:212,r:0};
 const ANCHOR=[200,28];
 
 /* ================= the richer picture: each part can be turned off by itself ================= */
-const LOOK={sea:1,boat:1,foam:1,sky:1,place:1};
+const LOOK={uw:1,sea:1,boat:1,foam:1,sky:1,place:1};
 const box5=(f,o=1)=>`<rect x="-2000" y="-2000" width="4400" height="4400" fill="${f}" opacity="${o}"/>`;
 /* ---- 1. the colours of a real bay: clear shallow water over sand, meadows of seagrass, blue where it is deep ---- */
 const shoal=d=>[[210,'#1F8FAE',.16],[170,'#259DB6',.2],[132,'#34B0BE',.24],[98,'#4FC3C6',.28],[68,'#79D6CE',.32],[42,'#AEE6D6',.38],[20,'#E4F1D8',.5]].map(([w,c,o])=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" opacity="${o}"/>`).join('');
@@ -718,7 +725,7 @@ let skyOf='';
 /* the clouds follow the wind of the flag. a gull crosses the top of the picture now and then, away from the boat; not at night, not in rain, and not where every shape is a part of the game */
 function sky(wet){const e=$('sky'),y=$('fly'),h=hourNow(),on=LOOK.sky&&wet&&!still&&h<.9&&$('app').dataset.lv!=='3',calm=on&&!S.spots&&!stop?.play&&!race,w=S.wind==null?115:(S.wind+180+(S.rot||0))%360,k=[on,calm,Math.round(w),stop?.id].join();
   if(k===skyOf)return;skyOf=k;e.hidden=!on;y.hidden=!calm;if(on){const c=e.firstChild;c.style.transform=`rotate(${Math.round(w)-90}deg)`;c.style.animation='none';c.offsetWidth;c.style.animation=''}
-  y.innerHTML=calm?['','two'].map(c=>`<div class="gu ${c}"><div class="sh" style="margin:${Math.round(20*sunLen(h))}px 0 0 ${Math.round(17*sunLen(h))}px">${GSH}</div>${GBIRD}</div>`).join(''):''}
+  y.innerHTML=calm?['','gw'].map(c=>`<div class="gu ${c}"><div class="sh" style="margin:${Math.round(20*sunLen(h))}px 0 0 ${Math.round(17*sunLen(h))}px">${GSH}</div>${GBIRD}</div>`).join(''):''}
 $('paint').querySelector('defs').insertAdjacentHTML('beforeend',DKC+'<g id="bMore">'+boatDetail()+'</g><path id="clfS" d="'+CLIFF.sh+'"/><g id="clf">'+CLIFF.o+'</g>');
 /* everything under the boat lies in one box. while the camera moves the box is only stretched, like a photograph, and it is drawn sharp again when the camera rests */
 const under=document.createElement('div');under.id='under';under.className='sheet';$('sw').before(under);while(under.nextSibling!==$('svig'))under.append(under.nextSibling);
@@ -767,6 +774,25 @@ function touch(){chipSide();$('ly3').innerHTML=marks(S);$('ly4').innerHTML=handl
 
 /* ================= motion ================= */
 let run=0;                       /* changes when a round ends, and stops everything older */
+/* ================= people who really work =================
+   a rope is thrown: arms back, a swing, and the coil flies and opens. a rope is pulled: the whole body leans into it, and the rope gathers at the feet.
+   from the boat to the quay one steps, hands free. nobody jumps */
+Object.assign(HANDS,{wind:[[-8.6,3],[8.6,7]],let:[[-7.6,-3],[6,-14.5]],free:[[-11,-3],[11,-3]],ok:[[-6.6,-5.4],[8.6,-12.5]]});
+/* how far a throw has got: below 0 the arms go back, then the rope is in the air. 0 to 1 */
+const THROWT=460;let thr=null;
+const thrOf=k=>{if(!thr||thr.S!==S||thr.k!==k)return null;const t=(performance.now()-thr.t)/thr.ms;return t>1.5?(thr=null):t};
+/* the end of a rope in the air: an open coil, high above its own shadow */
+const flyCoil=(p,t)=>{if(!(t>=0&&t<1))return'';const h=Math.sin(t*3.14),z=1+.55*h,r=t*300;return`<g transform="translate(${n1(p[0]+4+16*h)} ${n1(p[1]+5+20*h)}) scale(${n1(z)})"><circle r="6.500" fill="none" stroke="#04222f" stroke-width="4" opacity=".2"/></g><g transform="translate(${n1(p[0])} ${n1(p[1])}) rotate(${r.toFixed(0)}) scale(${z.toFixed(2)})" fill="none"><ellipse rx="7.400" ry="6" stroke="#7A5200" stroke-width="4.600"/><ellipse rx="7.400" ry="6" stroke="#FFCF3F" stroke-width="3"/><ellipse cx="1.500" cy="1" rx="4.200" ry="3.200" stroke="#FFCF3F" stroke-width="2"/></g>`};
+/* what is already pulled in, on the deck behind whoever pulls */
+const pileArt='<g transform="translate(9 9)" fill="none"><ellipse cx="1.200" cy="1.600" rx="6" ry="4.600" stroke="#04222f" stroke-width="3" opacity=".22"/><ellipse rx="5.600" ry="4.200" stroke="#7A5200" stroke-width="3.400"/><ellipse rx="5.600" ry="4.200" stroke="#FFCF3F" stroke-width="2.200"/><ellipse rx="2.600" ry="1.700" stroke="#FFCF3F" stroke-width="1.600"/></g>';
+/* one step over the gap, from the stern to the quay. k = 0..1 */
+function stepOver(k,x,y,tx,ty,c='#F7C948'){const g=tx>=x?1:-1,A=[x,y],B=[x+(tx-x)*.8,y+(ty-y)*.2],E=[tx-g*2,y+(ty-y)*.62],F=[tx,ty];let p,w=0,ps='free',a=180;
+  if(k<.3){const q=k/.3;p=mix(A,B,q);w=Math.sin(q*12)*.9;ps='rest'}
+  else if(k<.44)p=[B[0],B[1]+1.5*(k-.3)/.14];
+  else if(k<.7){const q=(k-.44)/.26,e=q*q*(3-2*q);p=mix(B,E,e);w=1.9*Math.sin(q*3.14)||.01}
+  else if(k<.92){const q=(k-.7)/.22;p=mix(E,F,q);w=Math.sin(q*9)*.8}
+  else{p=F;a=180+180*Math.min(1,(k-.92)/.07);ps='ok'}
+  return`<g class="mn" transform="translate(${n1(p[0])} ${n1(p[1])}) rotate(${a.toFixed(0)})">${body(c,ps,+w.toFixed(2),180)}</g>`}
 /* ================= the three on our deck =================
    each has a place, and goes to what is happening now: a rope that is being tied, a fender that is hung, the chain that runs.
    they follow what is already seen in the picture and never what a question asks */
@@ -779,6 +805,7 @@ function crew3(s,live){const b=s.boat,z=s.big?1.5:s.k||1,now=performance.now(),o
   const act=(k,v,ms=650)=>{if(!live||still)return 0;v=v==null?'':String(v);if(cw.v[k]!==v){if(cw.v[k]!==undefined||!fresh&&v)cw.t[k]=now+ms;cw.v[k]=v}else if(cw.v[k]===undefined)cw.v[k]=v;return(cw.t[k]||0)>now};
   const g=s.gear||{},G={b:[...POSTS3.b],s:[...POSTS3.s],p:[...POSTS3.p]},pose={b:'rest',s:'rest',p:'rest'};let busy=0;
   for(const k of['s','p']){const q=k==='s'?1:-1,L=s.L?.[k],e=s.al?.e!=null&&k==='s'?{to:POST.e,slack:s.al.e}:null,R=L||e;
+    {const th=live&&!still?thrOf(k):null;if(th!=null){busy=1;G[k]=[q*31,57,180-q*(th<0?24:6),G[k][3]];pose[k]=th<0?'wind':th<.45?'let':'throw';act('l'+k,'');cw.v['l'+k]='';continue}}
     if(R){const p=[q*36,53];G[k]=[q*31,50,to(p,inv(R.to)),G[k][3]];if(act('l'+k,`${Math.round((R.slack||0)*30)},${Math.round(R.to[0]/4)},${Math.round(R.to[1]/4)}`)){pose[k]='pull';busy=1}}else{if(act('l'+k,'',400))busy=1}
     if(act('f'+k,g['f'+k]?1:0,1100)&&g['f'+k]){G[k]=[q*35,13,q*90,G[k][3]];pose[k]='hold';busy=1}
     if(act('e'+k,hasStern(g)?1:0,1100)&&hasStern(g)){G[k]=[q*31,60,180,G[k][3]];pose[k]='hold';busy=1}
@@ -798,7 +825,7 @@ function crew3(s,live){const b=s.boat,z=s.big?1.5:s.k||1,now=performance.now(),o
       const da=((want-q.a)%360+540)%360-180;if(Math.abs(da)>1.5){q.a+=Math.sign(da)*Math.min(Math.abs(da),Math.max(200,Math.abs(da)*6)*dt);busy=1}else q.a=want;
       x=q.x;y=q.y;a=q.a}
     if(happy&&!w)ps='up';
-    out.push([`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})`,`<g class="mn m${k}">${body(c,ps,w)}</g>`])}
+    out.push([`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})`,`<g class="mn m${k}${ps==='pull'?' pl':''}">${ps==='pull'&&k!=='b'?pileArt:''}${body(c,ps,w)}</g>`])}
   if(live)crewBusy=busy;return out}
 /* ================= feel: only what changed is drawn again, the boat has weight, and nobody has to wait =================
    the moving picture is a list of parts, [where it is, what it is]. a part that only moved gets a new place and is not built again, so its flag keeps flying */
@@ -810,11 +837,11 @@ function pieces(s0){
   if(!b){put(s.scene==='sig'||s.scene==='pic'?lit(s.over||''):s.over||'');return A}
   if(N.on&&N.on.S===s0){b={...b,x:b.x+N.x,y:b.y+N.y,r:b.r+N.r};s={...s0,boat:b}}
   const T=boxT(s,b),k1=s.k||1,now=performance.now(),taut=(k,sl)=>{const w=ropeWas[k];if(!still&&s0===S){if(sl<.05&&(w===undefined||w>.05)&&!ropeWas.fresh)twang[k]=now;ropeWas[k]=sl}const t=twang[k]?now-twang[k]:1e4;return sl<.05&&t<620?Math.sin(t/31)*.3*Math.exp(-t/190):sl};
-  put(s.wash?`<g opacity=".5" fill="#EFFFFB">${[-31,31].map(q=>[0,1,2,3,4].map(i=>{const p=onBoat(b,(q+Math.sin(i*2.3+b.y*.2)*5)*k1,(82+i*9)*k1);return`<circle cx="${p[0]}" cy="${p[1]}" r="${(5-i*.7)*k1}"/>`}).join('')).join('')}</g>`:'');
+  put(washArt(s0,s0===S),T);
   put(s.mo?moArt(s):'');
   let c='';if(s.chain){const q=onBoat(b,0,-54*k1);c=chainPath(...q,...s.chain);if(s.haul)c+=`<path d="M${s.chain[0]} ${s.chain[1]}L${q[0]} ${q[1]}" stroke="#EAF6F7" stroke-width="3.200" stroke-dasharray="5 3.500"/>`}put(c);
   for(const k of'beaf')put(s.al?.[k]!=null?lineA(b,k,taut('a'+k,s.al[k])):'');
-  for(const k of['s','p']){const l=s.L?.[k];if(!l)delete ropeWas[k];put(l?rope(l.from||cleat(b,k),l.to,taut(k,l.slack||0)):'')}
+  for(const k of['s','p']){const l=s.L?.[k],ft=s0===S&&!still?thrOf(k):null;if(!l)delete ropeWas[k];put(l&&ft>=0&&ft<1?rope(l.from||cleat(b,k),l.to,.5*Math.sin(ft*3.14)*(k==='s'?1:-1))+flyCoil(l.to,ft):l?rope(l.from||cleat(b,k),l.to,taut(k,l.slack||0)):'')}
   if(!s.al)for(const k of'beaf')delete ropeWas['a'+k];
   const z=s.big?1.5:k1,sun=S===s0?SHN:shadeAt(s.rot);{const m=onBoat(b,0,-15*z);put(WET[s.scene]?MASTSH(100,sun.w):'',`translate(${m[0].toFixed(1)} ${m[1].toFixed(1)}) rotate(${(Math.atan2(-sun.x,sun.y)/D).toFixed(1)}) scale(${z} ${(z*(.35+.5*sun.l)).toFixed(3)})`)}
   for(let i=0;i<3;i++){const q=BSD[i]*z*(i===2?1:sun.l);put(BSH[i](sun.w),`translate(${(b.x+sun.x*q).toFixed(1)} ${(b.y+sun.y*q).toFixed(1)}) rotate(${b.r}) scale(${z})`)}
@@ -833,6 +860,81 @@ function pieces(s0){
   put(s.over||'');if(s0===S){ropeWas.fresh=0;wetLines(s0,b)}return A}
 const BUNT=[1,-1].map(g=>`<path d="M${g*4}-58Q${g*46}-30 ${g*42} 58" fill="none" stroke="#10293B" stroke-width="1.200"/>`+[.08,.2,.32,.44,.56,.68,.8,.92].map((t,i)=>{const q=1-t,x=g*(q*q*4+2*q*t*46+t*t*42),y=-(q*q*58)-2*q*t*30+t*t*58,a=Math.atan2(2*q*28+2*t*88,g*(2*q*42-2*t*4))/D;return`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a+(g>0?180:0)).toFixed(0)})" d="M-5 0H5L0 11Z" fill="${['#E23B2E','#FFCF3F','#2F9E9A','#fff'][i%4]}" stroke="#10293B" stroke-width=".8"/>`}).join('')).join('');
 const gOf=P=>P.map(([t,h])=>`<g${t?` transform="${t}"`:''}>${h}</g>`).join('');
+/* ================= the water from each engine =================
+   an engine that goes ahead throws the water back, one that goes astern pushes it forward, under the boat and along her sides.
+   which way each one works is read from how the boat moves: straight on both do the same, and when she turns on the spot they work against each other.
+   s.wash: 1 = by the movement, 2 = both ahead, -1 = both astern */
+let wsh={S:null},washBusy=0;
+function washArt(s,live){
+  const b=s.boat,now=performance.now(),k=s.big?1.5:s.k||1;if(wsh.S!==s&&live)wsh={S:s,x:b.x,y:b.y,r:b.r,t:now,d:{s:0,p:0},q:{s:0,p:0}};
+  const W=live?wsh:{x:b.x,y:b.y,r:b.r,t:now,d:{s:1,p:1},q:{s:s.wash?1:0,p:s.wash?1:0}};
+  if(live){const dt=Math.min(.1,(now-W.t)/1000),dx=b.x-W.x,dy=b.y-W.y,dr=(((b.r-W.r)%360+540)%360-180)*D,v=dx*Math.sin(b.r*D)-dy*Math.cos(b.r*D),w=dr*31*k;
+    if(s.wash){const one=(v,w)=>Math.abs(v)>.55*Math.abs(w)?Math.sign(v):Math.sign(w),m=Math.abs(v)+Math.abs(w)>.02;
+      for(const g of['s','p']){const to=s.wash===2?1:s.wash===-1?-1:m?one(v,g==='s'?-w:w):W.d[g]||0;if(to&&to!==W.d[g]&&W.q[g]>.25&&!still)W.q[g]=Math.max(0,W.q[g]-dt*5);else{if(to)W.d[g]=to;if(W.d[g])W.q[g]=still?1:Math.min(1,W.q[g]+dt*3.4)}}}
+    else for(const g of['s','p'])W.q[g]=still?0:Math.max(0,W.q[g]-dt*1.5);
+    W.x=b.x;W.y=b.y;W.r=b.r;W.t=now;washBusy=W.q.s>.02||W.q.p>.02?1:0}
+  if(!(W.q.s>.02||W.q.p>.02))return'';
+  /* the quay behind us stops the water */
+  const room=s.scene==='quay'&&Math.abs(b.r)<30?Math.max(6,(286-b.y)/k-64):96,t=still?.3:now/1000;let o='';
+  for(const g of['s','p']){const q=W.q[g],d=W.d[g]||1;if(q<=.02)continue;const x=g==='s'?31:-31;let h='';
+    if(d>0){const L=Math.min(92,room)*(.45+.55*q),y=66,e=y+L;
+      const E=(m,f)=>{let a=`M${x-5} ${y}`,z='';for(let i=1;i<=6;i++){const p=i/6*f,e=i===6?.55:1,w=e*(5+m*p)*(1+.13*Math.sin(i*2.1+t*7)),v=e*(5+m*p)*(1+.13*Math.sin(i*2.7-t*6));a+=`L${n1(x-w)} ${n1(y+L*p)}`;z=`L${n1(x+v)} ${n1(y+L*p)}`+z}return a+z+`L${x+5} ${y}Z`};
+      h+=`<path d="${E(13,1)}" fill="#D9FFF8" stroke="#D9FFF8" stroke-width="5" stroke-linejoin="round" opacity=".2"/><path d="${E(13,1)}" fill="url(#foamP)" stroke="url(#foamP)" stroke-width="9" stroke-linejoin="round" opacity=".95"/><path d="${E(5,.7)}" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" opacity=".34"/>`;
+      for(let i=0;i<9;i++){const p=(i/9+t*1.15)%1,j=((i*37)%11/5-1),X=x+j*(4+15*p),Y=y+4+L*p*.94,l=7+7*p;h+=`<path d="M${X.toFixed(1)} ${Y.toFixed(1)}q${(j*2.4+Math.sin(i+t*5)*1.5).toFixed(1)} ${(l*.5).toFixed(1)} ${(j*2).toFixed(1)} ${l.toFixed(1)}" fill="none" stroke="#fff" stroke-width="${(2.8-p*1.3).toFixed(1)}" stroke-linecap="round" opacity="${(Math.sin(p*3.1)*.9).toFixed(2)}"/>`}
+    }else{const y=74,L=(88)*(.45+.55*q);
+      for(const c of[1,-1]){const X=x+c*18,o=c*Math.sign(x)>0,w=o?15:9,d2=`M${n1(X-c*12)} ${y+9}Q${n1(X+c*w*.9)} ${y+13} ${n1(X+c*w)} ${y-12}Q${n1(X+c*(w+2+Math.sin(t*5)*1.500))} ${n1(y-L*.45)} ${n1(X+c*w*.55)} ${n1(y-L*.8)}T${X} ${n1(y-L)}L${n1(X-c*8)} ${n1(y-L*.5)}Z`;h+=`<path d="${d2}" fill="#D9FFF8" opacity=".3"/><path d="${d2}" fill="url(#foamP)" stroke="url(#foamP)" stroke-width="7" stroke-linejoin="round"/>`;
+        for(let i=0;i<6;i++){const p=(i/6+t*.95+(c>0?.08:0))%1,Y=y-L*p*.95,xx=X+c*((o?4:0)+(o?8:3)*Math.sin(p*2.6))+((i*29)%7-3)*.8,l=6+6*p;h+=`<path d="M${xx.toFixed(1)} ${Y.toFixed(1)}q${(Math.sin(i*2+t*4)*2).toFixed(1)} ${(-l*.5).toFixed(1)} ${(c*1.2).toFixed(1)} ${(-l).toFixed(1)}" fill="none" stroke="#fff" stroke-width="${(2.9-p*1.4).toFixed(1)}" stroke-linecap="round" opacity="${(Math.sin(p*3.1)*.95).toFixed(2)}"/>`}}
+      h+=`<ellipse cx="${x}" cy="${y+3}" rx="${(17+1.6*Math.sin(t*9)).toFixed(1)}" ry="10" fill="#fff" opacity=".5"/>`}
+    for(let i=0;i<3;i++){const p=(i/3+t*1.7)%1;h+=`<circle cx="${(x+Math.sin(i*2.4+t*3)*4).toFixed(1)}" cy="70" r="${(2.5+6*p).toFixed(1)}" fill="none" stroke="#fff" stroke-width="1.800" opacity="${((1-p)*.8).toFixed(2)}"/>`}
+    o+=`<g opacity="${q.toFixed(2)}">${h}</g>`}
+  return o}
+/* ================= a look under the water =================
+   a round window, only while the anchor works: it falls, the chain comes to lie along the bottom, and when the boat pulls it digs itself in. on the way up the same, backwards.
+   it follows the chain in the picture and never gives a question away: when the anchor slips before we ask, the window is closed */
+let uw={S:null,on:0},uwEl=null;
+const uwDist=()=>{const b=S.boat,c=S.chain;if(!b||!c)return null;const p=onBoat(b,0,-54*(S.k||1));return Math.hypot(p[0]-c[0],p[1]-c[1])};
+const uwEnd=()=>S.scene==='quay'?214:S.scene==='open'?150:103;
+const ANC2=`<path d="M4-3.500C7-15 16-17 25-11" fill="none" stroke="#10293B" stroke-width="5.400" stroke-linecap="round"/><path d="M4-3.500C7-15 16-17 25-11" fill="none" stroke="#A9BCC5" stroke-width="3" stroke-linecap="round"/><path d="M-6-6Q4-9 10-2L19 7Q6 6-2 3Z" fill="#8FA5B0" stroke="#10293B" stroke-width="1.700" stroke-linejoin="round"/><path d="M-3-4.500Q4-6.500 9-1" fill="none" stroke="#DCE8ED" stroke-width="1.500" stroke-linecap="round"/><circle cx="25" cy="-11" r="2.400" fill="#DCE8ED" stroke="#10293B" stroke-width="1.300"/>`;
+const uwClose=()=>{uw.on=0;uwEl?.classList.remove('on')};
+function uwWatch(){
+  if(!LOOK.uw||lv!=='story'||game||!stop||!S.boat){if(uw.on)uwClose();return}
+  const now=performance.now(),d=uwDist(),c=S.chain;
+  if(uw.S!==S){if(uw.on)uwClose();uw={S,on:0,had:!!c,d,c:c&&[...c],u:d==null?0:Math.min(1,d/uwEnd()),fall:-1e5,up:0,dig:0,weed:S.weed?1:0};return}
+  if(!c){if(uw.had){uw.had=0;if(uw.on){uw.up=now;uw.last=now+500}}return}
+  if(!uw.had){Object.assign(uw,{had:1,d,c:[...c],fall:now,last:now,up:0,dig:0,slid:0,weed:S.weed?1:0});return uwOpen()}
+  const mv=Math.hypot(c[0]-uw.c[0],c[1]-uw.c[1]);
+  if(mv>.4&&now-uw.fall>1100*pace()+250){if(!S.weed){uw.c=[...c];uw.d=d;if(uw.on)uwClose();return}uw.slid=(uw.slid||0)+mv}
+  uw.c=[...c];
+  if(Math.abs(d-uw.d)>.35){const out=d>uw.d;if(S.wash||S.haul||uw.on){uw.dir=out?1:-1;uw.last=now;if(!uw.on)uwOpen()}uw.d=d}}
+function uwOpen(){if(!uwEl){uwEl=document.createElement('div');uwEl.id='uw';uwEl.setAttribute('aria-hidden','true');uwEl.innerHTML='<svg viewBox="0 0 150 150"></svg>';$('scene').append(uwEl)}
+  uw.on=1;$('wchip').classList.contains('l')?(uwEl.style.left='auto',uwEl.style.right='8px'):(uwEl.style.left='',uwEl.style.right='');uwEl.firstChild.innerHTML=uwArt();uwEl.classList.add('on');if(!uw.raf){uw.raf=1;requestAnimationFrame(uwLoop)}}
+let uwOdd=0;
+function uwLoop(){uw.raf=0;if(!uw.on)return;const now=performance.now();if(uw.S!==S||$('game').hidden||now-uw.last>1900&&!holding)return uwClose();if(uwOdd^=1)uwEl.firstChild.innerHTML=uwArt();uw.raf=1;requestAnimationFrame(uwLoop)}
+function uwArt(){
+  const now=performance.now(),t=still?.4:now/1000,cl=x=>Math.max(0,Math.min(1,x)),ev=litK(),u0=cl((uw.d||0)/uwEnd());uw.u+=(u0-uw.u)*(still?1:.35);const u=uw.u,bed=119,ax=20,top=33;
+  const f=still?1:cl((now-uw.fall)/(1000*pace())),fk=f*f*(3-2*f),up=uw.up?cl((now-uw.up)/700):0;
+  /* the pull lies along the bottom only when there is a lot of chain out. next step slips: then it never digs in */
+  const no=uw.weed||beats[at+1]?.nm==='העוגן נגרר',haul=uw.dir<0,want=no?0:haul?cl((u-.12)/.3):cl((u-.72)/.26);uw.dig=still?want:uw.dig+Math.max(-.05,Math.min(.05,want-uw.dig));const dg=uw.dig;
+  const bx=46+u*62,by=top+3,slide=uw.weed?Math.min(20,(uw.slid||0)*.45):0,lift=haul?cl((.14-u)/.14):0,ay=f<1?by+10+(bed-by-10)*fk:up?bed-(bed-by-6)*up:bed-lift*3,X=ax+slide,rot=f<1?-74*(1-Math.max(0,(f-.8)/.2)):up?-74*Math.min(1,up*4):-lift*46+dg*9;
+  const an=[f<1||up?bx-8-(bx-8-X)*(up?1-up:fk):X,ay+dg*8],R=rot*D,sh=[an[0]+25*Math.cos(R)+11*Math.sin(R),an[1]+25*Math.sin(R)-11*Math.cos(R)];
+  let ch;if(f<1||up)ch=`M${n1(sh[0])} ${n1(sh[1])}Q${n1((sh[0]+bx)/2+3)} ${n1((sh[1]+by)/2)} ${n1(bx)} ${n1(by)}`;
+  else{const Lx=haul?sh[0]+(bx-sh[0])*.5*cl((u-.2)/.5):sh[0]+Math.max(0,bx-12-sh[0])*(1-.48*dg),y=bed+1;ch=`M${n1(sh[0])} ${n1(sh[1])}Q${n1(sh[0]+5)} ${y} ${n1(Math.max(sh[0]+5,Lx))} ${haul&&u<.25?n1(sh[1]):y}Q${n1(Lx+(bx-Lx)*(.5+.32*(1-dg)*(haul?.2:1)))} ${haul?n1(y-12*(1-u)):y-2} ${n1(bx)} ${n1(by)}`}
+  const weed=[...Array(uw.weed?15:4)].map((_,i)=>{const x=uw.weed?6+i*9.6:[126,133,139,146][i],h=(uw.weed?17:14)+(i*7)%9,s=Math.sin(t*1.7+i)*3;return`<path d="M${x} ${bed+9}Q${n1(x+s*.4)} ${n1(bed+9-h*.6)} ${n1(x+s)} ${n1(bed+7-h)}" fill="none" stroke="${i%2?'#1F6B4C':'#2C8460'}" stroke-width="3.600" stroke-linecap="round"/>`}).join('');
+  const puffT=(now-uw.fall-1000*pace())/900,puff=!still&&puffT>0&&puffT<1?[-1,-.4,.3,1].map((q,i)=>`<circle cx="${n1(X+8+q*22*puffT)}" cy="${n1(bed-2-Math.abs(1-Math.abs(q))*10*puffT)}" r="${n1(3+6*puffT)}" fill="#EBD9A8" opacity="${((1-puffT)*.75).toFixed(2)}"/>`).join(''):'';
+  const plough=!still&&dg>.04&&dg<.96?[0,1,2].map(i=>{const p=(t*1.6+i/3)%1;return`<circle cx="${n1(X+17+p*13)}" cy="${n1(bed-1-p*8)}" r="${n1(2+4*p)}" fill="#EBD9A8" opacity="${((1-p)*.7).toFixed(2)}"/>`}).join(''):'';
+  const bub=!still&&f<1?[0,1,2,3].map(i=>`<circle cx="${n1(an[0]+8+Math.sin(i*2+t*6)*4)}" cy="${n1(an[1]-14-i*11)}" r="${n1(1.6+i*.5)}" fill="none" stroke="#fff" stroke-width="1.200" opacity=".8"/>`).join(''):'';
+  const fish=[0,1,2].map(i=>{const x=((t*9+i*13)%210)-30;return`<path d="M${n1(150-x)} ${n1(66+i*8+Math.sin(t*2+i)*1.5)}q5-3.600 10 0l3.600-2.600v5.200L${n1(160-x)} ${n1(66+i*8+Math.sin(t*2+i)*1.5)}q-5 3.600-10 0Z" fill="#0A4C66" opacity=".5"/>`}).join('');
+  const bobY=still?0:Math.sin(t*2)*1.1;
+  return`<defs><linearGradient id="uwg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${ev>.5?'#2C7FA0':'#45BFD0'}"/><stop offset="1" stop-color="${ev>.5?'#0A3A5C':'#0C5F85'}"/></linearGradient></defs>
+  <path d="M0 0H150V${top+2}H0Z" fill="${ev>.5?'#5E5A8C':'#CDEBF5'}"/><path d="M0 ${top}Q19 ${top-3} 38 ${top}T75 ${top}T112 ${top}T150 ${top}V150H0Z" fill="url(#uwg)"/>
+  <path d="M${20+Math.sin(t*.6)*4} ${top}L4 124H26L40 ${top}ZM${74+Math.sin(t*.5)*5} ${top}L70 126H96L92 ${top}Z" fill="#fff" opacity="${ev>.5?.05:.11}"/>${fish}
+  <path d="M0 ${top}Q19 ${top-3} 38 ${top}T75 ${top}T112 ${top}T150 ${top}" fill="none" stroke="#fff" stroke-width="1.800" opacity=".8"/>
+  <g transform="translate(${n1(bx)} ${n1(top+bobY)})"><path d="M-3-6H58V4Q30 8 6 5Q-2 3-3-6Z" fill="#fff" stroke="#10293B" stroke-width="1.700" stroke-linejoin="round"/><path d="M8-6L17-17H46V-6Z" fill="#fff" stroke="#10293B" stroke-width="1.700" stroke-linejoin="round"/><path d="M15-9L20-14H43V-9Z" fill="#1F4E66"/><path d="M2 0H56" stroke="#17678C" stroke-width="1.800"/></g>
+  <path d="M0 ${bed}Q36 ${bed-3} 74 ${bed}T150 ${bed-1}V150H0Z" fill="#E3CD93"/><path d="M8 132q10-3 20 0M52 137q12-3 24 0M98 131q10-3 20 0M30 144q10-2 20 0M84 145q10-2 20 0" fill="none" stroke="#B99A5B" stroke-width="1.700" stroke-linecap="round" opacity=".7"/>
+  <path d="${ch}" fill="none" stroke="#0B2B3C" stroke-width="4" stroke-linecap="round" opacity=".85"/><path d="${ch}" fill="none" stroke="#C3D3DA" stroke-width="2.300" stroke-dasharray="3.400 2.300"/>
+  ${uw.weed?'':weed}${slide?`<path d="M${ax+4} ${bed+3}H${n1(X+10)}" stroke="#A98B4E" stroke-width="3" stroke-linecap="round" opacity=".8"/>`:''}
+  <g transform="translate(${n1(an[0])} ${n1(an[1])}) rotate(${n1(rot)})">${ANC2}</g>${uw.weed?weed:''}
+  ${dg>.05?`<path d="M${n1(X-18)} ${bed-.5}Q${n1(X-7)} ${n1(bed-4*dg)} ${n1(X+6)} ${n1(bed-1.500-3*dg)}T${n1(X+34)} ${bed-.5}V${bed+20}H${n1(X-18)}Z" fill="#E3CD93" opacity="${(.78*Math.min(1,dg*2)).toFixed(2)}"/><path d="M${n1(X-14)} ${n1(bed-.5-1.500*dg)}Q${n1(X-5)} ${n1(bed-4.500*dg)} ${n1(X+7)} ${n1(bed-1.500-3*dg)}T${n1(X+30)} ${bed}" fill="none" stroke="#B99A5B" stroke-width="1.700" stroke-linecap="round" opacity=".85"/>`:''}${puff}${plough}${bub}`}
 function moving(s){return gOf(pieces(s))}
 let drawn={g:null,P:[]};
 function drawMoving(){const P=pieces(S),l=$('ly2');let g=l&&l.firstElementChild;if(!l)return;
@@ -845,8 +947,8 @@ let feelT=0,moveOn=0;
 function rock(x,y,r,ms=900){if(still||!S.boat)return;N.on={S,x,y,r,t:performance.now(),ms};if(!feelT)feelT=requestAnimationFrame(feelStep)}
 function feelStep(){feelT=0;const n=N.on,now=performance.now();let more=Object.values(twang).some(t=>now-t<640);
   if(n){const t=now-n.t;if(t>=n.ms||n.S!==S){N.on=null;N.x=N.y=N.r=0}else{const e=Math.exp(-t/(n.ms*.3))*Math.sin(t/n.ms*4*Math.PI);N.x=n.x*e;N.y=n.y*e;N.r=n.r*e;more=true}}
-  if($('game').hidden)return;drawMoving();if((more||crewBusy)&&!feelT)feelT=requestAnimationFrame(feelStep)}
-function repaint(){drawMoving();leaveWake();if(!feelT&&!still&&crewBusy)feelT=requestAnimationFrame(feelStep);if(!feelT&&!still&&Object.values(twang).some(t=>performance.now()-t<60))feelT=requestAnimationFrame(feelStep)}
+  if($('game').hidden)return;drawMoving();if((more||crewBusy||washBusy)&&!feelT)feelT=requestAnimationFrame(feelStep)}
+function repaint(){drawMoving();leaveWake();uwWatch();if(!feelT&&!still&&(crewBusy||washBusy))feelT=requestAnimationFrame(feelStep);if(!feelT&&!still&&Object.values(twang).some(t=>performance.now()-t<60))feelT=requestAnimationFrame(feelStep)}
 /* ---- the pace, and a tap that skips ---- */
 const PACES={slow:.95,mid:.62,fast:.4};let rush=0,quiet=0,tweens=0;const waits=new Set(),pace=()=>PACES[SET.p]||PACES.mid;
 const wait=(ms,own)=>{const r=run;return new Promise(ok=>{if(rush&&!own)return setTimeout(()=>{if(r===run)ok()},0);const w={go(){clearTimeout(t);waits.delete(w);if(r===run)ok()}},t=setTimeout(w.go,ms*(own||pace()));if(!own)waits.add(w)})};
@@ -1233,7 +1335,7 @@ const ASHORE=[
   w:'פקודה שלא שמעו היא פקודה שלא ביצעו. מכבים לפני כל תמרון, ומדליקים שוב כשקשורים.',en:'slines',async play(i){if(i===0){S.marks=[{x:200,y:60,t:'״היכון, ימין״',z:20}];touch();await wait(700);S.marks=[...S.marks,{x:290,y:200,t:'״מוכן ימין!״',c:'#177A46',z:17}];touch()}else{S.marks=[...S.marks,{x:200,y:180,t:'״מה הוא אמר?״',c:'#C8301F',z:19}];touch()}}}),
  ()=>({q:'הסירה ליד הרציף, ואתם יורדים. מה ביד?',s:{scene:'quay',boat:{...QUAY},chain:[200,-60],gear:{fs:1,fp:1,ls:'ok',lp:'ok'},over:man(214,261,'#F7C948')},o:['כלום. את החבל מוסרים אחר כך','החבל, כרוך על היד','החבל והפנדר'],
   w:'צריך שתי ידיים כדי לרדת, וחבל שנמתח פתאום מושך למים. יורדים בצעד, לא בקפיצה.',en:'sternto',more:'מי שכבר על הרציף אומר ״מוכן״, ורק אז מוסרים לו את החבל מהסירה.',
-  async play(i){if(i===0){await tween(900,k=>{S.over=man(214+30*k,270+58*k,'#F7C948')});await tieQ('s')}else{S.L.s={to:[222,290],slack:.2};await tween(700,k=>{S.over=man(214+26*k,270+12*k,'#F7C948')});S.over=swimmer(244,284,'#F7C948');repaint()}}}),
+  async play(i){if(i===0){await tween(1900,k=>{S.over=stepOver(k,214,261,244,328)});await tieQ('s')}else{S.L.s={to:[222,290],slack:.2};await tween(700,k=>{S.over=man(214+26*k,270+12*k,'#F7C948')});S.over=swimmer(244,284,'#F7C948');repaint()}}}),
  ()=>({q:'קשרנו חבל אחד לרציף. מכבים מנועים?',s:{scene:'quay',wind:60,boat:{...QUAY},chain:[200,-60],gear:{fs:1,fp:1,lp:'ok'},L:{s:{to:ROCK.quay.s}}},o:['לא, רק כשהכול קשור ומתוח','כן, הגענו','כן, אם אין רוח'],
   w:'חבל אחד לא מחזיק סירה. עד שהכול קשור, המנוע הוא הגיבוי שלנו. הסקיפר אומר מתי מכבים.',en:'fast',async play(i){if(i===0)return tieQ('p');const b=S.boat;await tween(1100,k=>{S.boat=swing(b,...ROCK.quay.s,9*k)})}}),
  ()=>({q:'השרשרת נתקעה בכננת העוגן.',s:{scene:'open',big:1,boat:{x:200,y:236,r:0},chain:[200,-60],marks:[{x:296,y:142,t:'תקוע!',c:'#C8301F',z:20}]},o:['עוצרים, ידיים רחוק, וקוראים לסקיפר','דוחפים אותה ברגל','משחררים מהר ביד'],
@@ -1367,7 +1469,7 @@ function tfRound(f){
 const show=o=>{S={rot:0,wind:null,L:{},handles:[],...o};paint()};
 const bayS=o=>show({scene:'bay',wind:60,boat:{...HOME},chain:ANCHOR,...o}), quayS=o=>show({scene:'quay',boat:{...QUAY},chain:[200,-60],gear:{fs:1,fp:1},...o}), alongS=o=>show({scene:'along',big:1,boat:{...LYING},gear:{fs:1},al:{},...o});
 const tag=(...m)=>{S.marks=m;touch()};
-const tieQ=k=>{const to=ROCK.quay[k];return tween(420,t=>{S.L[k]={to:mix(cleat(S.boat,k),to,t),slack:.8*(1-t)}})};
+const tieQ=async k=>{const to=ROCK.quay[k];if(!still&&!rush){thr={S,k,ms:THROWT*pace(),t:performance.now()+300*pace()};await tween(300,()=>{})}await tween(THROWT,t=>{S.L[k]={to:mix(cleat(S.boat,k),to,t),slack:.8*(1-t)}});await tween(260,t=>{S.L[k]={to,slack:.3*Math.sin(t*3.14)}})};
 /* each question: the question, then its steps: [words, what moves] */
 const WHY={
  boat:[
@@ -1585,7 +1687,7 @@ const STOPS=[
   {pre:async()=>{S.marks=[];touch();await cam(200,60,470,700)},t:'עוגן למים, רחוק מהרציף. ונסוגים.',hold:'אחורה, לאט',ms:3600,f:k=>{S.chain=[200,-60];S.wash=1;S.boat={x:200,y:-6+218*k,r:0};setView([200-(235-35*k),60+110*k-(235-35*k),470-70*k,470-70*k]);const m=k<.45?'10 מטר':k<.65?'5':k<.8?'3':k<.93?'1':'עצור!';S.marks=[say(200,S.boat.y+100>262?262:S.boat.y+100,m,k<.93?'#10293B':'#C8301F',22)];touch()},rest:()=>{S.wash=0},act:async()=>{S.wash=0;repaint();await wait(500);S.marks=[];touch()},why:'מההגה לא רואים את פינות הירכתיים. מי שעומד מאחור סופר מטרים בקול, עד ״עצור!״.'},
   {side:1,t:'שני חבלים מוכנים. לאיזה צד זורקים קודם?',tap:{s:[272,338,'ימין',ROCK.quay.s],p:[128,338,'שמאל',ROCK.quay.p]},ok:c.w,act:async(id,ok)=>{if(ok){S.marks=[say(200,130,'צד הרוח','#177A46')];touch();return wait(500)}await tieQ(id);S.L[id].slack=.5;const b={...S.boat};await tween(1400,k=>{S.boat=swing(b,200,-60,driftDir()*11*k)});S.bang=onBoat(S.boat,driftDir()>0?-42:42,20);repaint()},y:'צד הרוח ראשון, גם כאן.',n:`הרוח באה מ${c.W}, ודחפה אותנו אל השכן. קודם הצד שלה.`,en:'wind',why:'במרינה השכן קרוב מאוד. החבל בצד הרוח נמתח ומרחיק אותנו ממנו, והשני יכול לחכות.',tw:'quay'},
   {side:1,pre:()=>{S.marks=[];touch()},t:`הסקיפר: ״היכון, ${c.W}...״`,cue:{t:`הסקיפר: ״זרוק ${c.W}!״`,btn:'זורקים'},act:async(id,ok)=>{if(ok){await tieQ(c.w);S.marks=[say(200,130,'״תפוס!״','#177A46')];touch();return wait(600)}const p=cleat(S.boat,c.w);await tween(600,k=>{S.L[c.w]={to:[p[0]+c.g*16*k,p[1]+36*k],slack:1.2*k}});await wait(300)},y:'בדיוק בזמן. חיכיתם ל״זרוק״.',n:'״היכון״ זה עוד לא ״זרוק״. החבל נפל למים, ליד המדחף.',en:'slines',why:'רק הסקיפר יודע מתי הסירה קרובה מספיק. לא זורקים בגלל מי שצועק מהרציף.',tw:'abort'},
-  {pre:async()=>{S.marks=[];touch();S.over=man(214,261,'#F7C948');repaint();await cam(206,260,240,800)},t:'קרובים מספיק לרדת לרציף. מה ביד?',opts:['כלום. את החבל מוסרים אחר כך','החבל, כרוך על היד'],act:async i=>{if(!i)return tween(900,k=>{S.over=man(214+22*k,268+58*k,'#F7C948')});await tween(600,k=>{S.over=man(214+20*k,268+14*k,'#F7C948')});S.over=swimmer(236,286,'#F7C948');repaint();await wait(400)},y:'שתי ידיים פנויות, צעד אחד, ואתם על הרציף.',n:'החבל נמתח ומשך אתכם למים.',why:'הסירה זזה גם כשהיא נראית עומדת. יורדים בצעד, לא בקפיצה, ורק אחר כך מקבלים את החבל.',tw:'step',
+  {pre:async()=>{S.marks=[];touch();S.over=man(214,261,'#F7C948');repaint();await cam(206,260,240,800)},t:'קרובים מספיק לרדת לרציף. מה ביד?',opts:['כלום. את החבל מוסרים אחר כך','החבל, כרוך על היד'],act:async i=>{if(!i)return tween(1900,k=>{S.over=stepOver(k,214,261,236,326)});await tween(600,k=>{S.over=man(214+20*k,268+14*k,'#F7C948')});S.over=swimmer(236,286,'#F7C948');repaint();await wait(400)},y:'שתי ידיים פנויות, צעד אחד, ואתם על הרציף.',n:'החבל נמתח ומשך אתכם למים.',why:'הסירה זזה גם כשהיא נראית עומדת. יורדים בצעד, לא בקפיצה, ורק אחר כך מקבלים את החבל.',tw:'step',
    alt:[{t:'איך יורדים מהסירה לרציף?',opts:['בצעד, בידיים פנויות','בקפיצה, עם החבל ביד'],n:'קפיצה עם חבל נגמרת במים.'}]},
   {pre:()=>cam(200,190,400,700),t:'ועכשיו החבל השני.',go:'קושרים',act:async()=>{await tieQ(c.l);await wait(300)},why:'עוגן מלפנים ושני חבלים מאחור. המנוע נשאר דולק עד שהסקיפר אומר שהכול קשור.'},
  ]},
@@ -1716,7 +1818,7 @@ function lineSway(){lineScene(0);const s=S;let t=0;if(!still)loop(dt=>{if(S!==s)
 const GN='#177A46', RD='#C8301F';
 const moAll=m=>({s:{...m},p:{...m}}), sternTied=()=>({s:{to:ROCK.quay.s},p:{to:ROCK.quay.p}});
 /* carrying the thin line from the stern to the bow, outside the rail; the thick one comes after it */
-async function walkMo(k,ms=1900){const g=k==='s'?1:-1;await tween(ms,q=>{const y=258-120*q;S.mo[k]={m:'up',to:[200+g*(58-22*Math.max(0,q-.8)*5),y]};S.over=man(200+g*32,Math.max(158,y+4),'#8A4FD0')});S.mo[k]={m:'bow',sl:1.1};S.over=man(200+g*27,158,'#8A4FD0');repaint()}
+async function walkMo(k,ms=1900){const g=k==='s'?1:-1;await tween(ms,q=>{const y=258-120*q;S.mo[k]={m:'up',to:[200+g*(58-22*Math.max(0,q-.8)*5),y]};S.over=man(200+g*32,Math.max(158,y+4),'#8A4FD0','hold')});S.mo[k]={m:'bow',sl:1.1};S.over=man(200+g*27,158,'#8A4FD0');repaint()}
 const moScene=(o={})=>{sc({scene:'quay',boat:{...QUAY},gear:{fs:1,fp:1},mo:moAll({m:'bow',sl:0}),L:sternTied(),...o});cam(200,142,450)};
 /* tied on the cleat, with some slack: how the stern waits for the mooring */
 const LS=1,looseQ=k=>{const to=ROCK.quay[k];return tween(420,t=>{S.L[k]={to:mix(cleat(S.boat,k),to,t),slack:1.5-(1.5-LS)*t}})},looseTied=()=>({s:{to:ROCK.quay.s,slack:LS},p:{to:ROCK.quay.p,slack:LS}});
@@ -1860,7 +1962,7 @@ const RUN={
   {nm:'ההכנות',to:'bay',pre:no,t:'לפני שמורידים עוגן, מה מכינים?',opts:['שני חבלים ארוכים ודינגי במים','כלום, קודם עוגן'],act:async i=>{if(i)return wait(400);S.gear={zig:1};S.dinghy={x:200,y:150,r:0,line:'zig',empty:1};const d=S.dinghy;await tween(800,k=>{S.dinghy={...d,y:150+44*k}});await wait(300)},y:'בחוץ יש זמן לזה.',n:'אחרי העוגן הרוח כבר דוחפת, ואין מי שיחפש חבל.',why:'את מה שהכנו בחוץ לא צריך לחפש בלחץ. החבל הראשון מחכה בדינגי, בזיגזג.'},
   talkQ(c),
   sand?{nm:'העוגן',to:'bay',pre:()=>{no();return cam(200,80,300,800)},t:'מתחתינו חול בהיר. כאן?',opts:['כן, מורידים עוגן','לא, מחפשים עשב כהה'],act:async i=>{if(i)return wait(400);await dropAt();},y:'״בקרקעית!״',n:'על עשב העוגן מחליק. חול בהיר זה בדיוק מה שרצינו.',en:'drop',why:'בחול העוגן ננעץ. עשב ים נראה כמו כתם כהה, ושם הוא לא תופס.'}
-   :{nm:'העוגן',to:'bay',pre:async()=>{no();S.under=weedy([[200+q*D1,20,D2,44]]);const b={...S.boat};await tween(900,k=>{S.boat={...b,x:200+q*D1*k}});await cam(200+q*D1/2,80,320,600)},t:'מתחתינו כתם כהה. כאן?',opts:['לא, מחפשים חול בהיר','כן, מורידים עוגן'],act:async i=>{const x=200+q*D1;if(i){await tween(700,k=>{S.chain=[x,30-8*Math.sin(k*3.14)]});await tween(1100,k=>{S.boat={x,y:84+44*k,r:0};S.chain=[x,28+40*k]});S.marks=[say(x-q*20,150,'נגרר!',RD)];touch();return wait(500)}await tween(1000,k=>{S.boat={x:x+(200-x)*k,y:84,r:0}});await dropAt();},y:'זזנו קצת, והעוגן תפס.',n:'זה עשב, והעוגן נגרר עליו.',en:'drop',why:'בחול העוגן ננעץ. עשב ים נראה כמו כתם כהה, ושם הוא לא תופס.'},
+   :{nm:'העוגן',to:'bay',pre:async()=>{no();S.under=weedy([[200+q*D1,20,D2,44]]);const b={...S.boat};await tween(900,k=>{S.boat={...b,x:200+q*D1*k}});await cam(200+q*D1/2,80,320,600)},t:'מתחתינו כתם כהה. כאן?',opts:['לא, מחפשים חול בהיר','כן, מורידים עוגן'],act:async i=>{const x=200+q*D1;if(i){S.weed=1;await tween(700,k=>{S.chain=[x,30-8*Math.sin(k*3.14)]});await tween(1100,k=>{S.boat={x,y:84+44*k,r:0};S.chain=[x,28+40*k]});S.marks=[say(x-q*20,150,'נגרר!',RD)];touch();return wait(500)}await tween(1000,k=>{S.boat={x:x+(200-x)*k,y:84,r:0}});await dropAt();},y:'זזנו קצת, והעוגן תפס.',n:'זה עשב, והעוגן נגרר עליו.',en:'drop',why:'בחול העוגן ננעץ. עשב ים נראה כמו כתם כהה, ושם הוא לא תופס.'},
   {t:'נסוגים, ומהחרטום סופרים שרשרת.',pre:()=>{no();S.chain=ANCHOR;return cam(200,195,410,800)},hold:'אחורה, לאט',ms:2400,f:k=>{S.wash=1;S.boat={x:200,y:84+101*k,r:0};if(S.dinghy)S.dinghy={...S.dinghy,y:194+74*k};countOut(k,[5,10,15,20,25])},rest:()=>{S.wash=0},act:async()=>{S.wash=0;countEnd();S.under='';repaint()},why:'לאט, עד שהשרשרת נמתחת והעוגן ננעץ. ובינתיים מסתכלים אחורה.'},
   ...slipQ(c),
   {nm:'החבל הראשון',to:'bay',pre:async()=>{const b={...S.boat};await tween(900,k=>{S.boat=swing(b,...ANCHOR,g*6*k)})},t:'לאיזה סלע הולך החבל הראשון?',tap:{s:[...R.s,'הסלע מימין'],p:[...R.p,'הסלע משמאל']},ok:c.w,act:async(id,ok)=>{if(!ok){S.dinghy=null;S.L[id]={to:R[id],slack:.4};repaint();return drift(c.pl==='bay'?20:12,1300)}const b={...S.boat};await tween(500,k=>{S.boat={x:b.x+(200-b.x)*k,y:b.y+(185-b.y)*k,r:b.r*(1-k)}});S.marks=[say(200,85,'צד הרוח',GN)];touch();await wait(500)},y:'צד הרוח ראשון.',n:`החבל הזה רפוי, והרוח מ${c.W} לקחה אותנו.`,en:'line',why:'החבל בצד הרוח נמתח ומחזיק. בצד השני הוא רק מתרופף.'},
@@ -1880,7 +1982,7 @@ const RUN={
   {nm:'החבל הראשון',to:'marina',pre:no,t:'איזה חבל קושרים ראשון?',tap:{s:[272,338,'ימין',ROCK.quay.s],p:[128,338,'שמאל',ROCK.quay.p]},ok:c.w,act:async(id,ok)=>{if(ok){S.marks=[say(200,130,'צד הרוח',GN)];touch();return wait(500)}await tieQ(id);S.L[id].slack=.5;const b={...S.boat};await tween(1200,k=>{S.boat=swing(b,200,-60,driftDir()*11*k)});S.bang=onBoat(S.boat,driftDir()>0?-42:42,20);repaint()},y:'צד הרוח ראשון.',n:`הרוח מ${c.W} דחפה אותנו אל השכן.`,en:'wind',why:'החבל בצד הרוח נמתח ומרחיק אותנו מהשכן בצד השני.'},
   {nm:'״זרוק״',to:'marina',kn:'cleat',pre:()=>{no();S.marks=[say(200,358,'״נו, זרוק כבר!״',undefined,15)];touch()},t:'מישהו על הרציף צועק. הסקיפר עוד לא.',cue:{t:`הסקיפר: ״זרוק ${c.W}!״`,btn:'זורקים',ms:2300},act:async(id,ok)=>{no();if(ok){await tieQ(c.w);return cheer(`״${c.W} קשור!״`)()}const p=cleat(S.boat,c.w);await tween(600,k=>{S.L[c.w]={to:[p[0]+c.g*16*k,p[1]+36*k],slack:1.2*k}});await wait(300)},y:'חיכיתם לסקיפר.',n:'מוקדם מדי, והחבל במים. מקשיבים רק לסקיפר.',en:'slines',why:'רק הסקיפר יודע מתי הסירה קרובה מספיק, ומתי המדחף עומד.'},
   surprise(c,'quay'),
-  {nm:'הירידה לרציף',to:'marina',pre:async()=>{no();S.o1=S.over||'';S.over=man(214,261,'#F7C948');repaint();await cam(206,250,280,700)},t:'צריך מישהו על הרציף. איך יורדים?',opts:['בצעד, בידיים פנויות','בקפיצה, עם החבל ביד'],act:async i=>{if(!i)return tween(900,k=>{S.over=man(214+22*k,261+65*k,'#F7C948')});await tween(600,k=>{S.over=man(214+20*k,261+21*k,'#F7C948')});S.over=swimmer(236,286,'#F7C948');repaint();await wait(400)},y:'ועכשיו מוסרים לו את החבל.',n:'החבל משך אותו, והוא במים.',why:'אם צריך לקפוץ, זה עוד רחוק מדי. קודם רגליים על הרציף, ואז חבל.'},
+  {nm:'הירידה לרציף',to:'marina',pre:async()=>{no();S.o1=S.over||'';S.over=man(214,261,'#F7C948');repaint();await cam(206,250,280,700)},t:'צריך מישהו על הרציף. איך יורדים?',opts:['בצעד, בידיים פנויות','בקפיצה, עם החבל ביד'],act:async i=>{if(!i)return tween(1900,k=>{S.over=stepOver(k,214,261,236,326)});await tween(600,k=>{S.over=man(214+20*k,261+21*k,'#F7C948')});S.over=swimmer(236,286,'#F7C948');repaint();await wait(400)},y:'ועכשיו מוסרים לו את החבל.',n:'החבל משך אותו, והוא במים.',why:'אם צריך לקפוץ, זה עוד רחוק מדי. קודם רגליים על הרציף, ואז חבל.'},
   {pre:()=>{no();return cam(200,190,400,700)},t:'והחבל השני.',go:'קושרים',act:async()=>{await tieQ(c.l);await cheer('״שניהם קשורים!״')()},why:'עוגן מלפנים, שני חבלים מאחור, והסירה באמצע.'},
   fin(lastQ('quay')),
  ],
@@ -1918,14 +2020,73 @@ MORE.push({id:'full',tp:'marina',full:1,n:'תמרון שלם',k:'',make:c=>{cons
   /* whoever has done a few gets a second surprise */
   if((visits.full||0)>1){const i=b.findIndex(x=>x.nm==='הפתעה');if(i>0&&i<b.length-2)b.splice(i+2,0,surprise(c,c.pl))}
   /* the dinghy is already at the rock when we ask what's next */
-  const d=b.find(x=>x.nm==='הדינגי');if(d){d.pre=async()=>{no();if(!S.dinghy)S.dinghy={x:200,y:268,r:0,line:'zig'};S.dinghy.empty=0;await moveDin(200+c.g*52,272,c.g*90,450);await goRock(c.w,1.2,'zig')}}
+  dressB(b,c);sow(b,c);if(c.pl==='bay'&&(DILF==='place'||!DILF&&Math.random()<.5)){const i=b.findIndex(x=>x.nm==='ההכנות'),q=dilemma(c,'bay','start');if(q&&i>0)b.splice(i,0,q)}
   return b}});
+/* ================= dilemmas in the whole manoeuvre =================
+   a moment with two ways that both look possible. at = where it comes: in (before we reverse), tie (before the first rope), mid (after the surprise), end (before the last step).
+   any = both ways are right, and the way goes on differently. y is then written by the choice */
+let lastDil=[],DILF='';
+const dinAt=(x,y,r,o={})=>({x,y,r,...o});
+/* the neighbour on the side the wind pushes us to: where his near side is */
+const dilemma=(c,pl,where)=>{const g=c.g,lee=c.l==='s'?'ימינה':'שמאלה';
+ const all={
+  tow:{on:'crowd quay',at:'tie',t:'רוח חזקה דוחפת אותנו אל השכן, והדינגי במים. איפה הוא יעזור?',
+   pre:async()=>{no();const b={...S.boat};S.b0=b;S.d0=S.dinghy;S.dinghy=pl==='quay'?dinAt(200+g*72,96,180):dinAt(200+g*30,b.y+104,0);await tween(1100,k=>{S.boat={...b,x:b.x-g*20*k,r:-g*5*k}});S.v0=S.v0||[...view];await cam(200,b.y-8,pl==='crowd'?330:340,600)},
+   tap:()=>{const b=S.boat;return{up:[b.x+g*(pl==='crowd'?78:84),b.y-66,'מצד הרוח, מושך'],gap:[b.x-g*(pl==='crowd'?52:58),b.y+10,'בינינו לבין השכן']}},ok:'up',
+   act:async(id,ok)=>{const b={...S.boat},d={...S.dinghy},a=S.b0;if(!ok){const x=b.x-g*54;await tween(1100,k=>{S.dinghy=dinAt(d.x+(x-d.x)*k,d.y+(b.y+14-d.y)*k,-g*20*(1-k))});await tween(700,k=>{S.boat={...b,x:b.x-g*7*k}});S.bang=[x,b.y+6];repaint();return wait(500)}
+    const bow=()=>onBoat(S.boat,g*31,-60),q=[b.x+g*84,b.y-60];await tween(1300,k=>{const e=[d.x+(q[0]-d.x)*k+g*34*Math.sin(k*3.14),d.y+(q[1]-d.y)*k];S.dinghy=dinAt(e[0],e[1],g*62*k)});
+    const D0={...S.dinghy},o=S.over||'';await tween(1700,k=>{S.boat={...b,x:b.x+(a.x-b.x)*k,r:b.r*(1-k)};S.dinghy={...D0,x:D0.x+g*20*k,line:0};const p=bow();S.over=o+thin(`M${p}L${S.dinghy.x-g*12} ${S.dinghy.y+7}`,2.600)});S.marks=[say(200,Math.max(view[1]+34,a.y-104),'״מתרחקים מהשכן!״',GN)];touch();await wait(700);S.over=o;S.boat={...a};S.dinghy=S.d0||null;S.marks=[];repaint();touch();const v=S.v0;S.v0=null;await cam(v[0]+v[2]/2,v[1]+v[3]/2,v[2],500)},
+   y:'הוא מושך את החרטום נגד הרוח, ויש לנו זמן לקשור.',n:'הרוח מצמידה את הסירות, והדינגי נתקע ביניהן.',kn:null,why:'דינגי לא נכנס בין שתי סירות, כי שם אין לו לאן לברוח. מצד הרוח יש לו מקום, וחבל מהחרטום מספיק כדי להחזיק אותנו. לדחוף מהצד השני אפשר רק כשיש מרווח גדול.',to:'tug'},
+  again:{on:'quay moor',at:'in',t:'עוד לא נכנסנו, ומשב חזק מסיט אותנו הצידה. מה עושים?',opts:['יוצאים ומתחילים שוב','ממשיכים, כבר כמעט שם'],
+   pre:async()=>{no();const b={...S.boat};S.b0=b;await tween(1100,k=>{S.boat={...b,x:b.x-g*30*k,r:-g*9*k,y:b.y+26*k}})},
+   act:async i=>{const b={...S.boat},a=S.b0;S.wash=1;if(i){await tween(1300,k=>{S.boat={...b,y:b.y+104*k,x:b.x-g*22*k}});S.wash=0;S.bang=[b.x-g*66,b.y+152];repaint();return wait(400)}
+    await tween(1200,k=>{S.boat={x:b.x+(a.x-b.x)*k,y:b.y+(a.y-56-b.y)*k,r:b.r*(1-k)}});await tween(900,k=>{S.boat={...a,y:a.y-56+56*k}});S.wash=0;S.boat={...a};repaint()},
+   y:'בפעם השנייה נכנסים ישר.',n:'נכנסנו עקום, והשכן קרוב מדי.',kn:null,why:'ניסיון שני לוקח שתי דקות, וכניסה עקומה משאירה סימן בדופן. הסקיפר מחליט, ואתם אומרים לו מה רואים מהצד שלכם.',to:'marina'},
+  place:{on:'bay',at:'start',any:1,t:'שני מקומות פנויים. איפה עוגנים?',opts:['בפינה מוגנת, צמוד לשכנים','במקום רחב, שחשוף יותר לרוח'],pre:()=>no(),
+   act:async i=>{if(!i){const n={...ctx,pl:'crowd'},nb=RUN.crowd(n);ctx=n;const j=nb.findIndex(x=>x.nm==='ההכנות');beats.splice(at+1,beats.length,...dressB(nb.slice(j),n,1));S.scene='crowd';paint();setView(view);windChip()}S.marks=[say(200,view[1]+40,i?'״יש מקום, ויש גם רוח״':'״פינה שקטה, ושכנים קרובים״',undefined,16)];touch();await wait(1300);S.marks=[];touch()},
+   y:i=>i==='o0'?'הולכים על הפינה המוגנת. עכשיו השכנים קרובים, אז כל תזוזה חשובה.':'הולכים על המקום הרחב. יש מקום לטעות, והחבל בצד הרוח יעבוד קשה.',kn:null,why:'אין כאן תשובה אחת. פינה מוגנת שקטה יותר בלילה, אבל אין בה מקום להסתובב. מקום רחב סולח על טעויות, אבל מרגישים בו כל רוח. הסקיפר בוחר לפי התחזית.',to:'bay'},
+  two:{on:'bay crowd quay moor',at:'mid',t:'פנדר נפל למים, וחבל נסחף אל המדחף. במה מטפלים קודם?',
+   pre:()=>{no();const r=ptOn(-g*31,72),f=ptOn(g*64,-4);S.p0=[r,f];overAdd(prop(r[0],r[1],1)+thin(`M${ptOn(-g*36,50)}Q${ptOn(-g*62,66)} ${r[0]-g*10} ${r[1]+4}`,3)+`<g transform="translate(${f}) rotate(70)">${fend(0,0)}</g>`)},
+   tap:()=>{const[r,f]=S.p0;return{rope:[r[0]-g*6,r[1]+2,'החבל ליד המדחף'],fen:[f[0],f[1],'הפנדר במים']}},ok:'rope',
+   act:async(id,ok)=>{const[r,f]=S.p0;if(!ok){S.bang=[...r];S.marks=[say(r[0],r[1]-36,'נכרך!',RD,16)];repaint();touch();return wait(600)}const F=`<g transform="translate(${f}) rotate(70)">${fend(0,0)}</g>`;S.marks=[say(200,Math.max(view[1]+34,S.boat.y-100),'״ניוטרל!״',GN)];touch();S.over=S.o0+prop(r[0],r[1],0)+F;repaint();await wait(700);S.over=S.o0+F;repaint();await wait(500);overOff()},
+   y:'המדחף עצר, החבל חזר לסיפון, והפנדר חיכה.',n:'הפנדר צף יפה. החבל כבר על המדחף.',kn:'fender',why:'שואלים מה יחמיר מהר יותר. חבל על המדחף משאיר אותנו בלי מנוע באמצע התמרון. פנדר צף, ואוספים אותו אחר כך.',to:'help'},
+  drag:{on:'bay swing buoy',at:'end',t:'לילה. העוגן של השכן לא מחזיק, והסירה שלו מתקרבת אלינו. מה קודם?',opts:['קוראים לסקיפר, מעירים את השכן ומכינים פנדרים','מחכים לראות אם היא תיעצר'],
+   pre:async()=>{no();S.u0=S.under||'';const f=k=>`<g transform="translate(${200+g*(172-70*k)} ${S.boat.y-70+44*k}) rotate(${-g*14})">${mono(0,0,'#B5533C')}</g>`;S.n0=1;S.under=veil+S.u0+f(0);repaint();await tween(1800,k=>{S.under=veil+S.u0+f(k)})},
+   act:async i=>{const f=k=>`<g transform="translate(${200+g*(172-70*k)} ${S.boat.y-70+44*k}) rotate(${-g*14})">${mono(0,0,'#B5533C')}</g>`;if(i){await tween(900,k=>{S.under=veil+S.u0+f(1+.36*k)});S.bang=[S.boat.x+g*50,S.boat.y-24];repaint();return wait(400)}S.under=veil+beam(200+g*102,S.boat.y-26)+S.u0+f(1);S.marks=[say(200,Math.max(view[1]+36,S.boat.y-108),'״היי! אתם נגררים!״',undefined,16)];repaint();touch();await wait(900);await tween(1500,k=>{S.under=veil+S.u0+f(1-1.6*k)});S.under=S.u0;S.marks=[];repaint();touch()},
+   y:'השכן התעורר, התניע והתרחק.',n:'השכן ישן, והסירה שלו ממשיכה לזוז.',kn:'fender',why:'קוראים חזק ומאירים עליו. תולים פנדרים בצד שלו, ואף אחד לא דוחף בידיים. הסקיפר מחליט אם אנחנו אלה שזזים.',to:'night'},
+  scope:{on:'crowd',at:'in',t:'צפוף כאן. כמה שרשרת משחררים?',opts:['בערך כמו השכנים, ואז חבלים לחוף','כמה שיותר, שיחזיק חזק'],pre:()=>no(),
+   act:async i=>{const b={...S.boat};if(!i){S.marks=[say(200+g*118,250,'״שחררנו 30 מטר״',undefined,14)];touch();return wait(1100)}await tween(1300,k=>{S.boat={...b,x:b.x-g*34*k,y:b.y+30*k,r:-g*20*k}});S.bang=[b.x-g*84,b.y+26];repaint();await wait(300)},
+   y:'שואלים את השכנים, וכולם זזים יחד.',n:'שרשרת ארוכה עושה עיגול גדול, והשכנים בתוכו.',kn:null,why:'שרשרת ארוכה מחזיקה טוב יותר, אבל הסירה גם מסתובבת רחוק יותר. לכן במפרץ צפוף שואלים שכן כמה הוא שחרר, לא משחררים פחות ממה שהעומק דורש, ומוסיפים חבלים לחוף שעוצרים את הסיבוב.',to:'bay'},
+  hand:{on:'quay',at:'tie',t:`הרוח באה מ${c.W}. מישהו על הרציף מבקש דווקא את החבל השני. מה עושים?`,opts:[`״תודה! קודם ${c.W}״`,'זורקים לו, הוא כבר מוכן'],
+   pre:()=>{no();const x=200-g*62;S.o1=S.over||'';S.over=S.o1+man(x,330,'#D8362B');S.marks=[say(x-g*16,364,'״תביאו!״',undefined,15)];repaint();touch()},
+   act:async i=>{S.marks=[];touch();const x=200-g*62;if(!i){await tween(1100,k=>{S.over=S.o1+man(x+g*124*k,330,'#D8362B')});await wait(500);S.over=S.o1;repaint();return}await tieQ(c.l);const b={...S.boat};await tween(1100,k=>{S.boat={...b,x:b.x-g*22*k,r:-g*8*k}});S.bang=[b.x-g*76,b.y];repaint();await wait(300)},
+   y:'הוא עבר צד ומחכה לחבל הנכון.',n:'החבל הזה רפוי, והרוח לוקחת אותנו.',kn:'cleat',why:'מי שעומד על הרציף רוצה לעזור, ולא תמיד רואה מאיפה הרוח שלנו. אומרים לו איזה חבל קודם, ומחכים שיעבור.',to:'marina'}};
+ const ks=Object.keys(all).filter(k=>inP(all[k].on,pl)&&(!where||all[k].at===where)),fresh=ks.filter(k=>!lastDil.includes(k)),k=all[DILF]&&ks.includes(DILF)?DILF:ks.length?pick(fresh.length?fresh:ks):null;
+ if(!k)return null;lastDil=[k,...lastDil].slice(0,4);return{nm:{tow:'הדינגי מושך',again:'מתחילים שוב',place:'בוחרים מקום',two:'שתי תקלות',drag:'השכן נגרר',scope:'כמה שרשרת',hand:'יד על הרציף'}[k],key:k,act:()=>wait(400),...all[k]}};
+/* who takes the line ashore: sometimes the sea decides, and sometimes it is a matter of taste */
+const NOSWIM=[['הסלע רחוק, והרוח כבר דוחפת','חבל ארוך נעשה כבד במים, והרוח מרחיקה אותו מהסלע.'],['כבר מחשיך','מהסירה כמעט לא רואים את השחיין.'],['מתחת למים מלא קיפודי ים','קוץ של קיפוד ים נשבר בעור, ומטפלים בזה כל הערב.']];
+const whoQ=c=>{const m=SUR==='swimmer'?2:Math.random(),z=pick(NOSWIM),why='שחיין מתאים כשהסלע קרוב, הים שקט ויש אור. דינגי מתאים כשרחוק, כשיש רוח, כשמחשיך או כשיש קיפודי ים.',go=async w=>{const v=RUN[c.pl]({...c,swim:w===0}).find(x=>x.nm===(w?'הדינגי':'המנוע'));beats.splice(at+1,1,...dressB([v],c));if(w===0&&Math.random()<(SUR==='swimmer'?1:.6))beats.splice(at+1,0,tired(c));await wait(300)};
+ return m>=.55?{nm:'מי לוקח',to:'bay',any:1,pre:()=>no(),t:'הסלע קרוב, הים שקט, ועדיין יש אור. מי לוקח את החבל?',opts:['שחיין','דינגי'],act:async i=>go(i),y:i=>i==='o0'?'מהיר ופשוט. נעליים לרגליים, והמנועים בניוטרל.':'אף אחד לא נרטב, וכל החבל נוסע יחד.',kn:null,why:why+' כאן שתי הדרכים טובות.'}
+ :{nm:'מי לוקח',to:'bay',pre:()=>no(),t:z[0]+'. מי לוקח את החבל?',opts:['דינגי','שחיין'],act:async i=>i?wait(300):go(1),y:'בדינגי מגיעים מהר, עם כל החבל.',n:z[1],kn:null,why}};
+/* half way, and no strength left */
+const tired=c=>{const g=c.g,R=()=>ROCK[S.scene][c.w],P=()=>mix([200+g*40,276],[R()[0]-g*20,R()[1]-18],.45);return{nm:'שחיין עייף',to:'swim',t:'באמצע הדרך השחיין מתעייף, והחבל כבד. מה עושים?',opts:['שולחים אליו את הדינגי','מבקשים ממנו עוד קצת מאמץ'],
+ pre:async()=>{no();S.d0=S.dinghy;S.g0=S.gear;S.dinghy=null;S.gear={};const a=[200+g*40,276],z=P();S.o1=S.over||'';await tween(1300,k=>{const p=mix(a,z,k);S.over=S.o1+swimmer(...p);S.L[c.w]={to:p,slack:.5}})},
+ act:async i=>{const z=P();if(i){await tween(1200,k=>{S.over=S.o1+swimmer(z[0]-g*6*k,z[1]+9*k);S.L[c.w]={to:[z[0]-g*6*k,z[1]+9*k],slack:.5+.3*k}});S.marks=[say(z[0],z[1]-34,'״לא מצליח...״',RD,14)];touch();return wait(500)}
+  S.dinghy=dinAt(200,286,g*90);const d={...S.dinghy};await tween(1000,k=>{S.dinghy={...d,x:d.x+(z[0]-g*24-d.x)*k,y:d.y+(z[1]+6-d.y)*k}});S.over=S.o1;const e={...S.dinghy};await tween(1000,k=>{S.dinghy={...e,x:e.x+(200+g*52-e.x)*k,y:e.y+(272-e.y)*k};S.L[c.w]={to:[S.dinghy.x+g*8,S.dinghy.y],slack:.5}});S.L[c.w]=null;S.dinghy=S.d0||null;S.gear=S.g0||{};repaint();await wait(200)},
+ y:'הוא בדינגי, והחבל איתו. מנסים שוב אחרי מנוחה.',n:'חבל רטוב נעשה כבד יותר בכל מטר.',kn:null,why:'קודם האדם, אחר כך החבל. ליד השחיין מכבים את מנוע הדינגי. מי ששוחה עם חבל לא קושר אותו לגוף, אלא מחזיק את הקצה ביד. ככה אפשר לעזוב אותו בכל רגע.'}};
+/* the dinghy's step starts with the dinghy at the rock */
+const dressB=(b,c,deep)=>{const d=b.find(x=>x?.nm==='הדינגי');if(d)d.pre=async()=>{no();if(!S.dinghy)S.dinghy={x:200,y:268,r:0,line:'zig'};S.dinghy.empty=0;await moveDin(200+c.g*52,272,c.g*90,450);await goRock(c.w,1.2,'zig')};return deep?sow(b,c):b};
+/* the dilemmas go between the steps that were already there */
+function sow(b,c){const pl=c.pl,ix={in:()=>b.findIndex(x=>x.hold),tie:()=>b.findIndex(x=>x.nm==='החבל הראשון'||x.nm==='״זרוק״'),mid:()=>{const i=b.findIndex(x=>x.nm==='הפתעה');return i<0?-1:Math.min(b.length-1,i+2)},end:()=>b.length-1};
+ const w=b.findIndex(x=>x.nm==='המנוע'||x.nm==='הדינגי');if((pl==='bay'||pl==='crowd')&&w>0)b.splice(w,0,whoQ(c));
+ const n=(visits.full||0)>1?2:1,spots=DILF?['in','tie','mid','end']:shuffle(['in','tie','mid','end']);let k=0;for(const s of spots){if(k>=n)break;const i=ix[s]();if(i<1)continue;const q=dilemma(c,pl,s);if(!q||DILF&&q.key!==DILF)continue;b.splice(i,0,q);k++}
+ return b}
 /* what went well and what to practise. a = asked, one line for each thing */
 function fullEnd(){
   run++;trip.full=1;visits.full=(visits.full||0)+1;S.handles=[];touch();
   const a=beats.map((b,i)=>b.nm&&{nm:b.nm,to:b.to,s:miss[i]?2:hint[i]?1:0}).filter(Boolean),ok=a.filter(x=>!x.s).length,did={fuel:'תדלקנו!',swing:'העוגן תפס!'}[ctx.pl]||'קשורים!',bad=a.filter(x=>x.s===2),h=bad.length?did+' ויש מה לתרגל.':ok<a.length?did+' עם קצת עזרה.':did+' הכול בפעם הראשונה.',st=bad.find(x=>x.to);
   seen['f-'+ctx.pl]=Math.max(placeDone(ctx.pl),bad.length?1:2);save();const np=Object.keys(PLACES).filter(placeDone).length;
-  tk=null;$('clock').hidden=true;bank('full',level,sum,b=>{panel(`<p class="line">${h}</p><p class="who">${PLACES[ctx.pl]}: ${ok} מתוך ${a.length} לבד. ${np<11?np>1?`כבר הייתם ב־${np} מתוך 11 מקומות.`:'יש עוד עשרה מקומות.':'הייתם בכל 11 המקומות!'}</p><div class="sum">${a.map(x=>`<span class="z${x.s}">${['✓','רמז:','↻'][x.s]} ${x.nm}</span>`).join('')}</div><div class="acts">${btn('places','תמרון אחר','sun')}<div class="two">${st?btn('learn-'+st.to,`לתרגל: ${st.nm}`,'line'):btn('extraq','עוד שאלות','line')}${btn('onward',leftOf().some(q=>q!=='full')?'למפה':'לתעודה','line')}</div></div>${knotBtn(ENDK[HERE[ctx.pl]])}`,'step1 good');
+  tk=null;$('clock').hidden=true;bank('full',level,sum,b=>{panel(`<p class="line">${h}</p><p class="who">${PLACES[ctx.pl]}: ${ok} מתוך ${a.length} לבד. ${np<11?np>1?`כבר הייתם ב־${np} מתוך 11 מקומות.`:'יש עוד עשרה מקומות.':'הייתם בכל 11 המקומות!'}</p><div class="sum">${Object.values(a.reduce((o,x)=>(o[x.nm]&&o[x.nm].s>=x.s||(o[x.nm]=x),o),{})).map(x=>`<span class="z${x.s}">${['✓','רמז:','↻'][x.s]} ${x.nm}</span>`).join('')}</div><div class="acts">${btn('places','תמרון אחר','sun')}<div class="two">${st?btn('learn-'+st.to,`לתרגל: ${st.nm}`,'line'):btn('extraq','עוד שאלות','line')}${btn('onward',leftOf().some(q=>q!=='full')?'למפה':'לתעודה','line')}</div></div>${knotBtn(ENDK[HERE[ctx.pl]])}`,'step1 good');
   if(!still)confetti()})}
 /* ================= the whole manoeuvre, more of it: six more places to tie up, and many more things that happen on the way =================
    written like full.js. the right answer first. a surprise lists where it can happen (on), so nobody asks about a quay in a bay */
@@ -2025,7 +2186,7 @@ RUN.buoy=c=>{const g=c.g,d=c.w==='s'?c.a:c.a-360,nb=(x,y,col)=>`<g transform="ro
   {nm:'החבל למצוף',to:'moor',pre:()=>{no();S.over='';repaint()},t:'איך קושרים את החבל?',opts:['מעבירים אותו בטבעת וחוזרים לברווז שלנו','קושרים את הקצה לטבעת'],act:async i=>{await tween(700,k=>{S.over=buLine(g,k,0)});if(i)return wait(300);S.over=buLine(g);repaint();await wait(400)},y:'בבוקר משחררים מהסיפון, בלי להתכופף.',n:'זה יחזיק. אבל בבוקר, כשהחבל מתוח, איך פותחים את זה?',en:'slip',kn:'cleat',why:'חבל כפול: שני הקצוות אצלנו. כדי לצאת משחררים קצה אחד, ומושכים את השני. אם נשארים ללילה, בודקים מדי פעם שהחבל לא נשחק בטבעת.'},
   surprise(c,'buoy'),
   {pre:()=>no(),t:'ועוד חבל, מהחרטום השני.',go:'מעבירים וקושרים',kn:'cleat',act:async()=>{const o=S.over||'';await tween(700,k=>{S.over=o+buLine(-g,k,0)});S.over=o+buLine(-g);await cheer('״שניהם קשורים!״')()},why:'שני חבלים, אחד מכל חרטום. הסירה עומדת ישר, ואם אחד משתחרר יש עוד אחד.'},
-  {nm:'הבדיקה',to:'bay',pre:()=>no(),t:'איך יודעים שהמצוף באמת מחזיק?',opts:['קצת רוורס, ורואים שלא זזים','הוא גדול, אז הוא חזק'],act:async i=>{if(i)return wait(300);const o=S.over;S.wash=1;await tween(1200,k=>{S.boat=offBu(d,104+5*Math.sin(k*3.14));S.over=buLine(g)+buLine(-g)});S.wash=0;S.over=o;repaint()},y:'החבלים נמתחו, והסירה נעצרה. עכשיו רגועים.',n:'את מה שמחזיק אותו למטה לא רואים מכאן.',kn:null,why:'את השרשרת שמתחת למצוף לא רואים. בודקים אותו עכשיו, ולא בשלוש בלילה.'},
+  {nm:'הבדיקה',to:'bay',pre:()=>no(),t:'איך יודעים שהמצוף באמת מחזיק?',opts:['קצת רוורס, ורואים שלא זזים','הוא גדול, אז הוא חזק'],act:async i=>{if(i)return wait(300);const o=S.over;S.wash=-1;await tween(1200,k=>{S.boat=offBu(d,104+5*Math.sin(k*3.14));S.over=buLine(g)+buLine(-g)});S.wash=0;S.over=o;repaint()},y:'החבלים נמתחו, והסירה נעצרה. עכשיו רגועים.',n:'את מה שמחזיק אותו למטה לא רואים מכאן.',kn:null,why:'את השרשרת שמתחת למצוף לא רואים. בודקים אותו עכשיו, ולא בשלוש בלילה.'},
   fin(lastQ('buoy')),
  ]};
 
@@ -2366,7 +2527,7 @@ MORE.push({id:'cast',tp:'along',n:'יוצאים מצד הרציף',k:'ספרינ
   {pre:()=>{S.marks=[];touch()},t:'איך משחררים, בלי להשאיר מישהו על הרציף?',opts:['החבל עובר סביב העמוד וחוזר אלינו','האחרון משחרר, וקופץ לסירה'],act:async i=>{if(!i){S.over=`<path d="M205 260Q236 262 262 262A8 8 0 1 1 262 276Q236 278 206 266" fill="none" stroke="#FFCF3F" stroke-width="4" stroke-linecap="round"/>`;S.marks=[say(140,330,'שני הקצוות אצלנו',GN,16)];repaint();touch();return wait(900)}S.over=man(262,200,'#D8362B');repaint();const b={...S.boat};await tween(900,k=>{S.boat={...b,x:b.x-26*k};S.over=man(262-40*k,200,'#D8362B')});S.over=swimmer(222,200,'#D8362B');repaint();await wait(400)},y:'עוזבים קצה אחד, ומושכים בשני.',n:'הסירה כבר התרחקה. הקפיצה נגמרה במים.',en:'slip',why:'קוראים לזה חבל כפול. מכינים אותו לפני שיוצאים, וכך משחררים הכול מהסירה, בלי לקפוץ.',tw:'castq'},
   {pre:async()=>{S.marks=[];S.over='';S.boat={...LYING};repaint();touch()},t:'הסקיפר: ״משחררים הכול, רק הספרינג הקדמי נשאר!״ איזה מהם?',tap:{f:[336,268,'חבל אחורה',POST.f],a:[336,140,'חבל קדימה',POST.a]},ok:'f',act:async(id,ok)=>{if(ok){for(const k of['b','e','a']){await tween(300,q=>{S.al={...S.al,[k]:q}});delete S.al[k];repaint()}S.marks=[say(150,70,'״נשאר ספרינג קדמי!״',GN,16)];touch();return wait(600)}S.al={a:0};repaint();await tween(1000,k=>{S.boat={...LYING,y:200-44*k};S.al={a:.5*k}})},y:'הוא יוצא מהחרטום אחורה, ולא נותן לנו לנסוע קדימה.',n:'זה האחורי. כשנתתם קצת גז קדימה, הוא התרופף.',en:'fspr',why:'הספרינג הקדמי נמתח כשהסירה רוצה לזוז קדימה. זה בדיוק מה שנצטרך בעוד רגע.',tw:'spring'},
   {pre:()=>{S.marks=[];touch()},t:'עוד רגע נישען על הרציף. איפה צריך עוד פנדר?',tap:{bow:[244,112,'ליד החרטום'],st:[244,300,'ליד הירכתיים']},ok:'bow',act:async(id,ok)=>{if(ok){S.over=bowF(1);repaint();return wait(500)}S.marks=[say(130,340,'אלה עומדות להתרחק',RD,15)];touch();await wait(700)},y:'שם יהיה כל המשקל.',n:'הירכתיים יוצאות החוצה. דווקא החרטום נשען.',en:'fender',why:'הספרינג עוצר את החרטום, והסירה מסתובבת סביבו. הפנדר נמצא בין החרטום לרציף, ושומר על הדופן.',tw:'castq'},
-  {pre:()=>{S.marks=[];S.over=bowF(1);repaint();touch()},t:'הסקיפר: ״קצת קדימה!״ והירכתיים יוצאות החוצה.',hold:'לאט, נגד הספרינג',ms:2600,f:k=>{S.wash=1;S.boat=offQ(17*k);S.over=bowF(1)},rest:()=>{S.wash=0},act:async()=>{S.wash=0;S.marks=[say(110,350,'״הירכתיים בחוץ!״',GN,16)];repaint();touch();await wait(700)},why:'המנוע דוחף קדימה, והספרינג לא נותן לנסוע. לכן הסירה מסתובבת סביב החרטום, והירכתיים מתרחקות.'},
+  {pre:()=>{S.marks=[];S.over=bowF(1);repaint();touch()},t:'הסקיפר: ״קצת קדימה!״ והירכתיים יוצאות החוצה.',hold:'לאט, נגד הספרינג',ms:2600,f:k=>{S.wash=2;S.boat=offQ(17*k);S.over=bowF(1)},rest:()=>{S.wash=0},act:async()=>{S.wash=0;S.marks=[say(110,350,'״הירכתיים בחוץ!״',GN,16)];repaint();touch();await wait(700)},why:'המנוע דוחף קדימה, והספרינג לא נותן לנסוע. לכן הסירה מסתובבת סביב החרטום, והירכתיים מתרחקות.'},
   {pre:()=>{S.marks=[];touch()},t:'הסקיפר: ״לשחרר ספרינג!״ שחררתם. ועכשיו?',opts:['אוספים אותו מהר, עד הסוף','משאירים במים, כבר זזים'],act:async i=>{if(!i){await tween(700,k=>{S.al={f:k}});S.al={};S.marks=[say(150,70,'״ספרינג חופשי!״',GN,17)];repaint();touch();return wait(600)}S.al={};const p=onBoat(S.boat,-46,104);S.over=bowF(1)+thin(`M232 150Q210 260 ${p[0]} ${p[1]}`)+prop(...p,1);S.bang=p;repaint();await wait(500)},y:'רק כשהוא על הסיפון הסקיפר נותן גז.',n:'הוא נמשך אל המדחף. עכשיו אין מנוע.',en:'clear',why:'מושכים בקצה אחד, והחבל מחליק סביב העמוד וחוזר. אומרים ״חופשי״ רק כשכולו בפנים.',tw:'prop'},
   {pre:()=>{S.marks=[];S.bang=0;S.al={};S.over='';S.boat=offQ(17);repaint();touch()},t:'עכשיו אחורה, באלכסון, הלאה מהרציף.',go:'יוצאים',act:async()=>{const b=offQ(17),q=17*D;S.wash=1;await tween(2400,k=>{const d=330*k*k;S.boat={x:b.x-Math.sin(q)*d,y:b.y+Math.cos(q)*d,r:17}});S.wash=0},why:'אחורה ובאלכסון החרטום מתרחק מהרציף, ולא משתפשף לאורכו. הפנדרים נשארים בחוץ עד שרחוקים.'},
   stowBeat(),
@@ -2560,6 +2721,92 @@ async function nudge(s){
     await tween(600,k=>{S.boat={x:c.x+(q.q.x-c.x)*k,y:c.y+(q.q.y-c.y)*k,r:c.r+(q.q.r-c.r)*k}});S.under='';repaint();await wait(800);if(r!==run)return}
   endGame(s,!bumps?3:bumps<=2?2:1,!bumps?'סירה של כמה טונות, ואתם הזזתם אותה באצבע.':bumps<=2?'הסירה במקום. עוד קצת עדינות, וזה מושלם.':'הסירה במקום. בפעם הבאה נוגעים קודם, ורק אז דוחפים.')}
 MORE.push({id:'errand',tp:'safe',play:1,n:'שליחות בדינגי',g:'נוהגים באצבע, לאט ליד שחיינים',start:errand},{id:'nudge',tp:'safe',play:1,n:'דוחפים למקום',g:'מזיזים סירה גדולה עם דינגי',start:nudge});
+/* ================= what really happens when you sail in Greece, and what to do about it ================= */
+const cushion=(x,y,r=0)=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${r})"><rect x="-12" y="-9" width="26" height="20" rx="6" fill="#04222f" opacity=".22"/><rect x="-14" y="-12" width="26" height="20" rx="6" fill="#4FB3D9" stroke="#10293B" stroke-width="1.700"/><path d="M-8-6L6 3M6-6L-8 3" stroke="#fff" stroke-width="1.800" opacity=".8"/></g>`;
+const urchin=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${[...Array(12)].map((_,i)=>`<path d="M0 0L${(12*Math.cos(i*.524)).toFixed(1)} ${(12*Math.sin(i*.524)).toFixed(1)}" stroke="#150F22" stroke-width="1.700" stroke-linecap="round"/>`).join('')}<circle r="6.500" fill="#2B1D3F" stroke="#150F22" stroke-width="1.200"/><circle cx="-2" cy="-2" r="1.700" fill="#7B63A6"/></g>`;
+/* a day in summer: the flag hangs, wakes up at noon and goes back to sleep */
+const dayPic=()=>{const pole=(x,y,q)=>`<path d="M${x} ${y}V${y+96}" stroke="#10293B" stroke-width="7" stroke-linecap="round"/><path d="M${x} ${y}V${y+96}" stroke="#F4EFE2" stroke-width="3.600" stroke-linecap="round"/><path d="${q?`M${x} ${y+4}Q${x+22} ${y-6} ${x+40} ${y+8}T${x+76} ${y+12}Q${x+50} ${y+26} ${x+34} ${y+28}T${x} ${y+34}Z`:`M${x} ${y+4}Q${x+16} ${y+12} ${x+13} ${y+30}T${x+10} ${y+62}Q${x+2} ${y+44} ${x} ${y+34}Z`}" fill="#E23B2E" stroke="#10293B" stroke-width="2.600" stroke-linejoin="round"/>`;
+ return big('#BFE6F2')+`<rect x="-2000" y="272" width="4400" height="2400" fill="#1F87A8"/><path d="M40 238Q200 20 360 238" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round"/>${[[56,206,15],[200,108,22],[344,206,15]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+9}" fill="#FFD23C" opacity=".3"/><circle cx="${x}" cy="${y}" r="${r}" fill="#FFD23C" stroke="#E0A800" stroke-width="2.500"/>`).join('')}${pole(52,246,0)}${pole(178,214,1)}${pole(334,246,0)}<path d="M20 330q14-5 28 0M300 326q14-5 28 0M120 316q16-13 32 0t32 0M196 336q16-13 32 0t32 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><g font-family="Assistant,Arial,sans-serif" font-weight="800" font-size="19" fill="#fff" text-anchor="middle"><text x="62" y="374">שקיעה</text><text x="200" y="374">אחרי הצהריים</text><text x="340" y="374">בוקר</text></g>`};
+const storm=(x,y)=>`<defs><radialGradient id="gStorm"><stop stop-color="#04141f" stop-opacity=".72"/><stop offset=".55" stop-color="#04141f" stop-opacity=".5"/><stop offset="1" stop-color="#04141f" stop-opacity="0"/></radialGradient></defs><ellipse cx="${x}" cy="${y-40}" rx="330" ry="220" fill="url(#gStorm)"/><ellipse cx="${x-60}" cy="${y+30}" rx="190" ry="110" fill="url(#gStorm)" opacity=".7"/>`;
+const wasp=(x,y,r,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><ellipse cx="-3" cy="-6" rx="4" ry="8" fill="#fff" opacity=".75" transform="rotate(-28)"/><ellipse cx="4" cy="-6" rx="4" ry="8" fill="#fff" opacity=".75" transform="rotate(28)"/><ellipse rx="11" ry="5.500" fill="#FFCF3F" stroke="#10293B" stroke-width="1.600"/><path d="M-4-5V5M1-5.500V5.500M6-4.500V4.500" stroke="#10293B" stroke-width="2.400"/><circle cx="-12" r="4" fill="#10293B"/></g>`;
+const lunch=(on,cov)=>big('#F7FAFB')+`<path d="${[...Array(24)].map((_,i)=>`M${-520+i*60}-600V1100M-600 ${-520+i*60}H1100`).join('')}" stroke="#3F8FC0" stroke-width="30" opacity=".32"/><ellipse cx="156" cy="224" rx="92" ry="86" fill="#04222f" opacity=".18"/><circle cx="150" cy="214" r="86" fill="#fff" stroke="#C9D6DB" stroke-width="3"/><circle cx="150" cy="214" r="60" fill="#F3F7F8"/>${cov?'<path d="M72 214A78 78 0 0 1 228 214Z" fill="#CFE3EA" stroke="#8CA6B2" stroke-width="3" transform="translate(0 26) scale(1 1)"/><circle cx="150" cy="156" r="8" fill="#8CA6B2"/>':'<g transform="rotate(-24 150 214)"><rect x="104" y="196" width="92" height="7" rx="3.500" fill="#A98452" stroke="#5F4523" stroke-width="1.500"/><rect x="112" y="188" width="20" height="23" rx="6" fill="#C9804F" stroke="#7A4322" stroke-width="2"/><rect x="134" y="188" width="20" height="23" rx="6" fill="#C9804F" stroke="#7A4322" stroke-width="2"/><rect x="156" y="188" width="20" height="23" rx="6" fill="#C9804F" stroke="#7A4322" stroke-width="2"/></g><circle cx="138" cy="250" r="13" fill="#D8362B" stroke="#8C1F17" stroke-width="2"/><circle cx="160" cy="254" r="12" fill="#D8362B" stroke="#8C1F17" stroke-width="2"/><path d="M176 236q20-6 24 10q-12 14-24-10Z" fill="#5BA36B" stroke="#1F4A33" stroke-width="2"/>'}<g transform="translate(312 118)"><circle r="34" fill="#fff" stroke="#C9D6DB" stroke-width="3"/><path d="M-15 2q15-14 30 0q-14 12-30 0Z" fill="#D98B5F" stroke="#8C4A2B" stroke-width="2"/></g><g transform="translate(286 300)"><circle r="26" fill="#fff" opacity=".85" stroke="#9FC4D6" stroke-width="3"/><circle r="18" fill="#F2B233" opacity=".8"/></g>${on.map(q=>wasp(...q)).join('')}`;
+MORE.push({id:'greek',tp:'safe',n:'קורה ביוון',k:'משבים מההר, נמל מלא ושרשראות שהסתבכו. לכל דבר יש פתרון.',make:c=>{const g=c.g,X=v=>g>0?v:400-v;return[
+ {pre:async()=>{sc({scene:'pic',pic:dayPic()});cam(200,200,420);await wait(300)},t:'הסקיפר רוצה לצאת כבר אחרי ארוחת הבוקר. למה?',opts:['הרוח מתחזקת בדרך כלל אחרי הצהריים','כדי לתפוס שולחן במסעדה'],act:()=>wait(400),y:'בבוקר הים רגוע יותר, ומגיעים כשעוד יש מקום.',n:'גם זה קורה, אבל הסיבה העיקרית היא הרוח.',why:'במערב יוון, בקיץ, הבוקר לרוב שקט. הרוח מתחילה בסביבות הצהריים ונחלשת עם השקיעה. לכן יוצאים מוקדם ומגיעים מוקדם.',
+  alt:[{t:'בוקר שקט, והדגל לא זז. מה כנראה יקרה אחרי הצהריים?',opts:['הרוח תתחזק','יישאר שקט עד מחר'],y:'לכן את הדרך הארוכה עושים מוקדם.',n:'בבוקר זה נראה ככה כמעט תמיד. ואז מגיעים הצהריים.'}]},
+ {pre:async()=>{sc({scene:'quay',wind:c.a,boat:{x:200,y:-120,r:0},gear:{fs:1,fp:1},over:mono(200,236,'#3C7A57')});cam(200,130,470);await moveBoat({y:28},1500,1)},t:'הגענו לנמל קטן, והרציף מלא. מה עכשיו?',opts:['עוגנים במפרץ קרוב, ובדינגי באים לארוחה','נדחפים בין שתי סירות'],act:async i=>{const b={...S.boat};if(i){await tween(1300,k=>{S.boat={...b,y:b.y+76*k,x:200+g*34*k,r:g*6*k}});S.bang=[200+g*54,176];repaint();return wait(300)}await moveBoat({y:-60},1500,1);S.dinghy={x:200,y:20,r:180};const d={...S.dinghy};await tween(1300,k=>{S.dinghy={...d,x:200+g*70*Math.sin(k*1.5),y:20+190*k,r:180-g*20*Math.cos(k*2)}});await wait(300)},y:'הסירה במקום שקט, ולמסעדה מגיעים בכל זאת.',n:'הרווח צר מהסירה שלנו.',en:'dink',why:'בקיץ נמלים קטנים מתמלאים מוקדם. לכן יש תמיד תוכנית שנייה, ובוחרים אותה כשעוד יש אור.'},
+ {pre:async()=>{sc({scene:'quay',wind:c.a,boat:{...QUAY},chain:[200,-60],gear:{fs:1,fp:1},L:sternTied(),over:''});cam(200,100,480);const f=k=>chainPath(X(250),-6-50*k,X(206),-58)+`<g transform="translate(${X(256)} ${52-50*k})">${mono(0,0,'#B5533C')}</g>`;S.over=f(0);repaint();await tween(1300,k=>{S.over=f(k*.4)});await rockIt(3,900)},t:'בוקר. השכן מרים עוגן, ופתאום הסירה שלנו רועדת. מה קרה?',opts:['העוגן שלו הרים את השרשרת שלנו','זה סתם גל של מעבורת'],act:async i=>{if(i){await rockIt(6,1000);return}S.marks=[say(200,40,'״נותנים לך קצת שרשרת!״',GN,16)];touch();await wait(1100);S.marks=[];touch();const f=k=>chainPath(X(250),-26-120*k,X(206),-58-110*k)+`<g transform="translate(${X(256)} ${32-120*k})">${mono(0,0,'#B5533C')}</g>`;await tween(1500,k=>{S.over=f(k)})},y:'נתנו לו קצת שרשרת, והוא השתחרר ויצא.',n:'גל עובר מהר. כאן השרשרת שלנו ממש זזה.',en:'drop',why:'בנמל צפוף השרשראות שוכבות זו על זו, וזה קורה לכולם. מי שהשרשרת שלו נתפסה משחרר כמה מטרים. מי שהרים אותה מעביר מתחתיה חבל, מוריד קצת את העוגן שלו ומשתחרר.'},
+ {pre:async()=>{sc({scene:'bay',wind:c.a,boat:{...HOME},chain:ANCHOR,L:{s:{to:ROCK.bay.s},p:{to:ROCK.bay.p}},over:cushion(200,206,8)});cam(200,200,410);await wait(300);await rockIt(4,1100)},t:'ערב במפרץ, ומהמדרון יורדים משבים חזקים. מה עושים?',opts:['בודקים חבלים ועוגן ומכניסים מה שיכול לעוף','סוגרים דלת והולכים לישון'],act:async i=>{if(!i){S.over='';S.marks=[say(200,85,'״הכול מתוח!״',GN)];repaint();touch();return wait(800)}const b={...S.boat};await tween(1200,k=>{S.over=cushion(200-g*96*k,206+34*k-50*Math.sin(k*3.14),8-g*200*k);S.boat={...b,x:b.x-g*9*Math.sin(k*3.14)}});await wait(300)},y:'המשב בא והולך, והסירה נשארת במקום.',n:'הכרית כבר בים, והחבל התרופף.',en:'line',why:'מפרץ מתחת להר מוגן מגלים, אבל בערב הרוח גולשת פתאום מההר. עוברים על החבלים ומכניסים כריות, מגבות וכוסות.'},
+ {pre:async()=>{const u=[[270,262,1.1],[296,250,.9],[284,284,1]].map(([x,y,k])=>urchin(X(x),y,k)).join('');sc({scene:'bay',wind:null,boat:{...HOME},chain:ANCHOR,over:u+swimmer(X(238),262)});cam(X(270),250,240);await wait(200)},t:'שוחים אל הסלע לקשור חבל. מה על הרגליים?',opts:['נעלי מים','כלום, זה רק רגע'],act:async i=>{const o=S.over.slice(0,S.over.lastIndexOf('<g transform="translate('+X(238)));await tween(900,k=>{S.over=o+swimmer(X(238+40*k),262+2*k)});if(i){S.bang=[X(284),268];S.marks=[say(X(262),206,'אאוץ׳!',RD,20)];repaint();touch()}await wait(500)},y:'דורכים בביטחון וקושרים בשתי ידיים.',n:'קיפוד ים. הקוץ נשבר בתוך העור.',why:'קיפודי ים יושבים על סלעים, בדיוק איפה שקושרים. שמים נעליים עוד בסירה, גם אם זה רק לרגע.',kn:'bowline'},
+ {redo:1,pre:async()=>{sc({scene:'bay',wind:c.a,boat:{...HOME},chain:ANCHOR,L:{s:{to:ROCK.bay.s},p:{to:ROCK.bay.p}},under:veil,dinghy:{x:X(372),y:204,r:-g*70}});cam(200,215,400);await wait(300)},t:'מחשיך, והחבל שלנו לחוף חוצה את הדרך של הדינגים. מה עושים?',opts:['תולים עליו משהו בהיר ואור קטן','כלום, רואים את החבל'],act:async i=>{const d={...S.dinghy},m=mix(cleat(S.boat,g>0?'s':'p'),ROCK.bay[g>0?'s':'p'],.5);if(!i){S.under=veil+beam(...m);S.over=`<circle cx="${m[0]}" cy="${m[1]}" r="8" fill="#fff" stroke="#E0A800" stroke-width="3"/>`;repaint();await wait(500);await tween(1500,k=>{S.dinghy={x:d.x+(X(340)-d.x)*k,y:d.y-70*k,r:-g*(70-60*k)}});return}await tween(1100,k=>{S.dinghy={...d,x:d.x+(m[0]+g*14-d.x)*k,y:d.y+(m[1]-6-d.y)*k}});S.bang=[...m];repaint();await wait(300)},y:'מי שבדינגי ראה את החבל מרחוק ועקף.',n:'בחושך לא רואים חבל, והוא בגובה של מי שיושב בדינגי.',en:'dink',why:'חבל לחוף הוא כמו גדר על המים. ביום תולים באמצע מגבת לבנה או פנדר, ובלילה אור קטן.'},
+ {pre:async()=>{sc({scene:'open',k:.8,wind:c.a,boat:{x:X(140),y:200,r:0},dinghy:{x:X(300),y:220,r:-g*80},under:storm(X(330),40)});cam(200,190,420);S.marks=[say(X(320),70,'בום!',undefined,22)];touch();await wait(500)},t:'ענן שחור ורעם ראשון, ואתם בדינגי. מה עושים?',opts:['חוזרים מיד לסירה ונכנסים פנימה','עוד סיבוב אחד, הגשם נעים'],act:async i=>{S.marks=[];touch();const d={...S.dinghy};if(!i){await tween(1500,k=>{S.dinghy={...d,x:d.x+(X(140)-d.x)*k,y:d.y+70*Math.sin(k*1.57),r:-g*(80-80*k)}});await wait(300);return}await tween(900,k=>{S.dinghy={...d,x:d.x+g*26*Math.sin(k*3),y:d.y-60*k,r:0}});S.over=`<path transform="translate(${X(330)} 40)" d="M8-30L-14 14H4L-10 58 22 6H4L20-30Z" fill="#FFF3A8" stroke="#E0A800" stroke-width="3" stroke-linejoin="round"/>`;repaint();buzz(120);await wait(500)},y:'כולם בפנים, רחוק ממתכת וממכשירי חשמל.',n:'בדינגי פתוח אתם הדבר הכי גבוה במים.',why:'בסופת ברקים לא שוחים ולא יושבים בחוץ. בתוך הסירה לא נוגעים בתורן, במתכת ובמכשירים מחוברים. סוגרים חלונות ומחכים שהסופה תתרחק.'},
+ {pre:async()=>{sc({scene:'open',wind:c.a,boat:{x:200,y:190,r:0},over:prop(200+g*31,262,0)+`<circle cx="${200+g*31}" cy="262" r="11" fill="none" stroke="#FFCF3F" stroke-width="5"/><path d="M${200+g*31} 262q${g*30} 30 ${g*56} 14" fill="none" stroke="#7A5200" stroke-width="5.600" stroke-linecap="round"/><path d="M${200+g*31} 262q${g*30} 30 ${g*56} 14" fill="none" stroke="#FFCF3F" stroke-width="3.600" stroke-linecap="round"/>`});cam(200,210,300);await wait(300)},t:'חבל נכרך על המדחף, והמנוע נעצר. מה עכשיו?',opts:['משאירים אותו כבוי ואומרים לסקיפר','מתניעים שוב, אולי ישתחרר'],act:async i=>{if(i){S.over=S.over.replace('class=""','class="spin"');S.bang=[200+g*31,262];repaint();buzz(140)}await wait(500)},y:'קודם מחזיקים את הסירה במקום בטוח, ואז מטפלים בחבל.',n:'החבל נכרך חזק יותר, ואפשר לשבור משהו במנוע.',en:'neutral',why:'יש לנו מנוע שני, עוגן ומפרשים. רק כשכל המנועים כבויים והסקיפר מבקש, מישהו יורד עם מסכה לשחרר.'},
+ {pre:async()=>{sc({scene:'pic',pic:lunch([[112,150,20],[214,170,-160],[182,240,70]],0)});cam(200,200,420);await wait(300)},t:'ארוחה בחוץ, וצרעות על הצלחת. מה עושים?',opts:['מכסים את האוכל ושמים להן צלחת בצד','מנפנפים בידיים'],act:async i=>{S.pic=i?lunch([[70,120,30],[240,90,-130],[190,300,60],[320,250,10],[96,300,110]],0):lunch([[296,96,30],[334,118,-140],[306,140,70]],1);paint();if(i){S.marks=[say(200,60,'אאוץ׳!',RD,22)];touch()}await wait(600)},y:'הן עסוקות בצלחת שלהן, ואתם בשלכם.',n:'הן נבהלות, ואז הן עוקצות.',why:'צרעות באות לבשר ולמתוק. מכסים אוכל וכוסות, ובודקים את הכוס לפני ששותים. מי שאלרגי לעקיצות אומר את זה לסקיפר ביום הראשון.'},
+]}});
+/* ================= three more games ================= */
+/* 15. several things at once: which first. people, then what gets worse fast, and last what floats and waits */
+const smoke=(x,y,t)=>[0,1,2,3].map(i=>{const p=(t*.6+i/4)%1;return`<circle cx="${n1(x+Math.sin(i*2+t)*5+p*14)}" cy="${n1(y-p*46)}" r="${n1(5+12*p)}" fill="#3B4650" opacity="${((1-p)*.6).toFixed(2)}"/>`}).join('');
+const CASES={
+ mob:{u:1,t:'אדם במים',at:[88,300],art:(x,y)=>swimmer(x,y),d:'גלגל הצלה אליו!'},
+ fire:{u:2,t:'עשן מהמטבח',at:[200,196],art:(x,y,t)=>smoke(x,y,t),d:'גז סגור ושמיכת כיבוי!'},
+ prop:{u:3,t:'חבל ליד המדחף',at:[228,272],art:(x,y)=>prop(x,y,1)+thin(`M${x+4} ${y+3}q26 26 46 6`,3.200),d:'ניוטרל!'},
+ near:{u:4,t:'השכן קרוב מדי',at:[272,190],art:(x,y,t)=>`<g transform="translate(${n1(x+20-4*Math.sin(t))} ${y+10})">${mono(0,0,'#B5533C')}</g>`,d:'פנדר נייד!'},
+ fen:{u:5,t:'פנדר במים',at:[92,146],art:(x,y)=>`<g transform="translate(${x} ${y}) rotate(64) scale(1.2)">${fend(0,0)}</g>`,d:'אספנו אותו'},
+ hat:{u:6,t:'כובע במים',at:[330,322],art:(x,y)=>hatArt(x,y),d:'גם הכובע חזר'}};
+async function first(s){
+  let bad=0;const sets=shuffle([['mob','prop','hat'],['mob','near','fen'],['fire','prop','fen']]).slice(0,2).concat(shuffle([['prop','near','hat'],['fire','near','fen'],['prop','near','fen']]).slice(0,1),[pick([['mob','fire','near','hat'],['mob','prop','near','fen']])]);
+  const WHY={mob:'קודם האדם. כל השאר יחכה.',fire:'אש גדלה בכל שנייה.',prop:'חבל על המדחף משאיר אותנו בלי מנוע.',near:'מכה מהשכן קרובה, והפנדר והכובע צפים ומחכים.'};
+  for(let i=0;i<sets.length;i++){
+    run++;const r=run,K=sets[i],left=new Set(K),fl=i%2?-1:1,P=k=>[fl>0||k==='fire'?CASES[k].at[0]:400-CASES[k].at[0],CASES[k].at[1]];let t=0,hush=0;
+    sc({scene:'open',wind:pick([40,320]),boat:{x:200,y:200,r:0}});cam(200,215,400);fingers();
+    const draw=()=>{S.over=K.filter(k=>left.has(k)).map(k=>{const p=P(k);return CASES[k].art(...p,t)+(k==='prop'?'':ringAt2(p[0],p[1],0,k==='near'?30:26))+(k==='prop'?ringAt2(p[0],p[1],0,22):'')}).join('');repaint()};
+    const names=()=>{S.marks=K.filter(k=>left.has(k)).map(k=>{const p=P(k);return say(p[0],p[1]+(k==='fire'?K.includes('prop')?-62:44:k==='prop'?48:k==='near'?-48:-40),CASES[k].t,undefined,15)});touch()};
+    gp(i===3?'ועכשיו ארבעה דברים יחד. מה קודם?':'הכול קורה יחד. מה קודם?','','','נוגעים לפי הסדר, והדחוף ביותר ראשון.');draw();names();
+    await new Promise(ok=>{game={at:()=>({left:[...left].sort((a,b)=>CASES[a].u-CASES[b].u).map(k=>P(k))}),press(){},move:(x,y,ph)=>{if(ph!=='down'||hush>0)return;const q=[...left].map(k=>[Math.hypot(P(k)[0]-x,P(k)[1]-y),k]).sort((a,b)=>a[0]-b[0])[0];if(!q||q[0]>44)return;const want=[...left].sort((a,b)=>CASES[a].u-CASES[b].u)[0];
+        if(q[1]===want){left.delete(want);buzz(20);snd('cleat');hush=.7;draw();S.marks=[say(P(want)[0],P(want)[1]-34,CASES[want].d,GN,17)];touch();if(left.size)gp('ומה עכשיו?','','good')}
+        else{bad++;hush=1.700;buzz(110);S.marks=[say(P(want)[0],P(want)[1]-34,'קודם כאן!',RD,18)];touch();gp(WHY[want]||'קודם מה שמחמיר מהר.','','bad')}}};
+      loop(dt=>{t+=dt;if(hush>0){hush-=dt;if(hush<=0){if(!left.size){ok();return false}names()}}draw()})});
+    if(r!==run)return;game={press(){}};S.marks=[say(200,view[1]+42,'״הכול בשליטה!״',GN,20)];S.over='';repaint();touch();await wait(700);if(r!==run)return;
+    if(i<sets.length-1){gp(['מעולה. עוד פעם.','ככה חושבים על סיפון.','ועוד סיבוב אחרון, קצת יותר עמוס.'][i],btn('go','הלאה','sun'),'good',WHY[K.slice().sort((a,b)=>CASES[a].u-CASES[b].u)[0]]);await waitBtn();if(r!==run)return}}
+  endGame(s,!bad?3:bad<=2?2:1,!bad?'קודם אנשים, אחר כך מה שמחמיר מהר, ובסוף מה שצף. בול.':bad<=2?'כמעט מושלם. קודם אנשים, ואז מה שמחמיר מהר.':'זוכרים ארבע מילים: אנשים, אש, מנוע, מכה. כל השאר צף ומחכה.')}
+
+/* 16. the dinghy keeps her off the neighbour: it pulls the bow from the side of the wind, and the gusts come and go */
+async function guard(s){
+  let hits=0;const w0=pick(['s','p']);
+  for(let i=0;i<2;i++){
+    run++;const r=run,w=i?other(w0):w0,g=w==='s'?1:-1,T=i?22:17;let x=0,v=0,pull=.2,to=null,t=0,safe=0,off=0,din=.2,said='';
+    sc({scene:'crowd',wind:w==='s'?75:285,boat:{...HOME},chain:ANCHOR});cam(200,190,400);fingers();
+    const gust=t=>.55+.42*Math.sin(t*.9+i)+(i?.34:.2)*Math.sin(t*2.3+2*i),bow=()=>onBoat(S.boat,g*31,-60),dp=()=>{const b=bow();return[b[0]+g*(26+44*din),b[1]-6-8*din]};
+    const draw=()=>{S.boat={x:200+x,y:185,r:x*.22};const b=bow(),d=dp(),ok=Math.abs(x)<13;S.dinghy={x:d[0],y:d[1],r:g*76};
+      S.under=`<path d="M${200-g*58} 96V270M${200+g*58} 96V270" stroke="${ok?'#7BE0A0':'#FF7D66'}" stroke-width="4" stroke-dasharray="7 8" stroke-linecap="round" opacity=".9"/>`;
+      S.over=rope(b,[d[0]-g*15,d[1]+3],Math.max(0,.45-pull)*1.2)+(to?fingerAt(...to):'');repaint()};
+    gp(i?'הרוח התחלפה, והמשבים חזקים יותר.':'הרוח דוחפת אותנו אל השכן. שומרים מרחק!','<div class="btn hold" aria-hidden="true"><u id="gb"></u><span>עד שהחבל הראשון קשור</span></div>','','מרחיקים באצבע את הדינגי מהסירה כדי למשוך חזק יותר. במשב מוסיפים, וכשהוא נגמר מרפים.');draw();
+    await new Promise(ok=>{game={press(){},at:()=>({x,v,g,pull,w:gust(t),bow:bow(),dp:dp()}),move:(X,Y,ph)=>{to=ph==='up'?null:[X,Y]}};
+      loop(dt=>{t+=dt;safe-=dt;const b=bow(),want=to?Math.max(0,Math.min(1,(g*(to[0]-b[0])-20)/110)):.12;pull+=(want-pull)*Math.min(1,dt*4);din+=(pull-din)*Math.min(1,dt*5);
+        v+=(-g*gust(t)*30+g*pull*46-x*.35)*dt;v*=Math.exp(-dt*.95);x+=v*dt;
+        if(Math.abs(x)>26){x=Math.sign(x)*26;v*=-.35;if(safe<=0){hits++;safe=1.800;buzz(130);const e=S.bang=[200+x+Math.sign(x)*48,200];S.marks=[say(200,view[1]+42,x*g<0?'בום! מושכים חזק יותר':'בום! משכנו יותר מדי',RD,18)];touch();setTimeout(()=>{if(r===run&&S.bang===e){S.bang=0;repaint()}},700)}}
+        const now=gust(t)>.86?'משב!':'';if(safe<.6&&now!==said){said=now;S.marks=now?[say(200,view[1]+42,now,undefined,20)]:[];touch()}
+        if(Math.abs(x)>13)off+=dt;const e=document.getElementById('gb');if(e)e.style.width=Math.min(100,t/T*100)+'%';draw();if(t>=T){ok();return false}})});
+    if(r!==run)return;game={press(){}};to=null;S.under='';S.marks=[];draw();S.under='';buzz(30);const R=ROCK.crowd[w];await tween(900,k=>{S.L={[w]:{to:R,slack:.8*(1-k)}}});S.over='';S.dinghy=null;S.marks=[say(200,view[1]+42,`״${w==='s'?'ימין':'שמאל'} קשור!״`,GN,20)];repaint();touch();await wait(900);if(r!==run)return;
+    if(!i){gp('החבל קשור, והדינגי נח.',btn('go','עוד פעם, מהצד השני','sun'),'good','הדינגי תמיד בצד הרוח, ואף פעם לא בין שתי סירות.');await waitBtn();if(r!==run)return}}
+  endGame(s,!hits?3:hits<=2?2:1,!hits?'אף נגיעה. השכן אפילו לא הרים את העיניים מהספר.':hits<=2?'שמרתם יפה. במשב מוסיפים מוקדם, ומרפים לפני שהוא נגמר.':'השכנים כבר מכירים אתכם. בפעם הבאה מושכים מוקדם יותר, ובעדינות.')}
+
+/* 17. night in the bay: everybody turns round the anchor, and one is moving away with it */
+async function whodrag(s){
+  let bad=0;const COL=['#2F6E95','#B5533C','#3C7A57','#8A4FD0','#17678C','#C79A55'];
+  for(let i=0;i<3;i++){
+    run++;const r=run,N=[4,5,6][i],spots=shuffle([[78,86],[204,60],[326,96],[84,226],[212,206],[330,238]]).slice(0,N),who=Math.floor(Math.random()*N),col=shuffle(COL),wd=pick([-1,1]),V=[7,5.4,4.4][i];let t=0,dr=0,hush=0,done=0;
+    sc({scene:'open',wind:wd>0?340:20});S.boat=null;cam(200,190,420);fingers();
+    const at=j=>{const[a,b]=spots[j],q=(i?wd*8:0)+(i?17:11)*Math.sin(t*(.5+j*.045)+j*1.900),d=j===who?dr:0,A=[a+wd*-.45*d,b+d],L=62;return{A,x:A[0]-Math.sin(q*D)*L,y:A[1]+Math.cos(q*D)*L,r:q}};
+    const draw=()=>{S.over=[...Array(N).keys()].map(j=>{const p=at(j),b=onBoat({x:p.x,y:p.y,r:p.r},0,-44*.62);return(j===who&&dr>4?`<path d="M${spots[j]}L${n1(p.A[0])} ${n1(p.A[1])}" stroke="#E3CD93" stroke-width="7" stroke-linecap="round" opacity=".28"/>`:'')+chainPath(...b.map(n=>+n1(n)),+n1(p.A[0]),+n1(p.A[1]))+`<g transform="translate(${n1(p.x)} ${n1(p.y)}) rotate(${n1(p.r)}) scale(.62)">${mono(0,0,col[j])}<circle r="26" cy="-6" fill="url(#gLamp)" opacity=".7"/></g>`+(done&&j===who?ringAt2(p.x,p.y,1,42):'')}).join('');repaint()};
+    gp(['לילה שקט. סירה אחת נגררת. איזו?','עכשיו יש קצת רוח, וכל הסירות מסתובבות.','פעם אחרונה, והסירה שנגררת זזה לאט.'][i],'','',i?'סירה שמסתובבת סביב העוגן שלה חוזרת. סירה שנגררת לא חוזרת.':'מסתכלים כמה שניות על העוגנים, ואז נוגעים בסירה.');draw();
+    await new Promise(ok=>{game={press(){},at:()=>({p:[at(who).x,at(who).y],o:[at((who+1)%N).x,at((who+1)%N).y]}),move:(x,y,ph)=>{if(ph!=='down'||hush>0||done)return;const q=[...Array(N).keys()].map(j=>[Math.hypot(at(j).x-x,at(j).y-y),j]).sort((a,b)=>a[0]-b[0])[0];if(q[0]>58)return;
+        if(q[1]===who){done=1;hush=1.400;buzz(30);snd('cleat');S.marks=[say(200,view[1]+42,'״היי! אתם נגררים!״',GN,20)];touch()}else{bad++;hush=1.600;buzz(110);S.marks=[say(at(q[1]).x,at(q[1]).y-46,'רק מסתובבת',RD,16)];touch()}}};
+      loop(dt=>{t+=dt;if(!done&&t>1.200)dr+=V*dt;if(hush>0){hush-=dt;if(hush<=0){S.marks=[];touch();if(done){ok();return false}}}
+        if(dr>92&&!done){bad++;done=1;hush=1.800;buzz(140);S.marks=[say(200,view[1]+42,'זו הסירה שנגררה, והיא כבר רחוקה',RD,17)];touch()}draw()})});
+    if(r!==run)return;game={press(){}};
+    if(i<2){gp(['מצאתם! העוגן שלה חרש את החול.','נכון. השאר חוזרות למקום.'][i],btn('go','הלאה','sun'),'good','סירה על עוגן זזה כל הלילה. בלילה אמיתי לא רואים את העוגן, אז בודקים אם אבן ובית על החוף נשארים בקו אחד.');await waitBtn();if(r!==run)return}}
+  endGame(s,!bad?3:bad<=2?2:1,!bad?'עיניים של שומר לילה. אפשר לישון בשקט.':bad<=2?'מצאתם את כולן. מסתכלים על העוגן, לא על הסירה.':'בפעם הבאה מחכים עוד קצת. סירה שחוזרת למקום רק מסתובבת.')}
+MORE.push({id:'first',tp:'safe',play:1,n:'מה קודם?',g:'כמה דברים קורים יחד, ואתם קובעים את הסדר',start:first},{id:'guard',tp:'safe',play:1,n:'הדינגי שומר',g:'מושכים נגד הרוח, רחוק מהשכן',start:guard},{id:'whodrag',tp:'bay',play:1,n:'מי נגרר?',g:'לילה במפרץ, ומחפשים את הסירה שנגררת',start:whodrag});
 /* ================= the four knots, on a moving rope =================
    the simulation is /mnt/project-files/knots/v2/knots.js, copied to knots-page.js (one name, KNOTS), written by its own thread. on the site it is fetched only when someone opens it (the private page carries it inside), lies over the game, and leaves everything under it as it was */
 const hasKnots=()=>typeof KNOTS!=='undefined';
@@ -2614,11 +2861,11 @@ const knotGame=k=>async s=>{
 MORE.push({id:'fknot',tp:'marina',play:1,kn:1,n:'קשר פנדר',g:'רואים, ואז קושרים באצבע',start:knotGame('fender')},{id:'bowl',tp:'safe',play:1,kn:1,n:'קשר הצלה',g:'רואים, ואז קושרים באצבע',start:knotGame('bowline')},{id:'cleat',tp:'marina',play:1,kn:1,n:'קשירה לברווז',g:'רואים, ואז קושרים באצבע',start:knotGame('cleat')},{id:'mline',tp:'moor',play:1,kn:1,n:'חבל מורינג',g:'רואים, ואז קושרים באצבע',start:knotGame('mooring')});
 STOPS.push(...MORE);
 /* the map, in parts: name, stops in order */
-const PARTS=[['על הסירה',['boat','orders']],['מפרץ',['bay','rocks','bowl','shore','swim','mob','leave','count','haul']],['מרינה, עם עוגן',['marina','fknot','hang','throwit','depart','fendit']],['לצד הרציף',['along','cleat','stopit','cast']],['מרינה, עם מורינג',['moor','mline','hook','out','letgo']],['האתגר',['full']],['רוצים עוד?',['safe','help','knot','dink','sail','deck','night','life']],['הדינגי',['drive','errand','tug','nudge']]];
+const PARTS=[['על הסירה',['boat','orders']],['מפרץ',['bay','rocks','bowl','shore','swim','mob','leave','count','haul','whodrag']],['מרינה, עם עוגן',['marina','fknot','hang','throwit','depart','fendit']],['לצד הרציף',['along','cleat','stopit','cast']],['מרינה, עם מורינג',['moor','mline','hook','out','letgo']],['האתגר',['full','first']],['רוצים עוד?',['safe','help','knot','dink','sail','deck','night','life','greek']],['הדינגי',['drive','errand','tug','nudge','guard']]];
 /* the way itself ends with the whole manoeuvre; the rest is for whoever wants more */
 const isMore=s=>PARTS[6][1].includes(s.id)||PARTS[7][1].includes(s.id);
 /* one line that makes you want the next one */
-const HOOK={drive:'הידית שמאלה, והחרטום ימינה. מוכנים?',tug:'מנוע קטן מזיז סירה של כמה טונות.',errand:'הרוח לקחה כובע, כדור ומגבת.',nudge:'לסובב סירה גדולה באצבע אחת.',count:'כמה שרשרת צריך, ומי סופר?',fknot:'הפנדר תלוי על הקשר הזה.',bowl:'הקשר שלא מחליק, ותמיד נפתח.',cleat:'חבל אחד, ברווז אחד, והסירה לא זזה.',mline:'חבל דק ביד, והעבה עוד במים. מושכים!',shore:'שחיין, חבל וכמה מדוזות.',haul:'מושכים ועוצרים בזמן.',cast:'הרוח מצמידה אותנו לרציף. איך יוצאים?',rocks:'שבע שניות להציל סירה.',boat:'קודם כל, איפה פה ימין?',orders:'הסקיפר צועק. כמה תספיקו בחצי דקה?',fendit:'סירות נסחפות אליכם, ויש לכם פנדר אחד.',stopit:'אין לסירה בלמים. כמה קרוב תעזו?',throwit:'חמש זריקות, ורציף שלם מסתכל.',bay:'הרוח דוחפת אתכם אל הסלעים. איזה חבל קודם?',swim:'המים מושלמים. מה עושים רגע לפני שקופצים?',leave:'לצאת זה כמעט כמו להיכנס, רק הפוך.',marina:'צפוף, יש קהל על הרציף, ומישהו צועק ״זרוק!״',along:'סירה של כמה טונות, ואין לה בלמים.',moor:'שני חבלים מאחור, שניים מלפנים. מי קודם?',out:'הסירה תצא מהרציף לבד, בלי מנוע. איך?',depart:'לצאת בלי לקחת איתנו את הרציף.',full:'כל מה שלמדתם, בכניסה אחת רצופה.',safe:'יש ריח גז במטבח. במה לא נוגעים?',help:'כפתור אדום אחד. מתי לוחצים עליו?',knot:'קשר אחד קטן, והוא מחזיק סירה שלמה.',dink:'הסירה הקטנה שתמיד מפילה מישהו למים.',sail:'הרגע שבו מכבים מנוע, ופתאום שקט.',deck:'איך מגיעים לחרטום בלי להירטב?',night:'שלוש בלילה, ורעש מוזר.',life:'מקלחת, שירותים, ומי שהשתתק פתאום.'};
+const HOOK={greek:'משבים מההר, נמל מלא וצרעות בארוחה.',first:'שלושה דברים קורים יחד. במה מטפלים קודם?',guard:'הרוח דוחפת אותנו אל השכן, והדינגי מושך.',whodrag:'לילה במפרץ, וסירה אחת נגררת.',drive:'הידית שמאלה, והחרטום ימינה. מוכנים?',tug:'מנוע קטן מזיז סירה של כמה טונות.',errand:'הרוח לקחה כובע, כדור ומגבת.',nudge:'לסובב סירה גדולה באצבע אחת.',count:'כמה שרשרת צריך, ומי סופר?',fknot:'הפנדר תלוי על הקשר הזה.',bowl:'הקשר שלא מחליק, ותמיד נפתח.',cleat:'חבל אחד, ברווז אחד, והסירה לא זזה.',mline:'חבל דק ביד, והעבה עוד במים. מושכים!',shore:'שחיין, חבל וכמה מדוזות.',haul:'מושכים ועוצרים בזמן.',cast:'הרוח מצמידה אותנו לרציף. איך יוצאים?',rocks:'שבע שניות להציל סירה.',boat:'קודם כל, איפה פה ימין?',orders:'הסקיפר צועק. כמה תספיקו בחצי דקה?',fendit:'סירות נסחפות אליכם, ויש לכם פנדר אחד.',stopit:'אין לסירה בלמים. כמה קרוב תעזו?',throwit:'חמש זריקות, ורציף שלם מסתכל.',bay:'הרוח דוחפת אתכם אל הסלעים. איזה חבל קודם?',swim:'המים מושלמים. מה עושים רגע לפני שקופצים?',leave:'לצאת זה כמעט כמו להיכנס, רק הפוך.',marina:'צפוף, יש קהל על הרציף, ומישהו צועק ״זרוק!״',along:'סירה של כמה טונות, ואין לה בלמים.',moor:'שני חבלים מאחור, שניים מלפנים. מי קודם?',out:'הסירה תצא מהרציף לבד, בלי מנוע. איך?',depart:'לצאת בלי לקחת איתנו את הרציף.',full:'כל מה שלמדתם, בכניסה אחת רצופה.',safe:'יש ריח גז במטבח. במה לא נוגעים?',help:'כפתור אדום אחד. מתי לוחצים עליו?',knot:'קשר אחד קטן, והוא מחזיק סירה שלמה.',dink:'הסירה הקטנה שתמיד מפילה מישהו למים.',sail:'הרגע שבו מכבים מנוע, ופתאום שקט.',deck:'איך מגיעים לחרטום בלי להירטב?',night:'שלוש בלילה, ורעש מוזר.',life:'מקלחת, שירותים, ומי שהשתתק פתאום.'};
 {const o=PARTS.flatMap(p=>p[1]);STOPS.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 /* similar questions: another place, another side, other words. each call builds a fresh one */
 let springTurn=false;
@@ -3057,7 +3304,7 @@ function withLesson(s,list){
   const nx=list[where],pre=nx.pre;const next={...nx,pre:async()=>{if(back){S=clone(back);const v=S.view;S.marks=[];paint();setView(v);windChip()}await pre?.()}};
   return[...list.slice(0,where),...L,next,...list.slice(where+1)]}
 /* the way: the next lesson. games are for whoever wants, after the lesson they belong to */
-const AFTER={orders:'boat',rocks:'bay',shore:'bay',mob:'swim',count:'leave',haul:'leave',hang:'marina',throwit:'marina',fendit:'depart',stopit:'along',hook:'moor',letgo:'out',bowl:'bay',fknot:'marina',cleat:'along',mline:'moor',errand:'drive',nudge:'tug'};
+const AFTER={orders:'boat',rocks:'bay',shore:'bay',mob:'swim',count:'leave',haul:'leave',hang:'marina',throwit:'marina',fendit:'depart',stopit:'along',hook:'moor',letgo:'out',bowl:'bay',fknot:'marina',cleat:'along',mline:'moor',errand:'drive',nudge:'tug',guard:'tug',whodrag:'leave',first:'help'};
 const isOpen=()=>true;
 const nextStop=()=>STOPS.find(s=>!s.play&&!trip[s.id]);
 
@@ -3099,7 +3346,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='27.12, 09:54';
+const VER='27.12, 10:33';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -3178,7 +3425,7 @@ async function beat(again){
 async function settle(id,ok){
   const b=step1(),r=run,slow=late;late=false;locked=true;mark(ok,b);S.handles=[];touch();const x=$('panel').querySelector('.acts,.who');for(const e of $('panel').querySelectorAll('.acts,.ask'))e.style.visibility='hidden';if($('extra'))$('extra').hidden=true;picked(id,ok,b);
   if(!ok&&!extra)miss[at]=1;
-  await b.act?.(id,ok);if(r!==run)return;if(!ok)rock(2.4,0,1.6,700);else if(b.opts||b.tap||b.cue)glad();
+  await b.act?.(b.any?+id.slice(1):id,ok);if(r!==run)return;if(!ok)rock(2.4,0,1.6,700);else if(b.opts||b.tap||b.cue)glad();
   const k=extra?extra.key:b.tw;
   if(!ok){if(k){know[k]=0;save()}
     return stepPanel((slow?'נגמר הזמן. ':'')+val(b.n,id),`<div class="acts"><div class="row">${btn('again',extra||stop.prac||b.side||b.redo||b.alt?'שאלה דומה':'עוד פעם')}${b.why?btn('more','למה?','line'):''}</div></div>${tell(b)}${knotStep(b)}`,'bad')}
@@ -3189,7 +3436,7 @@ async function settle(id,ok){
     else if(TWINS[k]&&(level>1&&miss[at]||extras<level-1&&Math.random()<((know[k]||0)<2?.55:.2)))after=k;
     save()}
   if(!extra&&hardAt.includes(at))after='h-'+stop.id;
-  stepPanel(val(b.y),`${chip(b.en)}<div class="acts"><div class="row">${btn('next','הלאה')}${b.why?btn('more','למה?','line'):''}</div></div>${tell(b)}${knotStep(b)}`,'good')}
+  stepPanel(val(b.y,id),`${chip(b.en)}<div class="acts"><div class="row">${btn('next','הלאה')}${b.why?btn('more','למה?','line'):''}</div></div>${tell(b)}${knotStep(b)}`,'good')}
 /* between two steps: a similar question, and then back to where we were */
 let held=null;
 function similar(k){held=clone(S);held.view=[...view];extras++;extra=TWINS[k]();extra.key=k;after=null;beat()}
@@ -3221,7 +3468,7 @@ function storyPress(id){
   if(locked||id==='hold')return;const b=step1();
   if(id==='go')return settle(id,true);
   if(id==='cue')return settle(id,cueOn);
-  if(b.opts)return settle(+id.slice(1),id==='o0');
+  if(b.opts)return settle(b.any?id:+id.slice(1),b.any?true:id==='o0');
   if(b.tap)settle(id,id===b.ok)}
 async function again2(){const r=run,b=step1(),A=$('panel').querySelectorAll('.acts,.ask');locked=true;rush=0;skipHint(1);for(const e of A)e.style.visibility='hidden';await b.demo();if(r!==run)return;calmTap();for(const e of A)e.style.visibility='';locked=false}
 function toggleMore(name){const x=$('extra'),b=$('panel').querySelector('[data-id=more]');x.hidden=!x.hidden;b.textContent=x.hidden?name:'לסגור';b.setAttribute('aria-expanded',!x.hidden);if(!x.hidden)x.scrollIntoView?.({block:'nearest',behavior:still?'auto':'smooth'})}
@@ -3232,7 +3479,7 @@ let meAt=null,lastStop=null;
 /* each place: [the part, its art, the side of the land] */
 const PLACES2=[['start',''],['bay','l'],['marina','r'],['pier','l'],['moor','r'],['fort','l'],['isles',''],['cove','l']];
 /* the hour along the way: 0 early morning, 1 after sunset */
-const HOUR={boat:.04,bay:.16,swim:.24,leave:.3,marina:.4,depart:.46,along:.54,cast:.6,moor:.7,out:.78,full:.92,safe:.98,help:1,knot:1,dink:.3,sail:.46,deck:.62,night:1,life:.8,drive:.3,errand:.36,tug:.16,nudge:.5};
+const HOUR={boat:.04,bay:.16,swim:.24,leave:.3,marina:.4,depart:.46,along:.54,cast:.6,moor:.7,out:.78,full:.92,safe:.98,help:1,knot:1,dink:.3,sail:.46,deck:.62,night:1,life:.8,drive:.3,errand:.36,tug:.16,nudge:.5,guard:.56,greek:.44,first:.4,whodrag:1};
 const mixc=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
 const HUES=[[0,'#C9ECF5',.2],[.22,'#FFF3D0',.08],[.5,'#FFE9B0',.03],[.7,'#FFA95C',.1],[.88,'#FF7A4E',.17],[1,'#2B2668',.36]];
 /* the sea itself turns, from the side of the sun to the far side: golden, sunset, dusk */
@@ -3645,7 +3892,10 @@ Object.assign(PX,{
  hook:()=>sea(3)+'<path d="M-6 96V52Q30 50 44 70T60 96Z" fill="#F4EFE2" stroke="#8CA0AB" stroke-width="2.400"/>'+at(26,76,1.4,body('#8A4FD0','hold'),50)+'<path d="M36 66L108 34" stroke="#10293B" stroke-width="5" stroke-linecap="round"/><path d="M36 66L108 34" stroke="#E9EDF0" stroke-width="2.600" stroke-linecap="round"/><path d="M104 28Q116 24 116 35T106 41" fill="none" stroke="#10293B" stroke-width="4.500" stroke-linecap="round"/>'+R('M126 100C112 78 142 56 116 36C108 24 128 14 122-6',4,'#DDE9C6','#5B7A4A')+'<circle cx="116" cy="36" r="17" fill="none" stroke="#FFD23C" stroke-width="3" stroke-dasharray="5 4"/>',
  letgo:()=>sea()+quay(66)+bol(44,76)+bol(116,76)+thin('M94 46L116 74',3.2)+thin('M66 46C58 58 50 54 42 60',3.2)+'<circle cx="116" cy="74" r="15" fill="none" stroke="#FFD23C" stroke-width="3" stroke-dasharray="5 4"/>'+boat(80,16,.52)+arrow(142,30,0,'#fff',.9),
  errand:()=>sea(2)+'<path d="M-6 74Q34 80 66 58" fill="none" stroke="#fff" stroke-width="9" opacity=".25" stroke-linecap="round"/><path d="M-6 74Q34 80 66 58" fill="none" stroke="#fff" stroke-width="2.600" opacity=".8" stroke-linecap="round"/>'+at(76,50,1.35,'<use href="#cDin"/>',56)+at(130,28,1,'<ellipse rx="15" ry="11" fill="#EBCF93" stroke="#8C6A2B" stroke-width="1.600"/><ellipse rx="7" ry="5.500" cy="-1" fill="#F5DFAE" stroke="#8C4A2B" stroke-width="2"/>')+at(134,70,1,'<circle r="10" fill="#fff"/><path d="M0-10A10 10 0 0 1 8.700 5L0 0ZM-8.700 5A10 10 0 0 0 0 10V0Z" fill="#E8542B"/><circle r="10" fill="none" stroke="#0B3547" stroke-width="1.600"/>')+at(40,24,.8,swimmer(0,0,'#2F6E95')),
- nudge:()=>sea(1)+boat(94,48,.5,-24)+at(43,29,1.15,'<use href="#cDin"/>',70)+'<path d="M112 14A40 40 0 0 1 134 50" fill="none" stroke="#FFD23C" stroke-width="4" stroke-linecap="round"/><path d="M126 46L134 58L142 45Z" fill="#FFD23C"/>'});}
+ nudge:()=>sea(1)+boat(94,48,.5,-24)+at(43,29,1.15,'<use href="#cDin"/>',70)+'<path d="M112 14A40 40 0 0 1 134 50" fill="none" stroke="#FFD23C" stroke-width="4" stroke-linecap="round"/><path d="M126 46L134 58L142 45Z" fill="#FFD23C"/>',
+ first:()=>sea(1)+boat(80,44,.5)+at(28,60,1,swimmer(0,0))+at(100,74,.9,prop(0,0,1)).replace('class="spin"','')+at(138,30,.8,hatArt(0,0))+[[28,30,'1'],[122,80,'2'],[138,8,'3']].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="9" fill="#FFD23C" stroke="#0B3547" stroke-width="2"/><text x="${x}" y="${y+4.500}" text-anchor="middle" font-family="Assistant,Arial,sans-serif" font-size="13" font-weight="800" fill="#0B3547">${n}</text>`).join(''),
+ guard:()=>sea(2)+at(22,52,.6,mono(0,0,'#B5533C'))+boat(72,50,.56)+thin('M88 24L118 22',2.600)+at(130,22,1.1,'<use href="#cDin"/>',84)+arrow(134,56,90,'#FFD23C',1.1),
+ whodrag:()=>'<rect width="160" height="92" fill="#0D3558"/>'+[[34,46,'#2F6E95',8],[122,52,'#3C7A57',-8]].map(([x,y,c,r])=>chainPath(x+(r>0?5:-5),y-24,x+(r>0?8:-8),y-40)+at(x,y,.5,mono(0,0,c),r)).join('')+'<path d="M74 6L82 34" stroke="#E3CD93" stroke-width="6" stroke-linecap="round" opacity=".5"/>'+chainPath(82,42,82,34)+at(80,66,.5,mono(0,0,'#B5533C'),6)+`<circle cx="80" cy="64" r="27" fill="none" stroke="#FFD23C" stroke-width="3" stroke-dasharray="6 5"/>`});}
 const pxDefs=()=>`<svg style="position:absolute;width:0;height:0;inset:auto" aria-hidden="true"><defs><linearGradient id="cSea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0F6A9C"/><stop offset="1" stop-color="#2BA3BF"/></linearGradient><g id="cBoat"><g transform="translate(13 15)">${boatShade}</g>${boatArt()}</g><g id="cDin"><g transform="translate(4 5)">${soft(RIB,'#02303f',.13,[7,3,0])}</g>${dinghyArt}${dinghyCrew}</g></defs></svg>`;
 const pxOf=id=>PX[id]?`<svg class="px" viewBox="0 0 160 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PX[id]()}</svg>`:'';
 /* ================= places that wake up =================
@@ -3718,7 +3968,7 @@ home();
  SET.c=SET.c==='0'?'0':'1';SETS.push(['c','ספירת משחקים',[['1','פועלת'],['0','כבויה']]]);
  const face=setFace;setFace=()=>{face();const p=document.createElement('p');p.textContent='סופרים כמה שיחקו ואיפה עצרו, בלי שמות.';$('setbody').querySelector('p').before(p);if(SET.c==='0')off()}}
 }
-if('serviceWorker'in navigator){const BUILD='0ec0aaea39',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='fad306fe61',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
