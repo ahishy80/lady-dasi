@@ -1,6 +1,6 @@
 // Keeps the game on the phone, and opens the newest one when there is reception. VERSION changes with every build.
-const VERSION='67ca810df3',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts',PAGE='./index.html';
-const FILES=[PAGE,'./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png','./knots.js','./art-c0f0855e.js'];
+const VERSION='36356a786f',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts',PAGE='./index.html';
+const FILES=[PAGE,'./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png','./knots.js','./sea3d.js','./art-c0f0855e.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(MINE)&&k!==NAME&&k!==FONTS)await caches.delete(k);await self.clients.claim();
  // an open page that knows how answers, and moves to the new one by itself when nothing is cut. a page from before that stays silent, and is moved here
