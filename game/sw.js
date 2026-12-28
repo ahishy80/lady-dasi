@@ -1,8 +1,8 @@
 // Keeps the game on the phone, and opens the newest one when there is reception. VERSION changes with every build.
-const VERSION='d9d48df5be',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts',PAGE='./index.html';
-const FILES=[PAGE,'./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png','./knots.js','./sea3d.js','./art-a39a596d.js','./open-bbf7fc6f.webp','./way-d-dad8a016.webp','./way-e-d5e06e62.webp','./way-f-81292de5.webp','./way-i-d55e77b1.webp','./way-j-2a7fef11.webp'];
+const VERSION='c6a6a39d30',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts',LOOK=MINE+'look',PAGE='./index.html';
+const FILES=[PAGE,'./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png','./knots.js','./sea3d.js','./art-7c464cec.js','./open-bbf7fc6f.webp','./way-d-dad8a016.webp','./way-e-d5e06e62.webp','./way-f-81292de5.webp','./way-i-d55e77b1.webp','./way-j-2a7fef11.webp'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(MINE)&&k!==NAME&&k!==FONTS)await caches.delete(k);await self.clients.claim();
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(MINE)&&k!==NAME&&k!==FONTS&&k!==LOOK)await caches.delete(k);await self.clients.claim();
  // an open page that knows how answers, and moves to the new one by itself when nothing is cut. a page from before that stays silent, and is moved here
  self.clients.matchAll({type:'window'}).then(a=>a.forEach(async c=>{if(!c.url.startsWith(self.registration.scope))return;const p=new MessageChannel(),here=await new Promise(ok=>{p.port1.onmessage=()=>ok(1);setTimeout(ok,1200,0);c.postMessage({game:VERSION},[p.port2])});
   if(!here&&c.navigate)await c.navigate(self.registration.scope)})).catch(()=>{})})())); // not awaited: the page it opens waits for this to end
@@ -11,5 +11,7 @@ const page=async net=>{const c=await caches.open(NAME),hit=await c.match(PAGE);i
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
  if(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(r.url))return e.respondWith((async()=>{const c=await caches.open(FONTS),hit=await c.match(r);if(hit)return hit;const a=await fetch(r);c.put(r,a.clone()).catch(()=>{});return a})());
  if(!r.url.startsWith(self.registration.scope))return;
+ // the pictures of the 3D: they come down only when somebody chooses 3D, and then they stay on the phone, also through the next versions, until they change
+ if(/\/look3d\.js\?/.test(r.url))return e.respondWith((async()=>{const c=await caches.open(LOOK),hit=await c.match(r);if(hit)return hit;const a=await fetch(r);if(a.ok){const b=a.clone();e.waitUntil((async()=>{for(const k of await c.keys())await c.delete(k);await c.put(r,b)})().catch(()=>{}))}return a})());
  if(r.mode==='navigate'){const net=fetch(PAGE,{cache:'no-cache'}).then(async a=>{if(!a.ok)throw Error(a.status);const b=a.clone();await(await caches.open(NAME)).put(PAGE,b);return a});e.waitUntil(net.catch(()=>{}));return e.respondWith(page(net))}
  e.respondWith((async()=>{const c=await caches.open(NAME),hit=await c.match(r,{ignoreSearch:true});return hit||fetch(r)})())});
