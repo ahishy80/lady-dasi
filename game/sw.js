@@ -1,5 +1,5 @@
 // Keeps the game on the phone, and opens the newest one when there is reception. VERSION changes with every build.
-const VERSION='c6a6a39d30',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts',LOOK=MINE+'look',PAGE='./index.html';
+const VERSION='f094f5f25f',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts',LOOK=MINE+'look',PAGE='./index.html';
 const FILES=[PAGE,'./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png','./knots.js','./sea3d.js','./art-7c464cec.js','./open-bbf7fc6f.webp','./way-d-dad8a016.webp','./way-e-d5e06e62.webp','./way-f-81292de5.webp','./way-i-d55e77b1.webp','./way-j-2a7fef11.webp'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(MINE)&&k!==NAME&&k!==FONTS&&k!==LOOK)await caches.delete(k);await self.clients.claim();
