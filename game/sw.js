@@ -1,6 +1,6 @@
 // Keeps the game on the phone, and opens the newest one when there is reception. VERSION changes with every build.
-const VERSION='852c134459',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts',PAGE='./index.html';
-const FILES=[PAGE,'./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png','./knots.js','./sea3d.js','./art-a39a596d.js','./open-a9a4da4a.webp','./way-d-dad8a016.webp','./way-e-d5e06e62.webp','./way-f-81292de5.webp','./way-i-d55e77b1.webp','./way-j-2a7fef11.webp'];
+const VERSION='d9d48df5be',MINE='first-line-game-',NAME=MINE+VERSION,FONTS=MINE+'fonts',PAGE='./index.html';
+const FILES=[PAGE,'./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png','./knots.js','./sea3d.js','./art-a39a596d.js','./open-bbf7fc6f.webp','./way-d-dad8a016.webp','./way-e-d5e06e62.webp','./way-f-81292de5.webp','./way-i-d55e77b1.webp','./way-j-2a7fef11.webp'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(MINE)&&k!==NAME&&k!==FONTS)await caches.delete(k);await self.clients.claim();
  // an open page that knows how answers, and moves to the new one by itself when nothing is cut. a page from before that stays silent, and is moved here
