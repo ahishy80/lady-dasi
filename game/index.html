@@ -4608,7 +4608,7 @@ const cap4=(s,a)=>{const m=FOUR[s.role?'r-'+ROLE:s.id];a.forEach((b,i)=>{b.k4=s.
 let fourWant=0,fourUp=null,mem4=[],fourEl=null,fourOn=null,fourT=0;
 const keep4=(t,i)=>{if(!t||mem4.some(m=>m.i===i))return;try{mem4.push({i,t:t.replace('*',''),w:t[0]==='*',v:[...(view||[0,0,400,400])],s:{...clone({...S,o0:'',view:0}),handles:[],marks:[],party:0,bang:0,wash:0,haul:0}})}catch{}};
 /* a step that came back as its other version is named after what was asked there */
-const FOURA={boat:{1:['מוצאים ירכתיים'],3:['פנדר בשמאל']}},step4=()=>{if(extra||stop?.prac||lv!=='story')return;const b=beats[at],v=b?.alt?(vary[at]||0)%(b.alt.length+1):0;keep4(v&&FOURA[stop?.id]?.[at]?.[v-1]||b?.k4,at)},start4=()=>{if(!mem4.length&&!extra&&!stop?.prac&&beats[at]?.s4)keep4(beats[at].s4,-1)};
+const FOURA={boat:{3:['מוצאים ירכתיים'],5:['פנדר בשמאל']}},step4=()=>{if(extra||stop?.prac||lv!=='story')return;const b=beats[at],v=b?.alt?(vary[at]||0)%(b.alt.length+1):0;keep4(v&&FOURA[stop?.id]?.[at]?.[v-1]||b?.k4,at)},start4=()=>{if(!mem4.length&&!extra&&!stop?.prac&&beats[at]?.s4)keep4(beats[at].s4,-1)};
 /* the same drawing as the big one, standing still */
 function art4(m){const s=m.s,q=[SHN,SHD,FLO];let h='';try{SHN=SHD=WET[s.scene]?shadeAt(s.rot):SHD0;FLO=LOOK.place&&!s.spots?flora(s):0;const b=backdrop(s);FLO=0;h=`<g transform="rotate(${s.rot||0} 200 200)">${b}</g>`+windArt(s)+`<g transform="rotate(${s.rot||0} 200 200)">${moving(s)}</g>`}finally{[SHN,SHD,FLO]=q}
  let v=[m.v[0]+m.v[2]*.06,m.v[1]+m.v[3]*.06,m.v[2]*.88,m.v[3]*.88];if(s.boat&&WET[s.scene]&&!s.spots&&!s.pic&&!(s.k<1)&&!m.w){const z=s.big?1.5:1,c=turn(s.boat.x,s.boat.y,s.rot||0),far=c[0]<m.v[0]||c[0]>m.v[0]+m.v[2]||c[1]<m.v[1]||c[1]>m.v[1]+m.v[3];
@@ -4873,7 +4873,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='28.12, 03:25';
+const VER='28.12, 03:37';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -5701,7 +5701,7 @@ home();
  SET.c=SET.c==='0'?'0':'1';SETS.push(['c','ספירת משחקים',[['1','פועלת'],['0','כבויה']]]);
  const face=setFace;setFace=()=>{face();const p=document.createElement('p');p.textContent='סופרים כמה שיחקו ואיפה עצרו, בלי שמות.';$('setbody').querySelector('p').before(p);if(SET.c==='0')off()}}
 }
-if('serviceWorker'in navigator){const BUILD='709447cb78',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='852c134459',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
