@@ -3703,14 +3703,14 @@ async function mob(s){
 MORE.push({id:'hang',tp:'marina',play:1,n:'תולים פנדרים',g:'לפני שהסירה נוגעת',start:hang},{id:'letgo',tp:'marina',play:1,n:'משחררים ויוצאים',g:'מה יוצא ראשון?',start:letgo},{id:'hook',tp:'marina',play:1,n:'דגים את המורינג',g:'תופסים, הולכים, מושכים',start:hook},{id:'mob',tp:'safe',play:1,n:'מצביעים עליו',g:'אדם בים, ולא מאבדים אותו',start:mob,unit:v=>`${v}% מהזמן`});
 /* ================= what is new =================
    only what came in this update carries the mark, and only until it is opened. one list says what it is and opens it. the next update brings its own list, and the old marks are gone by themselves */
-const NEWV='35',NEWS=[['bay','נוגעים בכפתור התלת־ממד: האנשים, הצללים והחומרים נראים יותר אמיתיים.',1]],
- NEWL=['למשחק יש שם חדש: ״הסיפון״. הכתובת וההתקדמות שלכם נשארות כמו שהיו.','בתלת־ממד החולצות נופלות טבעי, והידיים נסגרות על החבל.','גם הצללים, הסיפון, הסלעים והשיחים בתלת־ממד מפורטים יותר.'];
+const NEWV='36',NEWS=[['bay','נוגעים בכפתור התלת־ממד: הסירה עולה ויורדת עם הגלים, ויש נצנוצים על הים.',1],['marina','נוגעים בכפתור התלת־ממד: הכפר והרציף מפורטים יותר, והחבלים נתלים ומתנדנדים.',1]],
+ NEWL=['בתלת־ממד נשארו רק אנשים שיש להם תפקיד.','הקצף של המנועים נשאר על המים ונעלם לאט.','התלת־ממד מכביד פחות על הטלפון, והמשחק המצויר לא השתנה.','ההכנות של התלת־ממד עברו למסך הטעינה, כדי שהתנועה לא תיעצר באמצע.'];
 /* the 3D windows and the new places, first in the list. here a place opens at once, also before its turn */
 const SEAN=[],PLN=[];
 const isNew=id=>Object.keys(trip).length>0&&seen['nw-'+id]!==NEWV&&NEWS.some(n=>n[0]===id&&n[2]);
 const newSeen=id=>{if((/^(dive|sea|x)/.test(id)||NEWS.some(n=>n[0]===id))&&seen['nw-'+id]!==NEWV){seen['nw-'+id]=NEWV;save()}};
 function newsMenu(){toMenu();listAt=newsMenu;topic=null;head('מה חדש','עודכן '+VER+'. נוגעים בשלב כדי לנסות אותו.','sm');
-  $('menu').innerHTML=(has3()?SEAN.map(([k,n,t])=>`<button class="tp nw" data-go="${k}"><b>${n}</b>${seen['nw-'+k]!==NEWV?'<i>חדש</i>':''}<small>${t}</small></button>`).join(''):'')+PLN.map(([p,t])=>`<button class="tp nw" data-pl="${p}"><b>${PLACES[p]}</b>${seen['nw-'+p]!==NEWV?'<i>חדש</i>':''}<small>${t}</small></button>`).join('')+NEWS.map(([id,t])=>{const s=STOPS.find(x=>x.id===id);return`<button class="tp nw" data-st="${id}"><b>${s.n}</b>${isNew(id)?'<i>חדש</i>':''}<small>${t}</small></button>`}).join('')+`${NEWL.length?`<div class="nwl"><b>ועוד, בכל המשחק</b>${NEWL.map(t=>`<p>${t}</p>`).join('')}</div>`:''}${$('sea3dsrc')?`<button class="back" id="fpsb">${window.fpsOn?'להסתיר את מד המהירות':'להציג מד מהירות, לבדיקה'}</button>`:''}<button class="back" data-go="map">חזרה למפה</button>`;/* only on the private page */$('fpsb')?.addEventListener('click',e=>{e.stopPropagation();window.fpsOn=!window.fpsOn;fpsMeter(window.fpsOn);newsMenu()})}
+  $('menu').innerHTML=(has3()?SEAN.map(([k,n,t])=>`<button class="tp nw" data-go="${k}"><b>${n}</b>${seen['nw-'+k]!==NEWV?'<i>חדש</i>':''}<small>${t}</small></button>`).join(''):'')+PLN.map(([p,t])=>`<button class="tp nw" data-pl="${p}"><b>${PLACES[p]}</b>${seen['nw-'+p]!==NEWV?'<i>חדש</i>':''}<small>${t}</small></button>`).join('')+NEWS.map(([id,t])=>{const s=STOPS.find(x=>x.id===id);return`<button class="tp nw" data-st="${id}"><b>${s.n}</b>${isNew(id)?'<i>חדש</i>':''}<small>${t}</small></button>`}).join('')+`${NEWL.length?`<div class="nwl"><b>ועוד, בכל המשחק</b>${NEWL.map(t=>`<p>${t}</p>`).join('')}</div>`:''}<button class="back" data-go="map">חזרה למפה</button>`;/* only on the private page */}
 /* all of them in one place */
 const GDESC={rocks:'לאיזה סלע?',orders:'כמה תספיקו?',fendit:'סירות מכל הכיוונים',stopit:'אין בלמים',throwit:'מכוונים ומחכים'};
 function gamesMenu(){
@@ -4287,7 +4287,7 @@ function voyNote(i){try{if(SOUND.x?.state==='running')tone('sine',[523,659,784,1
 /* is the next stop somewhere else? the way in and the way out of one place need no sailing */
 const farOf=(a,g)=>{const p=placeOf(a.play?AFTER[a.id]:a.id),q=placeOf(g.play?AFTER[g.id]:g.id);return p<0||p!==q};
 let g3=null;const has3=()=>g3??=(()=>{try{const c=document.createElement('canvas'),g=c.getContext('webgl2'),y=!!g&&!!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float'));g?.getExtension('WEBGL_lose_context')?.loseContext();return y}catch{return false}})();
-const LOOKF='./look3d.js?31f40a4823';
+const LOOKF='./look3d.js?263ad048d3';
 const load3=()=>typeof SEA3D!=='undefined'?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script'),q=$('sea3dsrc');if(q){e.textContent=q.textContent;document.head.append(e);return typeof SEA3D!=='undefined'?ok():no()}e.src='./sea3d.js?'+encodeURIComponent(VER);e.onload=()=>typeof SEA3D!=='undefined'?ok():no();e.onerror=()=>{e.remove();no()};document.head.append(e)});
 /* the sailing boat stands there from the very touch until the first picture is really drawn (the user, Dec 28, 15:17: in some places there was only a white screen). the way back is on it all the time, and when nothing comes it says so */
 const V3N={dive:'העוגן בקרקעית',bay:'קשורים במפרץ',marina:'קשורים במרינה',moor:'קשורים במורינג',along:'קשורים עם הצד לרציף',weigh:'יוצאים מהמפרץ',redo:'העוגן נגרר',nudge:'הדינגי דוחף',buoy:'קשורים למצוף',depart:'יוצאים מהמרינה',out:'יוצאים מהמורינג',cast:'יוצאים מהרציף',away:'יוצאים מהרציף',tour:'סיור בסירה'};
@@ -4300,7 +4300,7 @@ const open3=(o={})=>new Promise(ok=>{let over=0,win=null;const fr=typeof gameFre
  const v=veilOn(o.name||V3N[o.show]||'תלת־ממד',()=>{if(win)win.close();else end({})},o.back);
  /* first the boat is on the screen, then the work begins */
  const go=async()=>{if(over)return;/* the drawn game stands still while this window is open, and leaves the phone to it */fr(true);airOn(o.act||o.show||'3d');try{await load3();if(over)return;
-  win=SEA3D.open({look:LOOKF,still,zoom:+seen.z4||0,onZoom:z=>{seen.z4=z;save()},speed:seen.sp3??1,onSpeed:v=>{seen.sp3=v;save()},big:SET.t==='big',snd,meter:!!window.fpsOn,ev:hourNow()>.66?1:0,veil:1,...o,onReady:()=>{fr(true,true);if(veil3===v)veilOff(1)},onFail:()=>{win=null;v.no()},onLeave:()=>fr(true,false),...(o.next?{onNext:()=>{fr(false);airOn();o.onNext()}}:{}),onClose:a=>end(a||{})});if(o.back)document.querySelector('.v3 .v3x')?.setAttribute('aria-label',o.back)}catch{win=null;if(!over)v.no()}};
+  win=SEA3D.open({look:LOOKF,still,zoom:+seen.z4||0,onZoom:z=>{seen.z4=z;save()},speed:seen.sp3??1,onSpeed:v=>{seen.sp3=v;save()},big:SET.t==='big',snd,ev:hourNow()>.66?1:0,veil:1,...o,onReady:()=>{fr(true,true);if(veil3===v)veilOff(1)},onFail:()=>{win=null;v.no()},onLeave:()=>fr(true,false),...(o.next?{onNext:()=>{fr(false);airOn();o.onNext()}}:{}),onClose:a=>end(a||{})});if(o.back)document.querySelector('.v3 .v3x')?.setAttribute('aria-label',o.back)}catch{win=null;if(!over)v.no()}};
  requestAnimationFrame(()=>setTimeout(go,60))});
 /* answers when it is closed: {tied,watched,helped}, or null when it could not open */
 let knv=0;
@@ -5016,7 +5016,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='28.12, 20:59';
+const VER='28.12, 23:39';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -6017,7 +6017,7 @@ home();
  SET.c=SET.c==='0'?'0':'1';SETS.push(['c','ספירת משחקים',[['1','פועלת'],['0','כבויה']]]);
  const face=setFace;setFace=()=>{face();const p=document.createElement('p');p.textContent='סופרים כמה שיחקו ואיפה עצרו, בלי שמות.';$('setbody').querySelector('p').before(p);if(SET.c==='0')off()}}
 }
-if('serviceWorker'in navigator){const BUILD='24b65ea092',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='81eefe6b26',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
