@@ -1,5 +1,5 @@
 // Keeps the page on the phone. It never touches the lists or the database.
-const VERSION='bde5c35f28',MINE='ld-shared-page-',NAME=MINE+VERSION,FILES=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png'];
+const VERSION='69cdab4bb1',MINE='ld-shared-page-',NAME=MINE+VERSION,FILES=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(MINE)&&k!==NAME)await caches.delete(k);await self.clients.claim()})()));
 // the page: from the network, and after three seconds, or with no reception, the one that is kept
