@@ -514,7 +514,7 @@ const STORE=(()=>{const GUEST=false,PRE=GUEST?'ld-bags-':'ld-shared-',get=k=>{tr
  // no change can carry a time in the future: it would win over everyone's later ones
  const at="newData.child('at').isNumber() && newData.child('at').val() < now + 300000";
  const open=v=>`(${v} == 'shop' || root.child('fam/d/lists/' + ${v}).exists())`,known=i=>`newData.parent().parent().child('items/' + ${i}).exists()`;
- const id=['_wq','_cz','_up','_pl','_n','_h','_q','_g','_s','_o','_w','_l','_x'].reduce((s,f)=>s+`.replace('${f}', '')`,"$k.replace('i_', '')"),lid="$k.replace('l_', '').replace('_gs', '')";
+ const id=['_wq','_cz','_n','_h','_q','_g','_s','_o','_w','_l','_x'].reduce((s,f)=>s+`.replace('${f}', '')`,"$k.replace('i_', '')"),lid="$k.replace('l_', '').replace('_gs', '')";
  const m=c=>`${BOSS} || (${MEM} && newData.exists() && ${c})`;
  return{rules:{
   b:{[KEY]:{'.read':true,'.write':true}},
@@ -522,8 +522,8 @@ const STORE=(()=>{const GUEST=false,PRE=GUEST?'ld-bags-':'ld-shared-',get=k=>{tr
    link:{'.read':BOSS,'.write':BOSS},
    // proof of the group link, given once and never readable
    join:{$u:{'.write':"auth != null && auth.uid == $u && !data.exists() && newData.isString() && newData.val() == root.child('fam/link').val()"}},
-   // only there to be asked for: a database with these rules answers, one with the older rules refuses, so the page knows whether the family may choose places
-   v:{'.read':BOSS},
+   // only there to be asked for, and always empty: a database with these rules answers, one with the older rules refuses, so the page knows whether the family may choose places
+   v:{'.read':'auth != null'},
    t:{'.write':`${BOSS} || ${MEM}`,'.validate':'newData.val() == now'},
    d:{'.read':`${BOSS} || ${MEM}`,
     people:{$u:{'.read':'auth != null && auth.uid == $u',
@@ -534,11 +534,10 @@ const STORE=(()=>{const GUEST=false,PRE=GUEST?'ld-bags-':'ld-shared-',get=k=>{tr
     users:{$i:{'.write':BOSS}},lists:{$i:{'.write':BOSS}},
     items:{$i:{'.write':m(`!data.exists() && ${at} && newData.child('n').isString() && newData.child('n').val().length <= 160 && newData.child('l').isString() && ${open("newData.child('l').val()")}`)}},
     ed:{$k:{'.write':m(`${by} && ${at} && (!newData.child('v').isString() || newData.child('v').val().length <= 400) && (`+
+      // taken out to the boat or back in the bag, and where it was put
+      ['up',".matches(/^(1[*~]?)?$/)",'pl',".length <= 60"].reduce((s,f,n,A)=>n%2?s:s+`($k.matches(/^i_[A-Za-z0-9-]+_${f}$/) && ${known(`$k.replace('i_', '').replace('_${f}', '')`)} && newData.child('v').isString() && newData.child('v').val()${A[n+1]}) || `,'')+
       // an item: any of its details; taken off by anyone, brought back only by who took it off (or from shopping)
       `($k.matches(/^i_[A-Za-z0-9-]+_(n|h|q|g|s|o|w|wq|cz)$/) && ${known(id)})`+
-      // taken out to the boat or back in the bag, and where it was put
-      ` || ($k.matches(/^i_[A-Za-z0-9-]+_up$/) && ${known(id)} && newData.child('v').isString() && newData.child('v').val().matches(/^(1[*~]?)?$/))`+
-      ` || ($k.matches(/^i_[A-Za-z0-9-]+_pl$/) && ${known(id)} && newData.child('v').isString() && newData.child('v').val().length <= 60)`+
       ` || ($k.matches(/^i_[A-Za-z0-9-]+_l$/) && ${known(id)} && newData.child('v').isString() && ${open("newData.child('v').val()")})`+
       ` || ($k.matches(/^i_[A-Za-z0-9-]+_x$/) && ${known(id)} && (newData.child('v').val() == 1 || data.child('v').val() != 1 || data.child('by').val() == auth.uid || root.child('fam/d/items/' + ${id} + '/l').val() == 'shop'))`+
       // a bag: only the order of what's inside
