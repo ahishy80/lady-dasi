@@ -3073,8 +3073,8 @@ RUN.off=c=>{const OFF={x:138,y:204,r:10};return[
   {nm:'ההכנות',to:'along',pre:()=>no(),t:'מה חייב להיות מוכן עוד לפני שמגיעים?',opts:['כל החבלים, מסודרים ובידיים','רק הפנדרים, ואת החבל נביא'],act:async i=>{if(i)return wait(400);S.gear={fs:1};repaint();await wait(500)},y:'פנדרים בחוץ, וחבל ביד.',n:'עד שתביאו אותו, הסירה כבר תתרחק.',en:'fenders',why:'כשהרוח מרחיקה, יש כמה שניות בין ״הגענו״ ל״התרחקנו״. בשניות האלה לא מחפשים חבל.'},
   talkQ(c),
   {...comeIn(OFF.x,OFF.r),why:'הרוח מתנגדת, ולכן הסקיפר נכנס כשהחרטום פונה קצת אל הרציף. בפינה הזאת מחכים שני פנדרים.'},
-  {nm:'חבל ראשון לרציף',to:'along',pre:()=>no(),t:'החרטום כבר כמעט נוגע. איזה חבל קודם?',tap:{b:[336,52,'חבל חרטום',POST.b],e:[336,352,'חבל ירכתיים',POST.e]},ok:'b',act:async(id,ok)=>{if(ok){await tween(600,k=>{S.al={b:.7*(1-k)}});return cheer('״חרטום קשור!״')()}S.al={e:.4};repaint();await tween(1300,k=>{S.boat={x:OFF.x-30*k,y:OFF.y,r:OFF.r-24*k};S.al={e:.4*(1-k)}})},y:'הוא הכי קרוב לרציף, ומשם מתחילים.',n:'הירכתיים עוד רחוקות, והרוח לקחה את החרטום.',en:'bline',why:'קושרים קודם את מה שקרוב. אחר כך הסירה נשענת על הפנדרים בפינה, והמנוע מקרב את הירכתיים.'},
-  {nm:'המשיכה',to:'cast',pre:async()=>{no();const b={...S.boat};await tween(900,k=>{S.boat={...b,x:b.x-6*k,r:b.r+5*k};S.al={b:0,e:.3}})},t:'הירכתיים רחוקות, והחבל שלהן ביד. מושכים?',opts:['סיבוב על הברווז, והסקיפר עוזר במנוע','כן, כולם ביחד, חזק'],act:async i=>{if(i){const b={...S.boat};await tween(700,k=>{S.boat={...b,r:b.r+4*Math.sin(k*6)}});return}const b={...S.boat};/* the bow is tied: the engine far from the quay goes astern and the stern comes in */S.wash=1;S.en=[0,-.6];await tween(1900,k=>{S.boat={x:b.x+(LYING.x-b.x)*k,y:b.y+(LYING.y-b.y)*k,r:b.r*(1-k)};S.al={b:0,e:.3*(1-k)}});S.wash=0;S.en=0},y:'הברווז מחזיק, והמנוע מקרב.',n:'הרוח דוחפת את כל הסירה. היא חזקה מכולנו ביחד.',en:'fast',why:'סיבוב אחד על הברווז, וכל סנטימטר שהרווחנו נשאר שלנו. ידיים לבד מתעייפות מהר.'},
+  {nm:'חבל ראשון לרציף',to:'along',pre:()=>no(),t:'החרטום כבר כמעט נוגע. איזה חבל קודם?',tap:{b:[336,52,'חבל חרטום',POST.b],e:[336,352,'חבל ירכתיים',POST.e]},ok:'b',act:async(id,ok)=>{if(ok){await tween(600,k=>{S.al={b:.7*(1-k)}});return cheer('״חרטום קשור!״')()}S.al={e:.4};repaint();await tween(1300,k=>{S.boat={x:OFF.x-30*k,y:OFF.y,r:OFF.r-24*k};S.al={e:.4*(1-k)}})},y:'הוא הכי קרוב לרציף, ומשם מתחילים.',n:'הירכתיים עוד רחוקות, והרוח לקחה את החרטום.',en:'bline',why:'קושרים קודם את מה שקרוב. אחר כך הסירה נשענת על הפנדרים בפינה, ושני המנועים מקרבים את הירכתיים.'},
+  {nm:'המשיכה',to:'cast',pre:async()=>{no();const b={...S.boat};await tween(900,k=>{S.boat={...b,x:b.x-6*k,r:b.r+5*k};S.al={b:0,e:.3}})},t:'הירכתיים רחוקות, והחבל שלהן ביד. מושכים?',opts:['סיבוב על הברווז, והסקיפר עוזר בשני המנועים','כן, כולם ביחד, חזק'],act:async i=>{if(i){const b={...S.boat};await tween(700,k=>{S.boat={...b,r:b.r+4*Math.sin(k*6)}});return}const b={...S.boat};/* the bow is tied: the engine by the quay goes ahead and the far one astern, together, and the stern comes in (the user, Dec 28, 18:21: she is a catamaran) */S.wash=1;S.en=[.6,-.6];await tween(1900,k=>{S.boat={x:b.x+(LYING.x-b.x)*k,y:b.y+(LYING.y-b.y)*k,r:b.r*(1-k)};S.al={b:0,e:.3*(1-k)}});S.wash=0;S.en=0},y:'הברווז מחזיק, ושני המנועים מקרבים את הירכתיים.',n:'הרוח דוחפת את כל הסירה. היא חזקה מכולנו ביחד.',en:'fast',why:'בקטמרן כל מנוע יכול לדחוף לכיוון אחר. הקרוב לרציף דוחף קדימה, הרחוק דוחף אחורה, והירכתיים נכנסות. הסיבוב על הברווז שומר על כל סנטימטר שהרווחנו.'},
   surprise(c,'off'),
   {pre:()=>{no();S.boat={...LYING};S.al={b:0,e:0};repaint()},t:'ושני ספרינגים, כדי שלא ניסע.',go:'קושרים',act:async()=>{await tween(500,k=>{S.al={b:0,e:0,f:.6*(1-k)}});await tween(500,k=>{S.al={b:0,e:0,f:0,a:.6*(1-k)}});await cheer('״הכול קשור!״')()},why:'הקצוות מחזיקים אותנו קרוב נגד הרוח, והספרינגים לא נותנים לזוז קדימה ואחורה.'},
   snugAl('along'),
@@ -3703,7 +3703,7 @@ async function mob(s){
 MORE.push({id:'hang',tp:'marina',play:1,n:'תולים פנדרים',g:'לפני שהסירה נוגעת',start:hang},{id:'letgo',tp:'marina',play:1,n:'משחררים ויוצאים',g:'מה יוצא ראשון?',start:letgo},{id:'hook',tp:'marina',play:1,n:'דגים את המורינג',g:'תופסים, הולכים, מושכים',start:hook},{id:'mob',tp:'safe',play:1,n:'מצביעים עליו',g:'אדם בים, ולא מאבדים אותו',start:mob,unit:v=>`${v}% מהזמן`});
 /* ================= what is new =================
    only what came in this update carries the mark, and only until it is opened. one list says what it is and opens it. the next update brings its own list, and the old marks are gone by themselves */
-const NEWV='31',NEWS=[['bay','הסירה עומדת עד ״עוגן בקרקעית״, ורק אז נוסעת אחורה.',1],['marina','גם מול הרציף מחכים ל״עוגן בקרקעית״, ורק אז נסוגים.',1]],
+const NEWV='31',NEWS=[['bay','הסירה עומדת עד ״עוגן בקרקעית״, ורק אז נוסעת אחורה.',1],['marina','גם מול הרציף מחכים ל״עוגן בקרקעית״, ורק אז נסוגים.',1],['along','שני המנועים מקרבים את הירכתיים לרציף: אחד קדימה ואחד אחורה.',1]],
  NEWL=['הצלילה אל העוגן ברורה יותר: העוגן, השרשרת והחול נשארים בתמונה.','הכול בתלת־ממד איטי יותר: הסירה, הסיבובים והמבט. בתוך החלון יש כפתור למהירות.','מסך הטעינה חדש: הסירה מפליגה לאורך החוף, מתרחקת ממנו וחוזרת, ודולפינים באים לבקר.'];
 /* the 3D windows and the new places, first in the list. here a place opens at once, also before its turn */
 const SEAN=[],PLN=[];
@@ -5016,7 +5016,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='28.12, 17:51';
+const VER='28.12, 18:25';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -6017,7 +6017,7 @@ home();
  SET.c=SET.c==='0'?'0':'1';SETS.push(['c','ספירת משחקים',[['1','פועלת'],['0','כבויה']]]);
  const face=setFace;setFace=()=>{face();const p=document.createElement('p');p.textContent='סופרים כמה שיחקו ואיפה עצרו, בלי שמות.';$('setbody').querySelector('p').before(p);if(SET.c==='0')off()}}
 }
-if('serviceWorker'in navigator){const BUILD='5079f6c24e',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='1c8f6c6fa6',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
