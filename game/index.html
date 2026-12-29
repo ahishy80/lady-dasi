@@ -582,6 +582,15 @@ h1,h2,p{margin:0}
 #hbtn{position:relative}#hbtn.has::after{content:"";position:absolute;top:0;right:0;width:13px;height:13px;border-radius:50%;background:var(--sun,#FFCF3F);box-shadow:0 0 0 2.500px #05364F}
 .hpw{display:flex;align-items:center;gap:14px;margin:8px 0 2px}.hpw svg{flex:none;width:min(36vw,150px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px #CFE6EA}.hpw p{margin:0;font-size:18px;font-weight:700;line-height:1.3;color:var(--ink)}
 .hpc details{margin-top:12px}.hpc summary{list-style:none;cursor:pointer;min-height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-radius:18px;background:#E3F1F2;font-weight:800;font-size:17px;color:var(--ink)}.hpc summary::-webkit-details-marker{display:none}.hpc summary::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2.800px 2.800px 0;transform:rotate(45deg) translate(-3px,-3px)}.hpc details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+/* android: see thin.js */
+#lf{position:absolute;left:-40px;top:-140px;pointer-events:none}
+.thin #scau,.thin .gls,.thin .fom{display:none!important}
+.thin .swy{animation:none!important;will-change:auto!important}
+.thin #scene #svig{background:none!important}
+#svig canvas{position:absolute;inset:0;width:100%;height:100%}
+.thin #scene .hl{backface-visibility:visible}
+/* the map there: the net of light on the water stands still, so it lies on the sheet of the water */
+.thin #map .cau i{animation:none!important;will-change:auto!important}
 </style>
 </head>
 <body>
@@ -638,6 +647,7 @@ window.fpsMeter=(on=true)=>{if(!on){mtr?.end();mtr=null;return}if(mtr)return;
     if(t-shown>400&&F.length){shown=t;const n=F.length,s=F.reduce((a,x)=>a+x[1],0),w=Math.max(...F.map(x=>x[1])),c=F.reduce((a,x)=>a+x[2],0)/n;e.textContent=`${Math.round(1000*n/s)} fps | min ${Math.round(1000/w)} | ${Math.round(c)} ch`}window.requestAnimationFrame(f)};window.requestAnimationFrame(f);
   mtr={end(){live=0;e.remove();Object.defineProperty(P,'innerHTML',d)}}};
 /* ================= helpers ================= */
+let thinHook=null;
 const $=i=>document.getElementById(i), D=Math.PI/180;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1207,7 +1217,7 @@ let SHN=SHD0;
 function paint(){cvW=0;camT=-1e9;SHN=SHD=WET[S.scene]?shadeAt(S.rot):SHD0;const wet=WET[S.scene],full=(FLO=LOOK.place&&!S.spots?flora(S):0,backdrop(S)),m=(FLO=0,wet)&&NETRX.exec(full),land=m?full.slice(m.index+m[0].length):'',rot=h=>`<g transform="rotate(${S.rot||0} 200 200)">${h}</g>`,P=pieces(S),rest=['',flagsArt(),'',marks(S),handles(S)];
   putS($('sw'),m?rot(seaTurn(full.slice(0,m.index),hourNow())):'');const cr=m?crowns(land.replace(NBRX,'')):0;const men=m?shoreMen(cr[0]):0;putS($('sl'),m?rot(men[0]):rot(full));SWS.forEach((e,i)=>putS(e,m&&cr[i+1]?rot(cr[i+1]):''));putS(sl2,m?(men[1]?rot(men[1]):'')+skyLight(hourNow())+rot(kDusk()+lamps()+(LOOK.place&&!S.spots?shoreLit():'')+harborLife()):'');putS(snb,m?rot((land.match(NBRX)||[]).join('')):'');hw.className=!m?'dry':hourNow()>.6?hourNow()>.93?'dim':'eve':'';leanSet();
   $('srain').hidden=!m;const c=$('scau');c.hidden=!m;if(m)c.firstChild.firstChild.style.opacity=m[1];
-  SHD=SHD0;light(m);foam(m);sky(m);trail=[];lo.innerHTML=`<g id="ly0"></g><g id="ly1">${rest[1]}</g><g id="lyb"></g>`;svg.innerHTML=`<g id="ly2"></g><g id="ly3">${rest[3]}</g><g id="ly4">${rest[4]}</g>`;drawRig(P,'lyb','ly2');hueSet();windChip();fitSea();sealife();fishSet();miNew();cvMark();ambGo();try{cicada()}catch{}}
+  SHD=SHD0;light(m);foam(m);sky(m);trail=[];lo.innerHTML=`<g id="ly0"></g><g id="ly1">${rest[1]}</g><g id="lyb"></g>`;svg.innerHTML=`<g id="ly2"></g><g id="ly3">${rest[3]}</g><g id="ly4">${rest[4]}</g>`;drawRig(P,'lyb','ly2');hueSet();windChip();fitSea();sealife();fishSet();miNew();cvMark();ambGo();thinHook?.();try{cicada()}catch{}}
 /* the sun and the lamps in the water: broken lights that swell and fade, in two sheets so they do not blink together. they lie under the land, the boats and the lines */
 const GLS=[...document.querySelectorAll('.gls')];
 function light(wet){const h=hourNow(),low=Math.max(0,Math.min(1,(h-.5)/.3)),day=1-low,night=Math.max(0,(h-.94)/.06),g=['',''];$('svig').className='sheet'+(h>.6?' eve':'');
@@ -1276,7 +1286,7 @@ window.addEventListener('resize',()=>{cvH=0});
 const cvMark=()=>{if(!cvOk||!cvW&&!cvOn&&trail.length<3)return;if(inF)cvDirty=1;else cvDraw()};
 function cvDraw(){if(!cvOk)return;const on=(cvW||trail.length>2)&&!$('game').hidden;
   if(!on){if(cvOn){cvOn=0;CV.style.display='none'}return}
-  if(!boxW)boxSize();if(!cvH)cvH=$('app').clientHeight||844;const w=boxW+80,h=cvH+60,p=Math.min(2,window.devicePixelRatio||1),v=view||[0,0,400,400],k=Math.min(boxW/v[2],boxH/v[3]),c=cx;
+  if(!boxW)boxSize();if(!cvH)cvH=$('app').clientHeight||844;const w=boxW+80,h=cvH+60,p=Math.min(thinHook?1.5:2,window.devicePixelRatio||1),v=view||[0,0,400,400],k=Math.min(boxW/v[2],boxH/v[3]),c=cx;
   if(CV.width!==Math.round(w*p)||CV.height!==Math.round(h*p)){CV.width=Math.round(w*p);CV.height=Math.round(h*p);CV.style.width=w+'px';CV.style.height=h+'px'}
   if(!cvOn){cvOn=1;CV.style.display='block'}
   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,CV.width,CV.height);
@@ -1376,7 +1386,7 @@ function crowns(land){const out=['',''];let d=0,n=0,o='',i=0;const rx=/<g[ >]|<\
 /* how far they lean, and to which side: the way the flag points, on the screen */
 function leanSet(){const w=S.wind==null?115:S.wind+180+(S.rot||0),k=S.wind==null?.9:1.9,e=$('under').style;e.setProperty('--sx',(Math.sin(w*D)*k).toFixed(2)+'px');e.setProperty('--sy',(-Math.cos(w*D)*k).toFixed(2)+'px')}
 /* a gust, or the wind has changed: everything leans once, hard, and swings back */
-function gustSway(p=4.500){if(still||document.hidden||!SWS[0].animate)return;const w=(S.wind==null?115:S.wind+180+(S.rot||0))*D,at=q=>({translate:`${(Math.sin(w)*p*q).toFixed(2)}px ${(-Math.cos(w)*p*q).toFixed(2)}px`});SWS.forEach((e,i)=>e.animate([at(0),at(1),at(.35),at(.8),at(-.2),at(0)],{duration:2600+i*260,easing:'ease-in-out'}))}
+function gustSway(p=4.500){if(still||thinHook||document.hidden||!SWS[0].animate)return;const w=(S.wind==null?115:S.wind+180+(S.rot||0))*D,at=q=>({translate:`${(Math.sin(w)*p*q).toFixed(2)}px ${(-Math.cos(w)*p*q).toFixed(2)}px`});SWS.forEach((e,i)=>e.animate([at(0),at(1),at(.35),at(.8),at(-.2),at(0)],{duration:2600+i*260,easing:'ease-in-out'}))}
 /* ---- who lives in the harbour ---- */
 const catArt=(x,y,r=0,c='#D98A3D',k=.78)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><ellipse cx="2.500" cy="3" rx="6.500" ry="10" fill="#3b2c14" opacity=".28"/><path class="ctail" d="M0 8Q1 14 6 15T11 20" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><ellipse rx="5.600" ry="9" fill="${c}"/><path d="M-4.500-2H4.500M-5 2H5M-4 6H4" stroke="#fff" stroke-width="1.200" opacity=".55"/><g class="chead"><path d="M-5-10L-5.500-16.500L-1.500-13.500ZM5-10L5.500-16.500L1.500-13.500Z" fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round"/><circle cy="-10.500" r="5.200" fill="${c}"/><path d="M0-14.500V-11" stroke="#fff" stroke-width="1.300" opacity=".6" stroke-linecap="round"/><circle cy="-15.200" r=".9" fill="#7A3B2E"/></g></g>`;
 const sitz=(x,y,r,c,h)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.72)"><g class="${h}">${body(c,'rest')}</g></g>`;
@@ -1393,7 +1403,7 @@ function ropeSplash(a,b){if(still||document.hidden||$('game').hidden||!WET[S.sce
  g.innerHTML=[.34,.5,.66].map((q,j)=>`<g transform="translate(${n1(A[0]+(B[0]-A[0])*q)} ${n1(A[1]+(B[1]-A[1])*q+10)})">${[0,1].map(i=>`<ellipse class="spr" style="animation-delay:${(.12*j+i*.16).toFixed(2)}s" rx="${13-j%2*4}" ry="${8-j%2*2}" fill="none" stroke="#fff" stroke-width="2"/>`).join('')}${[...Array(5)].map((_,i)=>{const t=i*1.257+j,d=11+i%3*5;return`<circle class="spd" style="animation-delay:${(.1*j).toFixed(2)}s;--x:${Math.round(Math.cos(t)*d)}px;--y:${Math.round(Math.sin(t)*d*.7-7)}px" r="${1.500+i%2*.7}" fill="#fff"/>`}).join('')}</g>`).join('');
  lo.append(g);setTimeout(()=>g.remove(),1700)}
 let bv=[0,0,400,400],camT=-1e9,camRest=0;
-const setBack=v=>{bv=v;const t=v.map(n=>+n.toFixed(1)).join(' ');for(const q of[$('sw'),$('sl'),sl2,snb,...SWS,...GLS,...FOM])q.setAttribute('viewBox',t);fitSea(v);fishPut(v);under.style.transform=''};
+const setBack=v=>{bv=v;const t=v.map(n=>+n.toFixed(1)).join(' ');for(const q of[$('sw'),$('sl'),sl2,snb,...SWS,...GLS,...FOM])q.setAttribute('viewBox',t);fitSea(v);fishPut(v);under.style.transform='';thinHook?.()};
 const inside=v=>v[0]>=bv[0]-1&&v[1]>=bv[1]-1&&v[0]+v[2]<=bv[0]+bv[2]+1&&v[1]+v[3]<=bv[1]+bv[3]+1&&bv[2]/v[2]<1.9;
 const camGo=v=>{const now=performance.now(),W=scW(),H=scH(),moving=camTo||now-camT<120;camT=now;clearTimeout(camRest);if(!moving||!W||!H){rigBase(v);return setBack(v)}
   if(!inside(v))setBack(camBox(v));rigGo(v,W,H);
@@ -4727,7 +4737,9 @@ const EASE=k=>{const a=k**1.85,b=(1-k)**2.5;return a/(a+b)};
 function sc(o){const g0=shotFrom(),s0=S;S={story:1,rot:0,wind:null,L:{},handles:[],...o};const gh=!g0||g0.s!==S.scene||g0.R!==(S.rot||0)||S.pic||S.spots||!S.boat||Math.abs(((g0.r-(S.boat.r||0)-(S.rot||0)+540)%360+360)%360-180)>75||Math.hypot(g0.b[0]-S.boat.x,g0.b[1]-S.boat.y)>200;if(gh)ghost(s0);paint();windChip();if(g0)glide(g0,gh)}
 /* the picture that goes: a copy of its sheets, laid over the new one, that melts away */
 let ghostE=null;
-function ghost(s0){ghostE?.remove();ghostE=null;if(still||rush||game||voyOn||document.hidden||!s0||lv!=='story'||$('game').hidden||!rig.animate)return;const e=document.createElement('div');e.id='ghost';e.setAttribute('aria-hidden','true');e.append($('under').cloneNode(true),rig.cloneNode(true));rig.after(e);ghostE=e;
+function ghost(s0){ghostE?.remove();ghostE=null;if(still||rush||game||voyOn||document.hidden||!s0||lv!=='story'||$('game').hidden||!rig.animate)return;const e=document.createElement('div');e.id='ghost';e.setAttribute('aria-hidden','true');for(const o of[$('under'),rig]){const c=o.cloneNode(true),Q='.sheet,.hl,.gu,.swim,.cs,.fsh,i,#hw,#svg,#gli,canvas',A=o.querySelectorAll(Q),B=c.querySelectorAll(Q);
+    /* what moves by itself stands in the copy exactly where it was, and the water of the canvas is in it too: without this the light, the clouds and the foam jumped at every new picture */
+    A.forEach((a,i)=>{const b=B[i];if(!b)return;if(a.tagName==='CANVAS'){try{if(a.width&&a.style.display!=='none')b.getContext('2d').drawImage(a,0,0)}catch{}return}const q=getComputedStyle(a);if(q.animationName&&q.animationName!=='none'){b.style.transform=q.transform;b.style.opacity=q.opacity}});e.append(c)}rig.after(e);ghostE=e;
   const a=e.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-in-out'});a.onfinish=()=>{e.remove();if(ghostE===e)ghostE=null}}
 
 /* ================= closed in the middle =================
@@ -5091,7 +5103,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='29.12, 12:30';
+const VER='29.12, 19:26';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -5662,7 +5674,7 @@ const M5K={"along": 1, "bay": 1, "boat": 1, "cast": 1, "depart": 1, "drive": 1, 
 let theMap=null;
 const wakeArt=(M,s,s0=0)=>s-s0<.5?'':m5rope(wayD(M,s0,s));
 function home(){
-  pwOff();fourOff();run++;org=listAt=null;bkNew();airOff();lv=-1;topic=null;tk=null;delete $('app').dataset.lv;$('badge')?.remove();$('game').hidden=true;$('home').hidden=true;if($('map').hidden&&!still){$('map').classList.remove('back');void $('map').offsetWidth;$('map').classList.add('back')}$('map').hidden=false;$('map').classList.toggle('eve',clockH(.3)>.7);
+  pwOff();fourOff();if($('cert'))$('cert').hidden=true;run++;org=listAt=null;bkNew();airOff();lv=-1;topic=null;tk=null;delete $('app').dataset.lv;$('badge')?.remove();$('game').hidden=true;$('home').hidden=true;if($('map').hidden&&!still){$('map').classList.remove('back');void $('map').offsetWidth;$('map').classList.add('back')}$('map').hidden=false;$('map').classList.toggle('eve',clockH(.3)>.7);
   const sea=$('sea'),W=sea.clientWidth||390,M=theMap=plan(W,innerHeight<=600),un=STOPS.findIndex(s=>aim?s.id===aim:!s.play&&!trip[s.id]),got=STOPS.some(s=>trip[s.id]),cur=(un<0?STOPS.find(s=>s.full):STOPS[un]).id,was=meAt&&M.at[meAt]?meAt:cur;meAt=cur;
   const num={};{let k=0;for(const s of STOPS)if(!s.play&&!s.full&&!isMore(s))num[s.id]=++k}
   /* the wake reaches as far as the way was really sailed */
@@ -6310,6 +6322,58 @@ Object.assign(PWA,{
  untie(v,d){return tieArt(d?.04:.99)},
  tieup(v,d){return tieArt(d?.99:.05)}
 });
+/* ================= android: few big sheets =================
+   chrome on android gives a page a fixed amount of memory for its sheets (an eighth of what the phone calls memory, never more than 256 mb). fourteen sheets of the whole screen are 140 to 240 mb,
+   and a sheet with no room left is simply not shown: that was the flicker, and once the boat herself. so there the light on the water, the glints and the foam that breathe
+   lie together on one small canvas (a canvas is outside that memory, and it may be as small as we like), and everything on the shore lies on one sheet.
+   on any other phone nothing changes. ?thin in the address shows it anywhere */
+const THIN={on:/Android/i.test(navigator.userAgent)||/[?&]thin\b/.test(location.search),c:null,x:null,cau:null,B:[],key:'',n:0,t:0,run:0,m:0};
+function thinStart(){
+  if(!THIN.on)return;const c=document.createElement('canvas');let x=null;try{x=c.getContext('2d')}catch{}if(!x||!window.DOMMatrix||!window.Image){THIN.on=0;return}
+  c.id='lf';c.setAttribute('aria-hidden','true');$('scau').after(c);THIN.c=c;THIN.x=x;
+  /* the shadows of the clouds go over the whole land, so that nothing that moves lies between its sheets */
+  snb.after($('sky'));
+  /* the darker rim is so soft that a picture of a thumb's size, stretched, looks the same */
+  const v=document.createElement('canvas');v.width=60;v.height=110;$('svig').append(v);THIN.v=v;
+  const i=new Image();i.onload=()=>{THIN.cau=i;thinTick(1)};i.src=document.querySelector('#caus image').getAttribute('href');
+  document.documentElement.classList.add('thin');thinHook=()=>{thinRim();thinMark()};thinHook()}
+/* a sheet as a picture of its own, with everything it points to inside it */
+function thinSvg(h,box,w,q){const D={},add=s=>{for(const m of s.matchAll(/(?:url\(#|href="#)([\w-]+)/g))if(!D[m[1]]){const e=document.getElementById(m[1]);D[m[1]]=e?e.outerHTML:' ';if(e)add(D[m[1]])}};add(h);
+  return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${q}" viewBox="${box.map(n=>n.toFixed(2)).join(' ')}"><defs>${Object.values(D).join('')}</defs>${h}</svg>`}
+const thinK=()=>Math.min((boxW||390)/bv[2],(boxH||400)/bv[3]);
+/* where the canvas lies, in the measures of the picture */
+const thinBox=k=>{const h=(cvH||$('app').clientHeight||844)+60,w=(boxW||390)+80;return[bv[0]+bv[2]/2-(40+(boxW||390)/2)/k,bv[1]+bv[3]/2-(140+(boxH||400)/2)/k,w/k,h/k,w,h]};
+const thinMark=()=>{if(!THIN.c||THIN.m)return;THIN.m=1;window.Promise.resolve().then(()=>{THIN.m=0;try{thinMake()}catch{}})};
+let thinT=0;const thinLater=()=>{clearTimeout(thinT);thinT=setTimeout(thinMark,220)};
+/* the four sheets (two of glints, two of foam) become pictures again only when the scene or the camera is another one. until they are ready the old ones are moved along. they are a little bigger than the screen, so a small move of the camera asks for nothing */
+function thinMake(){if(!THIN.c||$('game').hidden)return;const on=!!WET[S.scene]&&!$('scau').hidden;THIN.c.style.display=on?'block':'none';if(!on){THIN.key='';THIN.B=[];return}
+  if(!boxW)boxSize();const k=thinK(),[x,y,a,b,w,h]=thinBox(k),src=[...GLS,...FOM].map(e=>e._h||''),art=src.join('\n'),key=[x,y,a,w,h].map(n=>n.toFixed(1)).join();
+  if(art!==THIN.art){THIN.art=art;THIN.B=[];THIN.key=''}
+  thinTick(1);if(key===THIN.key)return thinGo();
+  const o=THIN.O;if(THIN.B.length&&o&&o.x<=x+1&&o.y<=y+1&&o.x+o.a>=x+a-1&&o.y+o.b>=y+b-1&&k<o.k*1.35)return thinGo();
+  if(THIN.B.length&&(camTo||performance.now()-camT<120))return thinLater();
+  THIN.key=key;const m=.14,X=x-a*m,Y=y-b*m,A=a*(1+2*m),Z=b*(1+2*m);const id=++THIN.n,p=1.25,W=Math.round(w*p*(1+2*m)),H=Math.round(h*p*(1+2*m)),fresh=!THIN.B.length,out=[];let left=src.length;
+  const done=()=>{if(--left||id!==THIN.n)return;THIN.B=out;THIN.O={x:X,y:Y,a:A,b:Z,k};THIN.at=fresh?performance.now():THIN.at||-1e9;thinTick(1);thinGo()};
+  src.forEach((s,i)=>{if(!s)return done();const im=new Image();im.onload=()=>{if(id===THIN.n){const c=document.createElement('canvas');c.width=W;c.height=H;try{c.getContext('2d').drawImage(im,0,0,W,H);out[i]={c,x:X,y:Y,a:A,b:Z}}catch{}}done()};im.onerror=done;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(thinSvg(s,[X,Y,A,Z],W,H))})}
+/* to and fro between two ends, soft at both */
+const thinSwing=(t,s,d=0)=>{const u=((t+d)/s%2+2)%2;return EIO(u<1?u:2-u)},EIO=k=>k*k*(3-2*k);
+function thinTick(now){const c=THIN.c,x=THIN.x,n=performance.now();if(!c||c.style.display==='none')return;if(!now&&n-THIN.t<62)return;THIN.t=n;
+  const k=thinK(),[X,Y,,,w,h]=thinBox(k),p=1.25,W=Math.round(w*p),H=Math.round(h*p),t=still?0:n/1000,s=$('scene').style;if(c.width!==W||c.height!==H){c.width=W;c.height=H;c.style.width=w+'px';c.style.height=h+'px'}
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W,H);const Q=p*k,ox=-X*Q,oy=-Y*Q;
+  /* the net of light: it drifts by itself, and is weaker by the shore, as in seaMask */
+  const o=+$('scau').firstChild.firstChild.style.opacity||0;if(THIN.cau&&o){THIN.pat??=x.createPattern(THIN.cau,'repeat');const z=250/THIN.cau.width,d=t/38%1*250;THIN.pat.setTransform(new DOMMatrix([z,0,0,z,-d,d]));
+    x.setTransform(Q,0,0,Q,ox,oy);x.globalAlpha=o;x.fillStyle=THIN.pat;x.fillRect(X,Y,w/k,h/k);x.globalAlpha=1;
+    if(!S.spots){const q=SHOREAT[S.scene];x.globalCompositeOperation='destination-in';if(q){x.translate(200,200);x.rotate((S.rot||0)*D);x.translate(-200,-200);const a=q[1]-q[2],b=q[1]-20,g=q[0]?x.createLinearGradient(0,a,0,b):x.createLinearGradient(a,0,b,0);g.addColorStop(0,'rgba(0,0,0,.333)');g.addColorStop(1,'rgba(0,0,0,.867)');x.fillStyle=g;x.fillRect(-3000,-3000,6400,6400)}else{x.setTransform(1,0,0,1,0,0);x.fillStyle='rgba(0,0,0,.4)';x.fillRect(0,0,W,H)}x.globalCompositeOperation='source-over'}}
+  /* glints: two sheets that swell and fade in turns. foam: two that come in and go out */
+  const f=Math.min(1,(n-(THIN.at??-1e9))/450),sun=document.documentElement.classList.contains('sunny'),wx=parseFloat(s.getPropertyValue('--wx'))||0,wy=s.getPropertyValue('--wy')?parseFloat(s.getPropertyValue('--wy')):7;
+  THIN.B.forEach((b,i)=>{if(!b||sun&&i<2)return;let al,mx=0,my=0;if(i<2)al=still?.75:.42+.58*thinSwing(t,3.8,i*3.8);else{const u=still?1:thinSwing(t,5.6,i===3?5.6:0);al=still?.7:.25+.75*u;mx=-wx*(1-u);my=-wy*(1-u)}
+    x.globalAlpha=al*f;x.setTransform(1,0,0,1,0,0);x.drawImage(b.c,(b.x-X)*Q+mx*p,(b.y-Y)*Q+my*p,b.a*Q,b.b*Q)});x.globalAlpha=1}
+const thinGo=()=>{if(THIN.run||still||!THIN.c)return;THIN.run=1;const f=()=>{if($('game').hidden||THIN.c.style.display==='none'||still){THIN.run=0;return}if(!document.hidden)thinTick();slow(f)};slow(f)};
+/* the rim, by day and in the evening */
+const thinRim=()=>{const v=THIN.v;if(!v)return;const e=$('svig').classList.contains('eve');if(v.e===e)return;v.e=e;const c=v.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,60,110);const[rx,ry,cx,cy,a,s,o]=e?[.86,.64,.40,.39,'26,17,70',.52,.2]:[.86,.62,.46,.40,'3,36,58',.58,.13];
+  c.setTransform(60*rx,0,0,110*ry,60*cx,110*cy);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(s,`rgba(${a},0)`);g.addColorStop(1,`rgba(${a},${o})`);c.fillStyle=g;c.fillRect(-3,-3,6,6)};
+window.addEventListener('resize',()=>{THIN.key='';thinMark()});
+thinStart();
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 /* how many played and where they stopped. one small record under a random number, with no name, no place and no phone details. the switch in the settings turns it off and removes it */
@@ -6331,7 +6395,7 @@ home();
  SET.c=SET.c==='0'?'0':'1';SETS.push(['c','ספירת משחקים',[['1','פועלת'],['0','כבויה']]]);
  const face=setFace;setFace=()=>{face();const p=document.createElement('p');p.textContent='סופרים כמה שיחקו ואיפה עצרו, בלי שמות.';$('setbody').querySelector('p').before(p);if(SET.c==='0')off()}}
 }
-if('serviceWorker'in navigator){const BUILD='589768a2e8',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='789cd834d7',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
