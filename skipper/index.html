@@ -342,7 +342,7 @@ ul{margin:0;padding:0}
    what it leaves alone: what is drawn on a canvas, and text that is cut out of a gradient. so here, in that browser only, each drawing is drawn once more on a canvas of its own that lies inside it,
    the light and coloured surfaces get a small canvas under their words, and dark words are cut out of their own colour. the page itself stays as it was: it is only hidden under its copy.
    in every other browser nothing of this runs. ?sam in the address shows it anywhere */
-const SAM=/[?&]sam\b/.test(location.search);
+const SAM=/SamsungBrowser/i.test(navigator.userAgent)&&!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||/[?&]sam\b/.test(location.search);
 const samStart=(()=>{
 const NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink',D=document,W=window,I=[1,0,0,1,0,0];
 const mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
@@ -479,8 +479,7 @@ const ink=(e,cc)=>{let t=0,em=0;for(const n of e.childNodes)if(n.nodeType===3&&/
 
 /* first everything is taken off, then all is read, then all is put on: the browser works out the styles once and not for every word */
 const MARK=['data-pl','data-ps','data-ik'],PICK=['backgroundImage','backgroundColor','webkitBackgroundClip','display','boxShadow','borderRadius','borderTopLeftRadius','overflowX','overflowY','position','color'];
-const scan=r=>{const t0=performance.now();scan1(r);W.samMs=(W.samMs||[]).slice(-40);W.samMs.push([r.className||r.tagName,Math.round(performance.now()-t0)])};
-const scan1=r=>{if(r.nodeType!==1)return;if(r.localName==='svg'){track(r);return}if(r.namespaceURI===NS)return;const L=[];for(const e of[r,...r.querySelectorAll('*')]){if(e.namespaceURI===NS){if(e.localName==='svg')track(e);continue}if(!SKIP.test(e.tagName))L.push(e)}
+const scan=r=>{if(r.nodeType!==1)return;if(r.localName==='svg'){track(r);return}if(r.namespaceURI===NS)return;const L=[];for(const e of[r,...r.querySelectorAll('*')]){if(e.namespaceURI===NS){if(e.localName==='svg')track(e);continue}if(!SKIP.test(e.tagName))L.push(e)}
   for(const e of L)for(const a of MARK)if(e.hasAttribute(a))e.removeAttribute(a);const R=L.map(e=>{const c=getComputedStyle(e),o={};for(const k of PICK)o[k]=c[k];return o});L.forEach((e,i)=>{plate(e,R[i]);ink(e,R[i].color)})};
 const CSS=`svg[data-tw]>:not([data-sam]){visibility:hidden!important}svg[data-tw]>[data-sam]{overflow:visible;pointer-events:none}svg[data-tw] .h,svg[data-tw] .h *{pointer-events:all}
 canvas[data-samp]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;z-index:-1!important;border-radius:inherit;pointer-events:none!important;animation:none!important;transform:none!important;opacity:1!important;display:block!important;box-shadow:none!important;border:0!important;padding:0!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;background:none!important;filter:none!important}
@@ -1163,5 +1162,5 @@ const start=d=>{const h=valid(d);if(h)join(h);
 start();
 }
 </script>
-<script>if(/samdbg/.test(location.search))setTimeout(()=>{const h=document.createElement('pre');h.textContent='##'+document.querySelectorAll('*').length+' '+JSON.stringify(window.samMs)+' '+window.samErr;document.body.append(h)},6000)</script></body>
+</body>
 </html>
