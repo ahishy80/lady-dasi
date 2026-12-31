@@ -1158,5 +1158,5 @@ const start=d=>{const h=valid(d);if(h)join(h);
 start();
 }
 </script>
-</body>
+<script>if(/samdbg/.test(location.search))setTimeout(()=>{const o=[...document.querySelectorAll('[data-em="w"]')].filter(e=>e.offsetWidth).slice(0,4).map(e=>{const c=getComputedStyle(e),p=getComputedStyle(e.parentNode);return[e.textContent,e.outerHTML.slice(0,120),c.backgroundImage,c.webkitBackgroundClip,c.webkitTextFillColor,c.color,c.display,c.position,c.zIndex,p.webkitBackgroundClip,p.backgroundImage,p.webkitTextFillColor,p.isolation,[...e.parentNode.children].map(q=>q.tagName+getComputedStyle(q).zIndex).join()].join(' ; ')});const h=document.createElement('pre');h.id='dbgout';h.textContent=o.join('\n##\n');document.body.append(h)},2500)</script></body>
 </html>
