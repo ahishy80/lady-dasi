@@ -278,7 +278,7 @@ html:not(.night){background:#EAF2F3}html:not(.night) .sk-page{background:#EAF2F3
 .night .nv:not(.solo){background:#0E2635;box-shadow:0 -4px 18px #0008}.night .nv :is(button,a){color:#B4C6CF}.night .nv [aria-current],.night .nv [aria-current] svg{color:#fff}.night .nv:not(.solo) .bk{color:#EAF2F5;border-color:#23404D}
 @media(max-width:350px){.ph0 button{font-size:14.5px}}
 /* the one line of the night that must not be forgotten */
-.row[data-row=alarm]:not(:has(>[aria-checked=true])){box-shadow:inset 5px 0 0 var(--sk-sun),inset -5px 0 0 var(--sk-sun)}
+.row[data-row=alarm]:has(>.item):not(:has(>[aria-checked=true])){box-shadow:inset 5px 0 0 var(--sk-sun),inset -5px 0 0 var(--sk-sun)}
 
 </style>
 </head>
@@ -608,7 +608,7 @@ const STAGES=[
 {id:'swim-stop',n:'עצירת שחייה',s:'שוחים להנאה, ליד הסירה',h:2,full:.5,g:[
  ['לפני שמישהו נכנס למים',[
   ['swing','skip','יש מקום להסתובב סביב העוגן','בעצירה קצרה יורד רק עוגן, בלי חבלים לחוף. בודקים מרחק מהחוף ומסירות, לכל הכיוונים.'],
-  ['holds','skip','העוגן מחזיק','הסירה נשארת במעגל שלה סביב העוגן. Anchor Alert (אנקר אלרט) פועל בטלפון, בטווח שמכסה את כל המעגל.'],
+  ['holds','skip','העוגן מחזיק','הסירה נשארת במעגל שלה סביב העוגן. Anchor Alert (אנקר אלרט) פועל בטלפון, בטווח שמכסה את כל המעגל.'],
   ['off','skip','שני המנועים כבויים','וגם הגנרטור, אם יש. המדחפים קרובים לסולם.'],
   ['ladder','stern','הסולם למטה, והדינגי במים','הדינגי קשור קצר, ומוכן לאסוף את מי שהתרחק.'],
   ['watch','all','מישהו אחד רק משגיח על השוחים','הוא לא עושה שום דבר אחר.']]],
@@ -620,7 +620,7 @@ const STAGES=[
 
 {id:'night',n:'לילה בעוגן',s:'לפני שהולכים לישון',g:[
  ['סיבוב אחרון על הסיפון',[
-  ['alarm','skip','להפעיל Anchor Alert בטלפון','אנקר אלרט: הטלפון במטען, הצליל בעוצמה מלאה, וסיכמנו מי מתעורר אם יש אזעקה.'],
+  ['alarm','skip','להפעיל Anchor Alert בטלפון','אנקר אלרט: הטלפון במטען, הצליל בעוצמה מלאה, וסיכמנו מי מתעורר אם יש אזעקה.'],
   ['bridle','bow','העומס על הברווז, לא על הכננת','החבל הדק קשור היטב, והכננת כבויה. צפויה סופה? מוסיפים שפם.'],
   ['transit','skip','העוגן לא זז','עם חבלים לחוף, שתי נקודות על החוף נשארות בקו אחד.'],
   ['nightwx','skip','בדקנו שוב את התחזית ללילה','יודעים מה עושים אם הרוח משנה כיוון.'],
@@ -629,7 +629,7 @@ const STAGES=[
   ['tender','shore','הדינגי למעלה, או קשור קצר','חוט הביטחון שלו בתוך הסירה.'],
   ['exit','all','הגז סגור, והסירה מוכנה לזוז','הסיפון פנוי, ויש פנס ליד ההגה.']]]],
  stopT:'מעירים את הסקיפר אם',
- stop:['הנקודות על החוף זזו, או ש־Anchor Alert מצפצף','הרוח התחזקה או שינתה כיוון','סירה אחרת מתקרבת']},
+ stop:['הנקודות על החוף זזו, או ש־Anchor Alert מצפצף','הרוח התחזקה או שינתה כיוון','סירה אחרת מתקרבת']},
 
 {id:'leave-bay',n:'יציאה ממפרץ',s:'חבלים, עוגן, ואז מפרשים',g:[
  ['לפני שמשחררים',[
