@@ -802,7 +802,7 @@ const NAV=(()=>{
 // ==== which version this is, what is new in it, and whether the site has a newer one. The same on all three pages (news.json) ====
 // An icon on an iPhone stays as it was when it is opened again, so a page that was left open asks the site, and offers the newer one in one touch.
 // Nothing that was filled in is touched: only the kept copy of the page itself is replaced.
-const APPV=(()=>{const N={"v":202701012040,"when":"1.1.2027 ב־20:40","list":["בראש המסך כתוב מתי עודכן. כשיש גרסה חדשה מופיע פס צהוב, ובנגיעה אחת היא נכנסת.","מסך אחד עם מה שחשוב לכם: התפקיד, מה להביא ואיפה כל דבר.","מי שקיבל קישור על שמו נכנס בנגיעה אחת.","החיפוש אומר איפה כל דבר נמצא עכשיו."]};let url='',mine='',name=()=>'',next=null,stuck=false,busy=false;
+const APPV=(()=>{const N={"v":202701012045,"when":"1.1.2027 ב־20:45","list":["בראש המסך כתוב מתי עודכן. כשיש גרסה חדשה מופיע פס צהוב, ובנגיעה אחת היא נכנסת.","מסך אחד עם מה שחשוב לכם: התפקיד, מה להביא ואיפה כל דבר.","מי שקיבל קישור על שמו נכנס בנגיעה אחת.","החיפוש אומר איפה כל דבר נמצא עכשיו."]};let url='',mine='',name=()=>'',next=null,stuck=false,busy=false;
  const E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),box=()=>{let b=document.getElementById('upb');if(!b){b=document.createElement('button');b.id='upb';b.type='button';b.hidden=true;b.onclick=go;document.body.prepend(b)}return b};
  const draw=()=>{const b=box();b.hidden=!next;if(next)b.innerHTML=busy?'רגע, מביאים את הגרסה החדשה…':stuck?'הגרסה החדשה עוד בדרך. לנסות שוב':`יש גרסה חדשה, מ־${E(next.when)}. <b>לעדכן</b>`};
  // '' = nothing newer, 'new' = there is, 'off' = no answer
@@ -1311,7 +1311,7 @@ const actives=()=>Object.entries(V.people).filter(([,p])=>p&&!p.x).map(([id,p])=
 // who else has this name: one of the three, or someone already in (another phone of the same person doesn't count)
 const taken=n=>live(V.users).some(u=>low(u.n)===low(n))?{boss:1}:actives().find(p=>p.id!==me&&p.p!==(V.people[me]?.p||me)&&low(p.n)===low(n));
 let J={};const joinPage=()=>{const mine=V.people[me],peek=`<div class="peek" aria-hidden="true">${['orange','blue','purple','burgundy','sky'].map(c=>bagArt(c)).join('')}</div>`;
- if(net==='removed'){page(`<main class="wrap">${demoBar()}${peek}<h1 class="lead">הכניסה נסגרה</h1><p class="say">אחד הסקיפרים סגר לטלפון הזה את הכניסה לתיקים. אם זו טעות, אפשר לבקש ממנו לפתוח אותה שוב.</p></main>`);return}
+ if(net==='removed'){page(`<main class="wrap">${demoBar()}${peek}<h1 class="lead">הכניסה נסגרה</h1><p class="say">אחד הסקיפרים סגר לטלפון הזה את הכניסה לתיקים. אם זו טעות, אפשר לבקש ממנו לפתוח אותה שוב.</p>${seeBtn()}</main>`);return}
  if(mine&&!J.clash&&got){const t=taken(mine.n);if(!t){enter();return}J={clash:t,n:mine.n}}
  const k=J.clash?J.clash.boss?'boss':'same':J.dead?'dead':'name';if($('jf')?.dataset.k===k&&k!=='dead'){$('jm').textContent=J.m||'';$('jb').disabled=!!J.busy;return}
  const form=(label,v,btn)=>`<form class="box" id="jf" data-k="${k}"><label class="jl">${label}<input id="jn" maxlength="24" autocomplete="${k==='name'?'given-name':'off'}" enterkeyhint="go" value="${esc(v)}"></label><p class="err" id="jm" role="alert">${esc(J.m||'')}</p><button class="big" id="jb">${btn}</button></form>`;
