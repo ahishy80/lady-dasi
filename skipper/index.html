@@ -247,6 +247,37 @@ ul{margin:0;padding:0}
 #bxt{width:100%;height:150px;border:2px solid var(--sk-line);border-radius:var(--sk-r-in);background:var(--sk-paper);color:inherit;padding:10px 14px;margin:8px 0}
 @media print{.head,html body>*{display:none!important}html body>#paper{display:block!important;color:#0B3547;background:#fff;font-size:10.5pt;line-height:1.25}html,body.sk-page{background:#fff!important}#paper h1{font-size:20pt}#paper section{columns:2;column-gap:8mm;margin-top:6mm}#paper h2{column-span:all;font-size:15pt;border-bottom:1.5pt solid #0B3547;margin-bottom:2mm}#paper h3{font-size:11pt;color:#0C7484;margin:2mm 0 1mm;break-after:avoid}
 .pi{break-inside:avoid;position:relative;padding-inline-start:7mm;margin-bottom:2mm}.pi i{position:absolute;inset-inline-start:0;top:.5mm;width:4.5mm;height:4.5mm;border:1.2pt solid #0B3547;border-radius:1mm;font-style:normal;font-weight:800;line-height:4mm;text-align:center}.pi small{color:#3F6473}.pi q{display:block;quotes:none;background:#FFF7DC;border:.6pt solid #D9B84A;border-radius:1.5mm;padding:1mm 2mm;margin-top:1mm;font-weight:700}.pg{font-weight:800}.ps{column-span:all;color:#A32413}}
+/* the bar at the bottom: the very same on both pages (skipper-checklist reads this file too) */
+.nv{position:fixed;inset:auto 0 0 0;z-index:5;background:#fff;box-shadow:0 -4px 18px #0b354726;padding-bottom:env(safe-area-inset-bottom,0px)}.nv>div{display:flex;max-width:620px;margin:0 auto;padding:6px 6px 7px}
+.nv button,.nv a{flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;border-radius:16px;background:none;color:#48697A;text-align:center;text-decoration:none;font-weight:700}
+.nv svg{display:block;width:27px;height:27px}.nv small{font-size:15px;line-height:1.05;font-weight:700}
+.nv [aria-current]{color:#05364F}.nv [aria-current] small{font-weight:800}.nv [aria-current] svg{color:#0C7484}
+.nv .bk{position:static;width:auto;height:auto;box-shadow:none;color:#0B3547;border-inline-end:1.5px solid #D7E4E6;border-radius:0}.sk .nv .bk[hidden]{display:flex!important;visibility:hidden}
+.nv.gs>div{max-width:320px}
+@media(max-width:350px){.nv small{font-size:13.5px}}
+@media print{.nv{display:none!important}}
+/* ==== the light look, the same as the shared part (boat-shared/src/light.css). Night stays dark ==== */
+:root:not(.night){--sk-shadow:0 2px 10px #0b35471a;--sk-shadow-s:0 2px 8px #0b354717}:root{--sk-gap:14px;--sk-side:14px}
+html:not(.night){background:#EAF2F3}html:not(.night) .sk-page{background:#EAF2F3}
+.sk-hero{min-height:200px;border-radius:0 0 28px 28px}.sk-hero h1{font-size:33px}
+.sk-wrap.c,#home{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.ph0{display:flex;background:var(--sk-paper);border-radius:22px;padding:5px;box-shadow:var(--sk-shadow-s)}.ph0 button{flex:1 1 0;min-height:50px;padding:4px 2px;border-radius:17px;background:none;font-weight:700;font-size:16px;line-height:1.12;text-align:center;color:var(--sk-soft)}.ph0 [aria-pressed=true]{background:#05364F;color:#fff}.night .ph0 [aria-pressed=true]{background:#EAF2F5;color:#0B3547}
+.c1{background:var(--sk-paper);border-radius:26px;padding:20px 18px 18px;box-shadow:0 8px 24px #0b35471f}.c1 .k{color:var(--sk-sea);font-weight:700;font-size:16px}.c1 h2{font-size:29px;line-height:1.12;font-weight:800;margin:2px 0 4px}.c1 p{color:var(--sk-soft);font-size:17.5px}.c1 .bar{margin-top:14px}.go0{margin-top:16px;min-height:60px;font-size:21px;border-radius:20px}
+.rows0{background:var(--sk-paper);border-radius:var(--sk-r-card);box-shadow:var(--sk-shadow-s);overflow:hidden}.rows0>*+*{border-top:1.5px solid var(--sk-mist)}
+.door{align-items:center;gap:13px;min-height:76px;padding:11px 16px;border-radius:0;box-shadow:none;background:none}.door .pc{width:58px;height:50px;border-radius:13px}.door>span{padding:0}.door b{font-size:19.5px;line-height:1.22;font-weight:700}.door small{font-size:16px;line-height:1.3;margin-top:0}.door .ar{flex:none;width:15px;color:var(--sk-sea)}.door .nu{flex:none;font-style:normal;font-weight:800;font-size:18px}
+.sq{flex:none;display:grid;place-items:center;width:50px;height:50px;margin-inline:4px;border-radius:16px;background:#0C7484;color:#fff}.sq svg{width:29px;height:29px;overflow:visible}.sq.rd{background:#C8301F}.sq.lt{background:var(--sk-mist);color:var(--sk-sea)}
+.sk-btn:not(.line,.green,.red,.dark):not(:disabled){background:var(--sk-sun);color:#0B3547}.sk-btn{border-radius:20px}.help0.line{color:var(--sk-bad-ink);background:var(--sk-paper)}
+:root:not(.night) .head{background:#EAF2F3;color:var(--sk-ink)}:root:not(.night) .head .bar{background:var(--sk-track)}:root:not(.night) .head .bar i{background:var(--sk-green)}.head>div{min-height:66px;padding:0 20px}.head h1{font-size:28px;line-height:1.08}body:not(.nt) .hm{display:none}
+:root:not(.night) :is(.did,.sk-part){color:var(--sk-soft)}.sk-part{background:none;padding:0 6px}
+.vmode,:root:not(.night) .vmode{background:var(--sk-track)}:root:not(.night) .segs button::after{background:#C3D5D9}:root:not(.night) .segs .ok::after{background:var(--sk-green)}:root:not(.night) .segs .on::after{background:var(--sk-sun)}
+:root:not(.night) .stbar{background:linear-gradient(#EAF2F300,#EAF2F3 30%)}:root:not(.night) .prev{background:#fff;color:var(--sk-ink);box-shadow:var(--sk-shadow-s)}.stbar button{border-radius:28px}
+.stage .sk-card{box-shadow:var(--sk-shadow-s)}.stage>.pc{height:170px}
+.undo{border-radius:20px;bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+/* in a manoeuvre there is nothing to touch by mistake: the bar gives its place to the back button alone */
+.nv.solo{inset:auto auto 0 auto;inset-inline-start:0;background:none;box-shadow:none}.nv.solo>div{padding:0 12px 12px}.nv.solo [data-tab]{display:none}.nv.solo .bk{width:66px;min-height:66px;border:2.5px solid #fff;border-radius:24px;background:#05364F;color:#fff;box-shadow:0 5px 16px #02303f50}
+.night .nv:not(.solo){background:#0E2635;box-shadow:0 -4px 18px #0008}.night .nv :is(button,a){color:#B4C6CF}.night .nv [aria-current],.night .nv [aria-current] svg{color:#fff}.night .nv:not(.solo) .bk{color:#EAF2F5;border-color:#23404D}
+@media(max-width:350px){.ph0 button{font-size:14.5px}}
+
 </style>
 </head>
 <body class="sk sk-page">
@@ -297,7 +328,6 @@ ul{margin:0;padding:0}
  <header class="sk-hero" id="top"></header>
  <section class="sk-card hint" id="hint" hidden><h2 class="sk-h">קודם מוסיפים למסך הבית, ואז ממלאים</h2><ol id="how"></ol><button class="sk-btn" id="install" type="button" hidden>להתקין עכשיו</button><button class="sk-link" id="nohint" type="button">להמשיך בדפדפן</button></section>
  <div id="doors"></div>
- <button class="sk-go calc" type="button" data-go="chain"><svg viewBox="-42 -54 88 94" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0-34V26M-13-20H13M-28 6Q-24 28 0 30Q24 28 28 6M-28 6L-33 15M-28 6L-19 12M28 6L33 15M28 6L19 12" stroke="#02303f" stroke-width="9" opacity=".2" transform="translate(3 4)"/><path d="M0-34V26M-13-20H13M-28 6Q-24 28 0 30Q24 28 28 6M-28 6L-33 15M-28 6L-19 12M28 6L33 15M28 6L19 12" stroke="#10293B" stroke-width="9.500"/><path d="M0-34V26M-13-20H13M-28 6Q-24 28 0 30Q24 28 28 6M-28 6L-33 15M-28 6L-19 12M28 6L33 15M28 6L19 12" stroke="#9FB0B8" stroke-width="5.500"/><path d="M-1.500-32V24" stroke="#fff" stroke-width="1.600" opacity=".7"/><circle cy="-40" r="7" stroke="#10293B" stroke-width="7"/><circle cy="-40" r="7" stroke="#9FB0B8" stroke-width="3.400"/></g></svg><span class="x">מחשבון שרשרת<small>כמה מטרים לשחרר, לפי העומק</small></span></button>
 </div>
 <div id="list" hidden>
  <div id="lhead"></div>
@@ -335,7 +365,7 @@ ul{margin:0;padding:0}
 <div id="more" hidden></div>
 <div id="sheet" class="sheet" hidden></div>
 <div id="paper"></div>
-<button class="bk" id="bk" type="button" data-nav hidden><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M11 5l10 10L11 25" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg><small>חזרה</small></button>
+<nav class="nv" id="nv" aria-label="לאן"><div><button class="bk" id="bk" type="button" data-nav hidden><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M11 5l10 10L11 25" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg><small>חזרה</small></button><button type="button" data-tab="now" data-go=""><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a11 11 0 1 0 .1 0M15 9v6.500l4 2.500"/></svg><small>עכשיו</small></button><a data-tab="boat" href="./shared/" hidden><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h22l-4 7H8zM14 4v11M14 4l8 11H14"/></svg><small>הסירה</small></a><a data-tab="gear" href="./shared/" hidden><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h20v14H5zM10 11c0-8 10-8 10 0M5 17h20"/></svg><small>הציוד</small></a><a data-tab="us" href="./shared/" hidden><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14a4.500 4.500 0 1 0-.1 0M3 25c0-9 16-9 16 0M20 13.500a3.800 3.800 0 1 0-.1-7.500M22.500 17.500c3 .8 4.500 3.500 4.500 7.500"/></svg><small>האורחים</small></a></div></nav>
 <div class="undo" id="undo" role="status" hidden><div><span></span><button class="sk-btn sun small" type="button">להחזיר</button></div></div>
 <script>/* ================= samsung's own browser =================
    when the phone is dark, samsung's browser recolours every page by itself: white becomes black, dark becomes light. no declaration stops it (samsung says so), and the page isn't told.
@@ -731,7 +761,7 @@ const NAV=(()=>{
   if(w&&A.isOpen()){if(w.key===key)return;stash()}else{wins=[];mark()}
   put({n:++n,w:1});if(!ok)n--;hs[n]=location.hash;cut();wins.push({n,key});ready(tops());btn()};
  // closed by its own button or after saving
- const closed=()=>{if(!wins.length)return;pd=n-wins[0].n+1;wins=[];clearTimeout(pend);pend=setTimeout(()=>{pend=0;if(location.hash!==at||!ok)return;quiet=1;history.go(-pd)},0);btn()};
+ const closed=()=>{if(!wins.length)return;pd=n-wins[0].n+1;wins=[];clearTimeout(pend);pend=setTimeout(()=>{pend=0;if(pd<1||location.hash!==at||!ok)return;quiet=1;history.go(-pd)},0);btn()};
  // going to another screen from inside a window: back opens the window again
  const leave=h=>{if(!wins.length)return;if('#'+h===(location.hash||'#')){A.hide();closed();return}stash();kept[n]=wins;wins=[];A.hide()};
  const go=()=>{const s=st();if(s&&s.n!==undefined&&!rep){if(s.n!==n)pop();return}if(location.hash===at&&!rep)return;clearTimeout(pend);pend=0;hold();wins=[];if(!rep)n++;rep=false;delete mem[n];delete kept[n];cut();put({n},1);at=hs[n]=location.hash;A.go();fill();btn();keep()};
@@ -915,33 +945,51 @@ const localLink=()=>{try{return!!localStorage.getItem('ld-shared-link')}catch(e)
 const HUE={navy:'#234E8C',teal:'#0C8A8A',gold:'#F2B233',orange:'#E8542B',blue:'#2D7FB0',purple:'#8A4FD0',burgundy:'#8C2340',green:'#3C7A57',red:'#D6402B',yellow:'#F2B233'};
 const face=c=>`<svg class="face" viewBox="-11 -13 26 25" aria-hidden="true">${PICS.man[1].replace(/#E8542B/g,HUE[c]||HUE.orange)}</svg>`;
 const link=go=>DEMO?`href="${SAMPLE}" target="_blank" rel="noopener"`:`href="./shared/${go?'#'+go:''}"`;
-const part=(d,a,w)=>num0(d)?`${num0(d)} מתוך ${num0(a)} ${w}`:'';
-const door=(k,p,t,small,to,cls='')=>`<${to[0]==='#'?'button':'a'} class="door ${cls}" ${to[0]==='#'?`type="button" data-go="${to.slice(1)}"`:to} data-door="${k}"><i class="pc">${p}</i><span><b>${t}</b><small>${small}</small></span></${to[0]==='#'?'button':'a'}>`;
-const opening=()=>{const X=shared(),me=box0('ld-shared-me'),u=X.users.find(x=>x.id===me),use=(box0(KEY+'-use')||{})[u?u.id:'_']||{};
- // where they stopped, on either side: the newer of the two
- const st=LS.filter(s=>{const n=count(s);return n&&n<items(s).length}).sort((a,b)=>newest(b.id)-newest(a.id))[0],w=u&&X.last[u.id],R=[];
- if(st)R.push([newest(st.id),door('skip',pic(st.id),esc(st.n),`${count(st)} מתוך ${items(st).length}, ${when(newest(st.id))}`,'#'+st.id,'now')]);
- if(w&&ok1(w.go)&&Date.now()-w.at<14*864e5&&!(num0(w.all)&&num0(w.done)>=num0(w.all)))R.push([+w.at||0,door(w.k==='bag'?'bags':w.k==='buy'?'buy':'check',pic(w.k==='bag'?'bag':w.k==='buy'?'buy':'ready'),esc(w.n),[part(w.done,w.all,''),when(+w.at)].filter(Boolean).map(x=>x.trim()).join(', '),link(w.go),'now')]);
- R.sort((a,b)=>b[0]-a[0]);
- const D=[['skip',door('skip',pic('enter-bay'),'צ׳קליסט לסקיפר חפיף','כל השלבים של השיט, עם מחשבון שרשרת','#list')]];
- if(X.on&&X.sum){for(const b of X.boats)D.push(['check',door('check',pic('ready'),'קבלת הסירה',[esc(b.n),part(b.done,b.all,'נבדקו'),num0(b.prob)?many(num0(b.prob),'ליקוי אחד','ליקויים'):''].filter(Boolean).join(', '),link('b-'+b.id))]);
-  D.push(['bags',door('bags',pic('bag'),'התיקים',num0(X.sum.bags)?many(num0(X.sum.bags),'תיק אחד','תיקים'):'מה יש בכל תיק',link('bags'))],['buy',door('buy',pic('buy'),'לקנות ולהביא',num0(X.sum.buy)?many(num0(X.sum.buy),'דבר אחד','דברים'):'הרשימה ריקה',link('buy'))])}
- else if(X.on)D.push(['check',door('check',pic('ready'),'הרשימות המשותפות','קבלת הסירה, התיקים והקניות',link(''))]);
- else if(there())D.push(['join',door('join',pic('bag'),'להתחבר לרשימות המשותפות','קבלת הסירה, התיקים והקניות. צריך קוד חיבור, פעם אחת בכל טלפון.',link(''))]);
- D.sort((a,b)=>(num0(use[b[0]])-num0(use[a[0]])));
- $('top').innerHTML=`${pic('home')}<div class="tools">${u?`<button class="me" type="button" data-who aria-label="${esc(u.n)}. להחליף שם">${face(u.c)}<span>${esc(u.n)}</span></button>`:''}<button class="mode" type="button" data-mode>${S.night?'יום':'לילה'}</button></div><div><h1>${u?`שלום, ${esc(u.n)}`:'ליידי דאסי'}</h1><p>${u||!X.users.length?'מה עושים עכשיו?':'מי כאן?'}</p></div>`;
- $('doors').innerHTML=(X.users.length&&(!u||asking)?`<section class="sk-card"><h2 class="sk-h">מי כאן?</h2><div class="names">${X.users.map(x=>`<button type="button" data-me="${esc(x.id)}" aria-pressed="${x.id===me}">${face(x.c)}<span>${esc(x.n)}</span></button>`).join('')}</div></section>`:'')
- +(R.length?`<h2 class="sk-part">ממשיכים מאיפה שעצרתם</h2>${R[0][1]}<h2 class="sk-part">או מתחילים משהו אחר</h2>`:'')+D.map(x=>x[1]).join('')
- +(num0(X.sum?.news)?`<a class="sk-go news" ${link('changes')}><span class="x">${many(num0(X.sum.news),'שינוי אחד חדש ברשימות המשותפות','שינויים חדשים ברשימות המשותפות')}</span></a>`:'')};
+// ---- the first screen: where we are in the trip, and the one thing to do next ----
+// The stage is understood from the lists, and a touch on another one wins from then on. Everything else here is a row that opens something.
+const PH=[['pre','לפני הטיסה'],['in','קבלת הסירה'],['sail','בשיט'],['out','מחזירים']],PK=KEY+'-ph',ROAD=['ready','leave-marina','enter-bay','swim-stop','night','leave-bay','enter-marina'];
+const IC0=(d,c='')=>`<i class="sq ${c}"><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></i>`,IB={bang:'M15 5V17M15 24.500V25',bag:'M5 11h20v14H5zM10 11c0-8 10-8 10 0M5 17h20',us:'M11 14a4.500 4.500 0 1 0-.1 0M3 25c0-9 16-9 16 0M20 13.500a3.800 3.800 0 1 0-.1-7.500M22.500 17.500c3 .8 4.500 3.500 4.500 7.500',cart:'M3 6h4l3 13h13l3-9H8M12 25v.1M21 25v.1',list:'M5 8h2M12 8h13M5 15h2M12 15h13M5 22h2M12 22h13',boat:'M4 18h22l-4 7H8zM14 4v11M14 4l8 11H14',news:'M6 24l2-7L20 5l5 5L13 22zM17 8l5 5',plug:'M11 19l8-8M9 14l-3 3a5 5 0 0 0 7 7l3-3M21 16l3-3a5 5 0 0 0-7-7l-3 3'},ARR='<svg class="ar" viewBox="0 0 30 30" aria-hidden="true"><path d="M19 5L9 15l10 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const at0=to=>to[0]==='#'?['button',`type="button" data-go="${to.slice(1)}"`]:['a',to];
+const door=(k,p,t,small,to,num)=>{const[e,a]=at0(to);return`<${e} class="door" ${a} data-door="${k}">${p}<span><b>${t}</b>${small?`<small>${small}</small>`:''}</span>${num?`<i class="nu">${num}</i>`:''}${ARR}</${e}>`};
+const thing=(k,kick,t,p,pc,btn,to)=>{const[e,a]=at0(to);return`<section class="c1" data-now="${k}"><span class="k">${kick}</span><h2>${t}</h2>${p?`<p>${p}</p>`:''}${pc===null?'':`<i class="bar"><i style="width:${Math.round(pc*100)}%"></i></i>`}<${e} class="sk-btn go0" ${a} data-door="${k}">${btn}</${e}></section>`};
+const stageDoor=s=>{const n=count(s),a=items(s).length;return door('skip',`<i class="pc">${pic(s.id)}</i>`,esc(s.n),n&&n<a?`${n} מתוך ${a}, ${when(newest(s.id))}`:n?'הכול מסומן':esc(s.s||''),'#'+s.id)};
+// the stage in the middle of which they are; or the one that comes after the last that was finished
+const midStage=()=>LS.filter(s=>{const n=count(s);return n&&n<items(s).length}).sort((a,b)=>newest(b.id)-newest(a.id))[0];
+const nextStage=()=>{const m=midStage();if(m)return m;const R=ROAD.map(i=>LS.find(s=>s.id===i)).filter(Boolean),d=R.filter(s=>count(s)).sort((a,b)=>newest(b.id)-newest(a.id))[0];return d?R[(R.indexOf(d)+1)%R.length]:R[0]||LS[0]};
+const phase=X=>{const m=box0(PK);if(!X.on||!X.sum)return'sail';if(PH.some(p=>p[0]===m))return m;const b=X.boats[0];if(!b)return'sail';return num0(b.done)>=num0(b.all)||b.left===0?'sail':num0(b.done)?'in':'pre'};
+const nowView=X=>{const ph=phase(X),b=X.boats[0]||null,bid=b?b.id:'',s=X.sum||{},buy=num0(s.buy),out=num0(s.out),prob=num0(b?.prob),first=LS.find(x=>x.id==='first'),mid=midStage(),D=[];let c='';
+ const faults=()=>prob&&D.push(door('check',IC0(IB.bang,'rd'),many(prob,'ליקוי אחד','ליקויים'),'להראות לחברה לפני שיוצאים',link('p-'+bid))),gear=(t='מה יש בתיקים',p=num0(s.bags)?many(num0(s.bags),'תיק אחד','תיקים'):'')=>D.push(door('bags',`<i class="pc">${pic('bag')}</i>`,t,p,link('bags')));
+ if(ph!=='sail'&&mid)D.push(stageDoor(mid));
+ if(ph==='pre'){c=buy?thing('buy','עכשיו','לקנות ולהביא',many(buy,'נשאר דבר אחד','דברים ברשימה'),null,'לרשימה',link('buy')):thing('us','עכשיו','האורחים','מחליטים מה כל אחד רואה, ושולחים להם קישור.',null,'לאורחים',link('people'));
+  if(buy)D.push(door('us',IC0(IB.us),'האורחים','התפקידים, ומה כל אחד מביא',link('people')));gear();if(first)D.push(stageDoor(first))}
+ if(ph==='in'){const n=b?.next&&ok1(b.next.id)?b.next:null,P=num0(b?.places),L=num0(b?.left),end=b&&(num0(b.done)>=num0(b.all)||b.left===0);
+  c=!b?'':end?thing('check','סיימנו','כל הסירה נבדקה',prob?'אפשר להראות את הליקויים לחברה.':'לא נשארו בדיקות.',1,prob?'לראות את הליקויים':'לסירה',link((prob?'p-':'b-')+bid)):n&&P?thing('check',L===P?'מתחילים כאן':'המקום הבא',esc(n.n),`עברנו ${P-L} מתוך ${P} מקומות.`,(P-L)/P,L===P?'מתחילים לבדוק':'ממשיכים לבדוק',link('l-'+n.id)):thing('check','עכשיו','קבלת הסירה',`${num0(b.done)} מתוך ${num0(b.all)} נבדקו`,num0(b.done)/(num0(b.all)||1),'ממשיכים לבדוק',link('b-'+bid));
+  gear('לפתוח תיקים',out?`${many(out,'דבר אחד','דברים')} כבר על הסירה`:'מסמנים מה הוצאתם ואיפה שמתם');faults();if(first&&first!==mid)D.push(stageDoor(first))}
+ if(ph==='sail'){const n=nextStage(),k=count(n),a=items(n).length,R=ROAD.map(i=>LS.find(x=>x.id===i)).filter(x=>x&&x!==n),j=ROAD.indexOf(n.id);R.sort((x,y)=>(ROAD.indexOf(x.id)-j+20)%ROAD.length-(ROAD.indexOf(y.id)-j+20)%ROAD.length);
+  c=thing('skip',k?'ממשיכים':'השלב הבא',esc(n.n),k?`${k} מתוך ${a}, ${when(newest(n.id))}`:`${many(a,'צעד אחד','צעדים')}. ${esc(n.s||'')}`,k?k/a:null,k?'ממשיכים':'מתחילים','#'+n.id);
+  for(const x of R.slice(0,2))D.push(stageDoor(x));D.push(door('chain','<i class="sq"><svg viewBox="-42 -54 88 94" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0-34V26M-13-20H13M-28 6Q-24 28 0 30Q24 28 28 6M-28 6L-33 15M-28 6L-19 12M28 6L33 15M28 6L19 12" stroke="#02303f" stroke-width="9" opacity=".2" transform="translate(3 4)"/><path d="M0-34V26M-13-20H13M-28 6Q-24 28 0 30Q24 28 28 6M-28 6L-33 15M-28 6L-19 12M28 6L33 15M28 6L19 12" stroke="#10293B" stroke-width="9.500"/><path d="M0-34V26M-13-20H13M-28 6Q-24 28 0 30Q24 28 28 6M-28 6L-33 15M-28 6L-19 12M28 6L33 15M28 6L19 12" stroke="#9FB0B8" stroke-width="5.500"/><path d="M-1.500-32V24" stroke="#fff" stroke-width="1.600" opacity=".7"/><circle cy="-40" r="7" stroke="#10293B" stroke-width="7"/><circle cy="-40" r="7" stroke="#9FB0B8" stroke-width="3.400"/></g></svg></i>','מחשבון שרשרת','כמה מטרים לשחרר, לפי העומק','#chain'),door('skip',IC0(IB.list,'lt'),'כל השלבים','','#list'))}
+ if(ph==='out'){c=out?thing('bags','עכשיו','להחזיר לתיקים',`${many(out,'דבר אחד','דברים')} על הסירה. ליד כל דבר כתוב לאיזה תיק הוא חוזר.`,null,'מתחילים',link('back')):b?thing('check','עכשיו','הסיבוב של ההחזרה','מכלים, פגמים ותמונות, כמו שהחברה בודקת.',null,'מתחילים',link('r-'+bid)):'';
+  if(out&&b)D.push(door('check',IC0(IB.boat),'הסיבוב של ההחזרה','מה החברה בודקת',link('r-'+bid)));gear();faults()}
+ if(!X.on&&there())D.push(door('join',IC0(IB.plug),'להתחבר לרשימות המשותפות','קבלת הסירה, התיקים והקניות. צריך קישור פרטי, פעם אחת בכל טלפון.',link('')));
+ if(X.on&&!X.sum)D.push(door('check',IC0(IB.boat),'הרשימות המשותפות','קבלת הסירה, התיקים והקניות',link('')));
+ if(ph!=='sail')D.push(door('skip',IC0(IB.list,'lt'),'כל השלבים של השיט','צ׳קליסט לסקיפר','#list'));
+ if(num0(s.news))D.push(door('news',IC0(IB.news,'lt'),many(num0(s.news),'שינוי אחד חדש','שינויים חדשים'),'מה האחרים סימנו',link('changes')));
+ return(X.on&&X.sum?`<div class="ph0" role="group" aria-label="איפה אנחנו בטיול">${PH.map(([k,n])=>`<button type="button" data-ph="${k}" aria-pressed="${k===ph}">${n}</button>`).join('')}</div>`:'')+c+`<div class="rows0">${D.join('')}</div>`+(ph==='sail'?'<button class="sk-btn line help0" type="button" data-help>משהו לא הולך</button>':'')};
+const opening=()=>{const X=shared(),me=box0('ld-shared-me'),u=X.users.find(x=>x.id===me);bar0(X);
+ $('top').innerHTML=`${pic('home')}<div class="tools">${u?`<button class="me" type="button" data-who aria-label="${esc(u.n)}. להחליף שם">${face(u.c)}<span>${esc(u.n)}</span></button>`:''}<button class="mode" type="button" data-mode>${S.night?'יום':'לילה'}</button></div><div><h1>${u?`שלום, ${esc(u.n)}`:'ליידי דאסי'}</h1></div>`;
+ $('doors').innerHTML=(X.users.length&&(!u||asking)?`<section class="sk-card"><h2 class="sk-h">מי כאן?</h2><div class="names">${X.users.map(x=>`<button type="button" data-me="${esc(x.id)}" aria-pressed="${x.id===me}">${face(x.c)}<span>${esc(x.n)}</span></button>`).join('')}</div></section>`:'')+nowView(X)};
+// the bar at the bottom: three of its doors are in the shared part, so they are there once this phone is connected
+const bar0=X=>{const b=X.boats[0]?.id;for(const[t,h]of[['boat',b&&'b-'+b],['gear','bags'],['us','people']]){const e=$('nv').querySelector(`[data-tab=${t}]`);e.hidden=!X.on||!h;if(!e.hidden){if(DEMO){e.href=SAMPLE;e.target='_blank';e.rel='noopener'}else e.href='./shared/#'+h}}};
+const barOn=()=>{const s=!!cur(),h=!location.hash||location.hash==='#';document.body.classList.toggle('nt',s);$('nv').classList.toggle('solo',s);const n=$('nv').querySelector('[data-tab=now]');h?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')};
 let asking=false;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-door],[data-me],[data-who],[data-mode]');if(!b)return;const d=b.dataset;
- if(d.door){const a=box0(KEY+'-use')||{},m=shared().users.find(x=>x.id===box0('ld-shared-me'))?.id||'_';(a[m]??={})[d.door]=num0(a[m][d.door])+1;put0(KEY+'-use',a)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-me],[data-who],[data-mode],[data-ph]');if(!b)return;const d=b.dataset;
+ if(d.ph){put0(PK,d.ph);opening()}
  else if(d.me){put0('ld-shared-me',d.me);asking=false;opening();scrollTo(0,0)}
  else if(d.who!==undefined){asking=!asking;opening()}
  else{S.night=!S.night;mode();save();render()}},true);
 // the shared part's back button comes back here, to the very same place
-document.addEventListener('click',e=>{if(!DEMO&&e.target.closest?.('a.door'))try{sessionStorage.setItem('ld-nav-from','1')}catch(x){}});
-addEventListener('pageshow',()=>{if(LS.length&&!location.hash)opening()});
+document.addEventListener('click',e=>{if(!DEMO&&e.target.closest?.('a.door,a.go0,a[data-tab]'))try{sessionStorage.setItem('ld-nav-from','1')}catch(x){}});
+addEventListener('pageshow',()=>{if(LS.length){if(!location.hash)opening();else bar0(shared())}});
 
 // ---- "צעד אחד בכל פעם": the same lines and the same ticks, one at a time, big enough for one hand on a moving boat ----
 let vm=box0(KEY+'-view')==='step'?'step':'all',stepAt={s:'',i:''},didAt=0;
@@ -1019,7 +1067,7 @@ const crewClick=e=>{const b=e.target.closest('[data-role],[data-dd],[data-tm],[d
 
 const cur=()=>LS.find(s=>'#'+s.id===location.hash);
 
-const listPage=()=>{const a=notesAll().length,z=offAll();$('lhead').innerHTML=headBar('צ׳קליסט לסקיפר חפיף','',ed?DONE:`<button class="mode" type="button" data-mode>${S.night?'יום':'לילה'}</button>`);$('lb').innerHTML=ed?editList():'';$('lb').hidden=!ed;$('tiles').hidden=$('after').hidden=ed;if(ed)return;
+const listPage=()=>{const a=notesAll().length,z=offAll();$('lhead').innerHTML=headBar('כל השלבים','',ed?DONE:`<button class="mode" type="button" data-mode>${S.night?'יום':'לילה'}</button>`);$('lb').innerHTML=ed?editList():'';$('lb').hidden=!ed;$('tiles').hidden=$('after').hidden=ed;if(ed)return;
  $('nbtn').innerHTML=a||z?`<button class="sk-go calc" type="button" data-go="notes">${PEN}<span class="x">ההערות<small>${[a&&many(a,'הערה אחת','הערות'),z&&offN(z)].filter(Boolean).join(', ')}</small></span></button>`:'';const at=LS.filter(s=>{const n=count(s);return n&&n<items(s).length}).sort((a,b)=>newest(b.id)-newest(a.id))[0];$('tiles').innerHTML=LS.map(s=>{const n=count(s),a=items(s).length;
  return`<li><button class="tile${a&&n===a?' full':s===at?' now':''}" type="button" data-go="${s.id}"><i class="pc">${pic(s.id)}${notesIn(s).length?`<em class="nn">${many(notesIn(s).length,'הערה אחת','הערות')}</em>`:''}</i><span>${esc(s.n)}</span><small>${a&&n===a?'הכול מסומן':n?`${n} מתוך ${a}`:many(a,'סעיף אחד','סעיפים')}</small><i class="bar"><i style="width:${a?n/a*100:0}%"></i></i></button></li>`}).join('')};
 const extra=f=>{const v=(S.f[f]||'').trim()||GIVEN[f];return f&&v?` <strong>אצלנו: ${esc(v).replace(/(\d) (?=מ׳)/,'$1\u00a0')}</strong>`:''};
@@ -1084,7 +1132,7 @@ const calc=()=>{const b=theBoat(),o=S.b.list[b.id]||{},inp=(k,n,p,v,c='')=>`<lab
  <section class="sk-card"><h2 class="sk-h">איך זה מחושב</h2><ul class="list"><li>העומק נמדד מהקרקעית ועד החרטום, בשעת הגאות.</li><li>בוחרים לפי סוג העגינה: פי 3 לעצירה קצרה בים רגוע, פי 5 ללילה ופי 7 ברוח חזקה או בגלים.</li><li>החישוב הוא התחלה. אם העוגן לא תפס, משחררים עוד, או עוברים למקום אחר.</li></ul></section></main>`;fresh()};
 const touch=(k,v)=>{(S.b.list[S.b.sel]??={})[k]=v;S.bt=Date.now();save()};
 const render=(top,soft)=>{expire();named();const s=cur(),k=inCalc();const h=location.hash.slice(1),L=h==='list',N=h==='notes',typing=document.activeElement?.id==='nx'&&!$('stage').hidden||!$('sheet').hidden;if(!s&&!L)ed=false;if(typing&&!top)return;if(top)shut();if(!s)noting=justTicked='';
- $('home').hidden=!!s||k||L||N;$('list').hidden=!L;$('more').hidden=!N;$('stage').hidden=!s;if(k){if(!soft||$('calc').hidden)calc()}else if(s)view(s);else if(L)listPage();else if(N)notesPage();else opening();$('calc').hidden=!k;if(top)scrollTo(0,0)};
+ $('home').hidden=!!s||k||L||N;$('list').hidden=!L;$('more').hidden=!N;$('stage').hidden=!s;if(k){if(!soft||$('calc').hidden)calc()}else if(s)view(s);else if(L)listPage();else if(N)notesPage();else opening();$('calc').hidden=!k;barOn();if(top)scrollTo(0,0)};
 const hideUndo=()=>{$('undo').hidden=true;$('undo').querySelector('button').hidden=false;last=null;clearTimeout(timer)};
 
 document.addEventListener('click',e=>{
