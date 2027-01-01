@@ -317,6 +317,10 @@ a.big{text-decoration:none}.wa{gap:10px;background:var(--sk-sun);color:var(--ink
 .nv.gs>div{max-width:320px}
 @media(max-width:350px){.nv small{font-size:13.5px}}
 @media print{.nv{display:none!important}}
+#upb{display:block;position:sticky;top:0;z-index:7;width:100%;border:0;border-radius:0 0 18px 18px;background:#FFCF3F;color:#0B3547;font-size:17px;font-weight:600;line-height:1.25;text-align:center;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 11px;box-shadow:0 3px 12px #0b354733}#upb[hidden]{display:none}#upb b{text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.upl{display:inline-block;border:0;background:none;padding:5px 0;min-height:36px;font-size:15.5px;line-height:1.3;font-weight:500;color:inherit;text-align:start}.upl b{font-weight:800}.upl b::after{content:'.'}.upl u{text-underline-offset:3px}
+.upw{font-size:17px;line-height:1.4;margin:0}.upw:empty{display:none}.upn{margin:0;padding-inline-start:20px;font-size:17.5px;line-height:1.4;display:grid;gap:7px;font-weight:500}
+@media print{#upb,.upl{display:none!important}}
 /* ==== the light look: pages are light, cards are white, and the one yellow thing on a screen is what to do next ==== */
 :root{--sk-shadow:0 2px 10px #0b35471a;--sk-shadow-s:0 2px 8px #0b354717;--sk-gap:14px;--sk-side:14px;--line:#E3ECEE}
 html,.sk-page{background:#EAF2F3}
@@ -366,6 +370,7 @@ main.wrap,#home{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}.nt
 .bk.in{position:sticky;background:#05364F;color:#fff}.names button{box-shadow:var(--sk-shadow-s)}.take{box-shadow:var(--sk-shadow-s)}.take button{background:#EAF2F3}.take [aria-pressed=true]{background:var(--c)}
 /* links: what was sent, and to whom */
 .to1{padding:15px 16px 14px;display:grid;gap:9px;box-shadow:var(--sk-shadow-s)}.hd4{display:flex;align-items:center;gap:12px}.hd4 .sq{flex:none;width:46px;height:46px;border-radius:15px}.to1 .hd4 h2{flex:1;font-size:20px;margin:0}.to1 p{font-size:16px;line-height:1.35}.pill.sd{background:var(--sk-sea);color:#fff;box-shadow:none;min-height:46px;padding:6px 20px}.nm1{padding:0}.nm1 small svg{display:inline-block;width:14px;height:14px;margin-inline-end:4px;vertical-align:-2px}.nm1 .in1{background:#E2F2E8}.nm1 .in1 small{color:#135F38}.nm1 .q1{background:var(--sk-tip)}.nm1 .q1 small{color:var(--sk-tip-ink)}.sh .chb{padding:0}#sw{display:grid;gap:10px}
+#home>.top .upl{color:inherit;font-size:15px;text-shadow:inherit}.foot .upl{color:var(--soft);justify-self:center}.nt #upb{display:none}
 
 </style>
 </head>
@@ -794,6 +799,21 @@ const NAV=(()=>{
    document.addEventListener('click',e=>{if(e.target.closest?.('[data-nav]')){e.preventDefault();e.stopPropagation();back()}else if(!wins.length)mark()},true)},
   // after the first drawing: a page that was loaded again stands where it stood
   first(){const m=n>0||mem[0]?mem[n]:null;if(m){A.set(m.ui);A.show();fill();scrollTo(0,m.y||0)}btn()}}})();
+// ==== which version this is, what is new in it, and whether the site has a newer one. The same on all three pages (news.json) ====
+// An icon on an iPhone stays as it was when it is opened again, so a page that was left open asks the site, and offers the newer one in one touch.
+// Nothing that was filled in is touched: only the kept copy of the page itself is replaced.
+const APPV=(()=>{const N={"v":202701012040,"when":"1.1.2027 ב־20:40","list":["בראש המסך כתוב מתי עודכן. כשיש גרסה חדשה מופיע פס צהוב, ובנגיעה אחת היא נכנסת.","מסך אחד עם מה שחשוב לכם: התפקיד, מה להביא ואיפה כל דבר.","מי שקיבל קישור על שמו נכנס בנגיעה אחת.","החיפוש אומר איפה כל דבר נמצא עכשיו."]};let url='',mine='',name=()=>'',next=null,stuck=false,busy=false;
+ const E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),box=()=>{let b=document.getElementById('upb');if(!b){b=document.createElement('button');b.id='upb';b.type='button';b.hidden=true;b.onclick=go;document.body.prepend(b)}return b};
+ const draw=()=>{const b=box();b.hidden=!next;if(next)b.innerHTML=busy?'רגע, מביאים את הגרסה החדשה…':stuck?'הגרסה החדשה עוד בדרך. לנסות שוב':`יש גרסה חדשה, מ־${E(next.when)}. <b>לעדכן</b>`};
+ // '' = nothing newer, 'new' = there is, 'off' = no answer
+ const look=async()=>{if(!url||typeof fetch!=='function')return'off';try{const r=await fetch(url+'?'+Date.now(),{cache:'no-store'});if(!r.ok)return'off';const j=await r.json();if(!(j.v>N.v)){next=null;draw();return''}next=j;try{stuck=sessionStorage.getItem('ld-up')===String(j.v)}catch(e){}draw();return'new'}catch(e){return'off'}};
+ const go=async()=>{if(busy)return;busy=true;draw();try{sessionStorage.setItem('ld-up',String(next?.v||''))}catch(e){}
+  try{const r=await fetch('./index.html',{cache:'reload'});if(r.ok)for(const k of await caches.keys())if(k.startsWith(mine))await(await caches.open(k)).put('./index.html',r.clone());(await navigator.serviceWorker?.getRegistration?.())?.update?.().catch(()=>{})}catch(e){}
+  busy=false;location.reload()};
+ return{N,look,go,name:()=>name(),line:()=>`<button class="upl" type="button" data-news><b>${E(name())}</b> עודכן ${E(N.when)}. <u>מה חדש?</u></button>`,
+  body:(where,more='')=>`<p class="upw"><b>עודכן ${E(N.when)}</b><br>${where}</p><ul class="upn">${N.list.map(x=>`<li>${E(x)}</li>`).join('')}</ul><p class="upw" id="ups" role="status"></p>${more}`,
+  async ask(){const s=document.getElementById('ups');if(s)s.textContent='בודקים…';const r=await look(),t=document.getElementById('ups');if(r==='new'){go();return}if(t)t.textContent=r===''?'זו הגרסה האחרונה.':'אין קליטה כרגע, אז אי אפשר לבדוק.'},
+  start(o){url=o.url;mine=o.mine;name=o.name;const l=()=>{if(!document.hidden)look()};setTimeout(l,1200);document.addEventListener('visibilitychange',l);addEventListener('pageshow',e=>{if(e.persisted)l()});setInterval(l,3e5)}}})();
 // The shared checklist. Everything a person does is written to the phone first (queue Q) and then sent,
 // so it works without reception. Each saved value carries the time it was made: an old change that
 // arrives late never covers a newer one, but both stay in the list of changes.
@@ -1279,7 +1299,9 @@ const lines=(t,by=/\n/)=>t.split(by).map(x=>x.replace(/^[\s\-*•]+/,'').trim())
 const buyText=()=>{const s=shop().filter(i=>!buyF||i.wb===buyF),T={bring:'להביא',out:'נגמר'};return(buyF?`${user(buyF).n}, מה להביא:\n\n`:'')+DEPN.map(n=>[n,s.filter(i=>deptOf(i)===n)]).filter(x=>x[1].length).map(([t,a])=>`${t}:\n`+a.map(i=>`- ${i.n}${i.wq?`, ${i.wq}`:''}${i.w!=='buy'?` (${T[i.w]||'חסר או שבור'})`:''}${!buyF&&i.wb&&V.users[i.wb]?`, ${V.users[i.wb].n}`:''}`).join('\n')).join('\n\n')};
 const who=()=>{const u=live(V.users);page(`<main class="wrap"><h1 class="lead">מי כאן?</h1><p class="say">${u.length?'השם יופיע ליד כל מה שתסמנו. אפשר להחליף בכל רגע.':net==='none'?'אי אפשר להגיע לנתונים מכאן. פותחים את הדף כשמחוברים לחשבון.':net==='denied'?'אין גישה לנתונים. צריך קישור חדש.':'טוען את הרשימות. בפעם הראשונה צריך קליטה.'}</p><div class="names">${u.map(x=>`<button type="button" data-me="${x.id}">${face(x)}<span>${esc(x.n)}</span></button>`).join('')}</div></main>`)};
 const share=()=>new URL('../../boat/#c='+STORE.code(),location.href.split('#')[0]).href;
-const link=bad=>{if(GST){page(`<main class="wrap"><div class="peek" aria-hidden="true">${['orange','blue','purple','burgundy','sky'].map(c=>bagArt(c)).join('')}</div><h1 class="lead">התיקים שלנו ביוון</h1><p class="say">נכנסים דרך הקישור שנשלח בקבוצה. אפשר גם להעתיק אותו משם ולהדביק כאן.</p><form class="box" id="lf"><textarea id="lc" rows="3" dir="ltr" aria-label="הקישור מהקבוצה"></textarea><p class="err" role="alert">${bad?'זה לא הקישור מהקבוצה. מעתיקים את כל ההודעה ומדביקים שוב.':''}</p><button class="big">להמשיך</button></form></main>`);
+// one of the three on their own phone: they see the guests' screens from their own page, with no name to give
+const mineToo=()=>{try{return!!localStorage.getItem('ld-shared-link')}catch(e){return false}},seeBtn=()=>mineToo()?`<div class="foot"><p class="say">הטלפון הזה מחובר כסקיפר. כדי לראות מה האורחים רואים לא צריך שם ולא קישור:</p><a class="big o" href="../skipper/shared/#g-${mem('g')==='fa'?'fa':'fr'}">לראות את המסך שלהם</a></div>`:'';
+const link=bad=>{if(GST){page(`<main class="wrap"><div class="peek" aria-hidden="true">${['orange','blue','purple','burgundy','sky'].map(c=>bagArt(c)).join('')}</div><h1 class="lead">התיקים שלנו ביוון</h1><p class="say">נכנסים דרך הקישור שנשלח בקבוצה. אפשר גם להעתיק אותו משם ולהדביק כאן.</p><form class="box" id="lf"><textarea id="lc" rows="3" dir="ltr" aria-label="הקישור מהקבוצה"></textarea><p class="err" role="alert">${bad?'זה לא הקישור מהקבוצה. מעתיקים את כל ההודעה ומדביקים שוב.':''}</p><button class="big">להמשיך</button></form>${seeBtn()}</main>`);
   $('lf').onsubmit=e=>{e.preventDefault();if(!STORE.link($('lc').value)){link(true);return}begin()};return}
  page(`<main class="wrap"><h1 class="lead">חיבור חד־פעמי</h1><p class="say">מדביקים כאן את הקישור הפרטי שקיבלתם. עושים את זה פעם אחת בכל טלפון.</p><form class="box" id="lf"><textarea id="lc" rows="4" dir="ltr" aria-label="הקישור הפרטי"></textarea><p class="err" role="alert">${bad?'זה לא קישור שלם. מעתיקים את כל ההודעה ומדביקים שוב.':''}</p><button class="big">להתחבר</button></form><div class="foot"><a class="link" href="../">חזרה למסך הראשון</a></div></main>`);
  $('lf').onsubmit=e=>{e.preventDefault();if(!STORE.link($('lc').value)){link(true);return}begin();if(location.hash==='#family')setUp()}};
@@ -1295,8 +1317,8 @@ let J={};const joinPage=()=>{const mine=V.people[me],peek=`<div class="peek" ari
  const form=(label,v,btn)=>`<form class="box" id="jf" data-k="${k}"><label class="jl">${label}<input id="jn" maxlength="24" autocomplete="${k==='name'?'given-name':'off'}" enterkeyhint="go" value="${esc(v)}"></label><p class="err" id="jm" role="alert">${esc(J.m||'')}</p><button class="big" id="jb">${btn}</button></form>`;
  page(`<main class="wrap">${demoBar()}${peek}`+(k==='dead'?`<h1 class="lead">הקישור הוחלף</h1><p class="say">הקישור הזה כבר לא פותח את התיקים. בקבוצה מחכה קישור חדש, ואפשר לבקש אותו שוב מאחד הסקיפרים.</p>`
   :k==='same'?`<h1 class="lead">השם ${esc(J.n)} כבר כאן</h1><p class="say">אולי נכנסתם פעם מטלפון אחר?</p><div class="foot"><button class="big" type="button" id="js">כן, זה אני</button></div>${form('אם לא, מוסיפים משהו לשם, למשל שם משפחה',J.n+' ','להיכנס בשם הזה')}`
-  :k==='boss'?`<h1 class="lead">כמעט</h1><p class="say">השם ${esc(J.n)} שמור לאחד הסקיפרים.</p>${form('מוסיפים משהו לשם, למשל שם משפחה',J.n+' ','להיכנס בשם הזה')}`
-  :`<h1 class="lead">${mem('g')==='fr'?'ההפלגה שלנו':'התיקים שלנו ביוון'}</h1><p class="say">${mem('g')==='fr'?'כאן רואים מה התפקיד שלכם, מה להביא ואיפה כל דבר על הסירה.':'כאן רואים מה יש בכל תיק, מה חסר ומה צריך לקנות לשיט.'}</p>${form(mem('pn')?'זה השם שלכם?':'איך קוראים לכם?',mem('pn')||'','להיכנס')}<p class="say">${mem('pn')?'אפשר לתקן לפני שנכנסים.':'כותבים פעם אחת.'} השם יופיע ליד כל מה שתסמנו.</p>${J.boss?'<div class="foot"><a class="big o" href="../skipper/shared/#bags">לסקיפרים: לפתוח את הרשימות שלי</a></div>':''}`)+'</main>');
+  :k==='boss'?`<h1 class="lead">כמעט</h1><p class="say">השם ${esc(J.n)} שמור לאחד הסקיפרים.</p>${form('מוסיפים משהו לשם, למשל שם משפחה',J.n+' ','להיכנס בשם הזה')}${seeBtn()}`
+  :`<h1 class="lead">${mem('g')==='fr'?'ההפלגה שלנו':'התיקים שלנו ביוון'}</h1><p class="say">${mem('g')==='fr'?'כאן רואים מה התפקיד שלכם, מה להביא ואיפה כל דבר על הסירה.':'כאן רואים מה יש בכל תיק, מה חסר ומה צריך לקנות לשיט.'}</p>${form(mem('pn')?'זה השם שלכם?':'איך קוראים לכם?',mem('pn')||'','להיכנס')}<p class="say">${mem('pn')?'אפשר לתקן לפני שנכנסים.':'כותבים פעם אחת.'} השם יופיע ליד כל מה שתסמנו.</p>${seeBtn()}`)+'</main>');
  const f=$('jf');if(!f)return;if($('js'))$('js').onclick=async()=>{if(J.busy)return;J.busy=1;const p=J.clash.p||J.clash.id;if(await STORE.me({p})){V.people[me].p=p;J={phone:1};enter()}else{J.busy=0;J.m='לא נשמר. צריך קליטה, ואז אפשר לנסות שוב.';joinPage()}};
  f.onsubmit=async e=>{e.preventDefault();if(J.busy)return;const n=clean($('jn').value);J.m='';
   if(!n)J.m='צריך לכתוב שם.';else if(k!=='name'&&low(n)===low(J.n))J.m='השם הזה כבר תפוס. מוסיפים משהו, למשל שם משפחה.';if(J.m){joinPage();$('jn').focus();return}
@@ -1685,6 +1707,8 @@ document.addEventListener('change',async e=>{const i=e.target.dataset?.rp,f=i&&e
 
 // ==== the daily screens: one thing to do on each, one yellow button, and the rest one touch away ====
 // The bar at the bottom is the same on the skipper checklist (../): back, and four doors. The family and the friends have back and their own screen.
+const appName=()=>!GST?'האפליקציה לסקיפר':me&&here()?gOf(meP())==='fr'?'האפליקציה לחברים':'האפליקציה למשפחה':mem('g')==='fr'?'האפליקציה לחברים':mem('g')==='fa'?'האפליקציה למשפחה':'האפליקציה לאורחים';
+const newsSheet=()=>open(`<div class="sh"><h2>${appName()}</h2>${APPV.body(me&&here()?`מחוברים בשם ${esc(user(me).n)}.`:'עוד לא מחוברים.')}<button class="big" type="button" data-upask>לבדוק אם יש חדשה יותר</button>${GST?'<p class="hint">סקיפרים? זה המסך של האורחים. <a href="../skipper/">לאפליקציה לסקיפר</a></p>':''}<button class="big o" type="button" data-shut>לסגור</button></div>`);
 const DOTS=I('M15 6v.1M15 15v.1M15 24v.1',4.6),FIND=I('M13 5a8 8 0 1 0 .1 0M19 19l7 7',3),KITI=`<svg viewBox="-32 -30 64 60" aria-hidden="true">${SMALL.mask}</svg>`,PLAY=I('M11 7l12 8-12 8z',3),PEOPLE=I('M11 14a4.500 4.500 0 1 0-.1 0M3 25c0-9 16-9 16 0M20 13.500a3.800 3.800 0 1 0-.1-7.500M22.500 17.500c3 .8 4.500 3.500 4.500 7.500',2.6);
 const go1=(at,pic,n,s='',num='')=>`<button class="r1" type="button" ${at}>${pic?`<span class="im">${pic}</span>`:''}<span class="t"><b>${n}</b>${s?`<small>${s}</small>`:''}</span>${num!==''&&num!==0?`<i class="nu">${num}</i>`:''}${GO}</button>`;
 const sq=(p,c='')=>`<span class="sq ${c}">${p}</span>`,card=h=>h?`<div class="lst">${h}</div>`:'';
@@ -1700,15 +1724,15 @@ const gear=()=>{const R=round1(),sh=shop().length,a=askN(),f=noPl().length;
  return demoBar()+`<ul class="lst bags" id="bags">${bags().map(l=>`<li>${bagRow(l)}</li>`).join('')||'<li class="lo">אין עדיין תיקים.</li>'}</ul>`
  +card(go1('data-go="buy"',sq(CART,'sun'),'לקנות ולהביא','',sh)+go1('data-go="io"',sq(SHIP,'sea1'),'מה הוצאנו ואיפה שמנו',f?`ל${f===1?'דבר אחד':'־'+f+' דברים'} אין עוד מקום`:'',R.out.length)
  +(kits().length?go1('data-go="kits"',sq(KITI,'lt'),'ערכות',esc(kits().map(k=>k.n).slice(0,4).join(', '))):'')+(a?go1('data-go="from"',sq('<b>?</b>'),'מאיזה תיק זה הגיע?','',a):''))
- +'<div class="foot"><button class="link" type="button" data-go="more">עריכה, מדבקות וייצוא</button></div>'};
+ +'<div class="foot"><button class="link" type="button" data-go="more">עריכה, מדבקות וייצוא</button>'+APPV.line()+'</div>'};
 const home=()=>{const u=user(me),H=$('home');$('me').innerHTML=face(u)+`<span>${esc(u.n)}</span>`;$('me').setAttribute('aria-label',`${u.n}. ${GST?'לתקן את השם':'להחליף שם'}`);H.classList.toggle('gh0',GST);
- if(GST){const p=meP(),g=gOf(p),c=gCfg(g);H.querySelector('h1').textContent=`שלום, ${u.n}`;H.querySelector('.top p').textContent=g==='fr'?'ההפלגה שלנו':'התיקים שלנו ביוון';$('q').hidden=!(c.on.where||c.on.bags);$('q').placeholder='איפה זה? למשל: פנס';$('main').innerHTML=demoBar()+guestMain(p,g)+guestFoot()}
+ if(GST){const p=meP(),g=gOf(p),c=gCfg(g);H.querySelector('h1').textContent=`שלום, ${u.n}`;H.querySelector('.top p').innerHTML=(g==='fr'?'ההפלגה שלנו':'התיקים שלנו ביוון')+'<br>'+APPV.line();$('q').hidden=!(c.on.where||c.on.bags);$('q').placeholder='איפה זה? למשל: פנס';$('main').innerHTML=demoBar()+guestMain(p,g)+guestFoot()}
  else{H.querySelector('h1').textContent='הציוד';$('q').hidden=false;$('q').placeholder='איפה זה? למשל: פנס';$('main').innerHTML=gear()}search()};
 // one quiet place for everything that isn't done every day
 const morePage=()=>{const n=unseen().size;page(head('עוד')+`<main class="wrap">${card(go1('data-go="who"',face(user(me)),esc(user(me).n),'להחליף שם')+go1('data-go="changes"',sq(PEN,'lt'),'מה השתנה','מי סימן, מה ומתי',n?`${n} חדשים`:''))}
  <h2 class="gh">התיקים</h2>${card(bags().map(l=>go1(`data-list="${l.id}"`,bagArt(l.c),esc(l.n),'השם, הצבע והסדר')).join('')+go1('data-new="bag"',sq('<b>+</b>','lt'),'להוסיף תיק')+go1('data-go="stick"',sq('<b>1</b>','lt'),'מדבקות לתיקים הפנימיים')+(kits().length?'':go1('data-go="kits"',sq(KITI,'lt'),'ערכות'))+(outs().length+outLists().length?go1('data-go="o-"',sq(DOWN,'lt'),'מה ירד מהרשימה','אפשר להחזיר',outs().length+outLists().length):''))}
  <button class="big o" type="button" data-xls="bag">לייצא את התיקים לאקסל</button><p class="err" data-xm role="status"></p>
- <h2 class="gh">הסירה והטלפונים</h2>${card(boats().map(b=>go1(`data-go="a-${b.id}"`,piece('boat-ready'),esc(b.n),'עריכה, מפעילים, ייצוא ואיפוס')).join('')+go1('data-newboat',sq('<b>+</b>','lt'),'להוסיף סירה')+(STORE.code?go1('data-code',sq(SEND,'lt'),'לחבר טלפון נוסף'):''))}<div class="foot"></div></main>`)};
+ <h2 class="gh">הסירה והטלפונים</h2>${card(boats().map(b=>go1(`data-go="a-${b.id}"`,piece('boat-ready'),esc(b.n),'עריכה, מפעילים, ייצוא ואיפוס')).join('')+go1('data-newboat',sq('<b>+</b>','lt'),'להוסיף סירה')+(STORE.code?go1('data-code',sq(SEND,'lt'),'לחבר טלפון נוסף'):''))}<div class="foot">${APPV.line()}</div></main>`)};
 
 // ---- the boat ----
 // A check that is about a thing which is still in its bag isn't the boat's fault, and nobody can say it is fine: it waits for the bag
@@ -1903,6 +1927,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.pr)personSheet(d.pr);
  else if(d.send)sendSheet(d.send,d.to?user(d.to).n:'');
  else if(d.sent1)sentSheet(d.sent1);
+ else if('news'in d)newsSheet();
+ else if('upask'in d)APPV.ask();
  else if(d.editof){mode1='edit';location.hash='b-'+d.editof}
  else if(d.placeof){mem('view','pic');mode1='place';location.hash='b-'+d.placeof}
  else if(d.hit){cart(d.hit,'buy');$('qi').value='';$('qs').innerHTML=''}
@@ -2021,10 +2047,10 @@ if(LK&&STORE.link(LK[1])){arrive=true;if(!me&&LK[2]){me=LK[2];mem('me',me)}
  if(ICON&&!navigator.standalone){hold=true;$('view').hidden=false;page(`<main class="wrap"><h1 class="lead">החיבור הצליח</h1><p class="say">כדאי לשמור אייקון בטלפון, ומשם לפתוח בכל פעם:</p><ol class="box steps"><li>נוגעים בכפתור השיתוף של הדפדפן.</li><li>בוחרים בהוספה למסך הבית.</li><li>פותחים מהאייקון החדש.</li></ol><button class="big o" type="button" id="cn">להמשיך כאן, בלי אייקון</button></main>`);$('cn').onclick=()=>{hold=false;clear();render();leave()}}
  else clear()}
 if(GST&&STORE.guest){const h=location.hash;const pn=(h.match(/,f[ra],((?:[0-9a-f]{4}){1,24})$/)||[])[1];if(/^#[A-Za-z0-9]{20}/.test(h)&&!me){mem('g',/,fr(,|$)/.test(h)?'fr':'fa');mem('pn',pn?clean(pn.replace(/.{4}/g,x=>String.fromCharCode(parseInt(x,16)))):'')}const ic=h.startsWith('#i='),stay=ic&&ICON&&!navigator.standalone;if(ic)navigator.standalone?STORE.adopt(h.slice(3))&&mem('said',1):STORE.link(h);else if(/^#[A-Za-z0-9]{20}/.test(h))STORE.link(h);
- try{J.boss=!!localStorage.getItem('ld-shared-link')}catch(e){}
  if(stay){hold=true;$('view').hidden=false;page(`<main class="wrap"><h1 class="lead">אייקון בטלפון</h1><p class="say">ככה התיקים נפתחים בנגיעה אחת, כבר עם השם שלכם:</p><ol class="box steps"><li>נוגעים בכפתור השיתוף של הדפדפן.</li><li>בוחרים בהוספה למסך הבית.</li><li>פותחים מהאייקון החדש.</li></ol><p class="say">לצרף עוד מישהו מהמשפחה? רק עם הקישור מהקבוצה. מה שכתוב עכשיו בשורת הכתובת הוא שלכם בלבד.</p><button class="big o" type="button" id="cn">חזרה לתיקים</button></main>`);$('cn').onclick=()=>{hold=false;history.replaceState({n:0},'',location.pathname);render()}}
  else if(ic||/^#[A-Za-z0-9]{20}/.test(h))history.replaceState({n:0},'',location.pathname);entry=''}
 STORE.linked()?begin():($('view').hidden=false,link());leave();
+if(!STORE.demo)APPV.start({url:GST?'../skipper/version.json':'../version.json',mine:GST?'ld-bags-page-':'ld-shared-page-',name:appName});
 NAV.first();
 
 }
