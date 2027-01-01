@@ -16,9 +16,10 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <script defer src="./art-9b1a164a.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" media="print">
 <style>
-:root{color-scheme:light;--ink:#0B3547;--paper:#fff;--sea:#0C7484;--sun:#FFCF3F;--red:#C8301F;--green:#177A46;--teal:linear-gradient(#149DA0,#0C7484)}
+:root{color-scheme:light;color-scheme:only light;--ink:#0B3547;--paper:#fff;--sea:#0C7484;--sun:#FFCF3F;--red:#C8301F;--green:#177A46;--teal:linear-gradient(#149DA0,#0C7484)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#05364F;color:var(--ink);font:500 18.500px/1.35 Assistant,Arial,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -1273,7 +1274,7 @@ const putS=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h;e._c=e.children.length}else
 const shoreMen=h=>{let o='',i=0;while((i=h.indexOf('<g class="mn"',i))>=0){const b=h.slice(0,i);if((b.match(/<g[ >]/g)||[]).length!==(b.match(/<\/g>/g)||[]).length){i+=9;continue}const rx=/<g[ >]|<\/g>/g;rx.lastIndex=i;let d=0,m;while((m=rx.exec(h))){d+=m[0][1]==='/'?-1:1;if(!d)break}o+=h.slice(i,rx.lastIndex);h=b+h.slice(rx.lastIndex)}return[h,o]};
 /* a small window in parts, <!--|place--> between them: only a part that changed is built again, one that moved only gets its new place */
 const setParts=(e,h)=>{const q=('<!--|-->'+h).split(/<!--\|(.*?)-->/).slice(1),P=[],T=[];for(let i=0;i<q.length;i+=2){T.push(q[i]);P.push(q[i+1])}const o=e._p;
-  if(!o||o.P.length!==P.length||e.children.length!==P.length)e.innerHTML=P.map((p,i)=>`<g${T[i]?` transform="${T[i]}"`:''}>${p}</g>`).join('');
+  if(!o||o.P.length!==P.length||e.children.length-(e._sam&&e.lastElementChild?.hasAttribute('data-sam')?1:0)!==P.length)e.innerHTML=P.map((p,i)=>`<g${T[i]?` transform="${T[i]}"`:''}>${p}</g>`).join('');
   else P.forEach((p,i)=>{const c=e.children[i];if(T[i]!==o.T[i])c.setAttribute('transform',T[i]);if(p!==o.P[i])c.innerHTML=p});e._p={P,T}};
 /* ---- the water of the engines and the wake lie on a canvas: they change in every frame, and as svg they were three quarters of all that was drawn again ----
    a phone with no canvas keeps the old way. under a dark veil the old way stays too, because the veil lies over the water */
@@ -5103,7 +5104,7 @@ async function welcome(){
   gp('ברוכים הבאים לסירה!',btn('go','מתחילים ללמוד','sun')+btn('q','רק שאלות','line')+`<p class="ver">${kept()?'<button data-id="wipe">להתחיל מחדש</button>':''}<span>עודכן ${VER}</span></p>`,'','לומדים צעד צעד, עם תמונות. בלי שעון, ואפשר לטעות.');
   const w=waitBtn();moveBoat({y:185},2200,1);const id=await w;id==='wipe'?askWipe():id==='q'?practice():openStory('boat')}
 /* start over: clears what this phone keeps of the game */
-const VER='29.12, 19:26';
+const VER='31.12, 18:09';
 const toWipe=()=>kept()?askWipe():welcome();
 const kept=()=>[trip,stars,seen,drills,know,visits].some(o=>Object.keys(o).length)||best>0;
 function askWipe(){
@@ -6374,6 +6375,164 @@ const thinRim=()=>{const v=THIN.v;if(!v)return;const e=$('svig').classList.conta
   c.setTransform(60*rx,0,0,110*ry,60*cx,110*cy);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(s,`rgba(${a},0)`);g.addColorStop(1,`rgba(${a},${o})`);c.fillStyle=g;c.fillRect(-3,-3,6,6)};
 window.addEventListener('resize',()=>{THIN.key='';thinMark()});
 thinStart();
+/* ================= samsung's own browser =================
+   when the phone is dark, samsung's browser recolours every page by itself: white becomes black, dark becomes light. no declaration stops it (samsung says so), and the page isn't told.
+   what it leaves alone: what is drawn on a canvas, and text that is cut out of a gradient. so here, in that browser only, each drawing is drawn once more on a canvas of its own that lies inside it,
+   the light and coloured surfaces get a small canvas under their words, and dark words are cut out of their own colour. the page itself stays as it was: it is only hidden under its copy.
+   in every other browser nothing of this runs. ?sam in the address shows it anywhere */
+const SAM=/SamsungBrowser/i.test(navigator.userAgent)&&!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)||/[?&]sam\b/.test(location.search);
+const samStart=(()=>{
+const NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink',D=document,W=window,I=[1,0,0,1,0,0];
+const mul=(a,b)=>[a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
+const inv=m=>{const d=m[0]*m[3]-m[1]*m[2]||1e-9;return[m[3]/d,-m[1]/d,-m[2]/d,m[0]/d,(m[2]*m[5]-m[3]*m[4])/d,(m[1]*m[4]-m[0]*m[5])/d]};
+const arr=m=>m?[m.a,m.b,m.c,m.d,m.e,m.f]:null,dm=m=>new DOMMatrix(m),nums=s=>(s||'').match(/-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/gi)?.map(Number)||[];
+const parseT=s=>{let m=I;for(const[,f,a]of(s||'').matchAll(/(\w+)\s*\(([^)]*)\)/g)){const n=nums(a),r=(n[0]||0)*Math.PI/180;
+  if(f==='translate')m=mul(m,[1,0,0,1,n[0]||0,n[1]||0]);else if(f==='scale')m=mul(m,[n[0],0,0,n[1]??n[0],0,0]);else if(f==='matrix')m=mul(m,n);else if(f==='skewX')m=mul(m,[1,0,Math.tan(r),1,0,0]);else if(f==='skewY')m=mul(m,[1,Math.tan(r),0,1,0,0]);
+  else if(f==='rotate'){const c=Math.cos(r),s=Math.sin(r),x=n[1]||0,y=n[2]||0;m=mul(m,[c,s,-s,c,x-c*x+s*y,y-s*x-c*y])}}return m};
+const A=(e,k,d=0)=>{const v=e.getAttribute(k);return v==null||v===''?d:/%$/.test(v)?parseFloat(v)/100:parseFloat(v)};
+const href=e=>e.getAttribute('href')||e.getAttributeNS(XL,'href')||'';
+
+/* ---------- one drawing, read once and drawn as often as needed ---------- */
+const IMG=new Map();let onImg=()=>{};
+const image=u=>{let i=IMG.get(u);if(!i){i=new Image();i.ok=0;i.onload=()=>{i.ok=1;onImg()};IMG.set(u,i);i.src=u}return i.ok?i:null};
+const SHAPE=/^(path|rect|circle|ellipse|line|polyline|polygon)$/;
+const outline=(e,t,d)=>{const p=new Path2D(t==='path'?d||e.getAttribute('d')||'':undefined);
+  if(t==='rect'){const w=A(e,'width'),h=A(e,'height');let r=e.getAttribute('rx')!=null?A(e,'rx'):A(e,'ry'),q=e.getAttribute('ry')!=null?A(e,'ry'):r;r=Math.min(r,w/2);q=Math.min(q,h/2);if(w>0&&h>0)r>0&&q>0?p.roundRect(A(e,'x'),A(e,'y'),w,h,r===q?r:{x:r,y:q}):p.rect(A(e,'x'),A(e,'y'),w,h)}
+  else if(t==='circle'){const r=A(e,'r');if(r>0){p.arc(A(e,'cx'),A(e,'cy'),r,0,7);p.closePath()}}
+  else if(t==='ellipse'){const r=A(e,'rx'),q=A(e,'ry');if(r>0&&q>0){p.ellipse(A(e,'cx'),A(e,'cy'),r,q,0,0,7);p.closePath()}}
+  else if(t==='line'){p.moveTo(A(e,'x1'),A(e,'y1'));p.lineTo(A(e,'x2'),A(e,'y2'))}
+  else if(t!=='path'){const n=nums(e.getAttribute('points'));for(let i=0;i+1<n.length;i+=2)i?p.lineTo(n[i],n[i+1]):p.moveTo(n[i],n[i+1]);if(t==='polygon'&&n.length)p.closePath()}
+  return p};
+/* fill, stroke and the rest, as the page would paint them. what <use> points at takes from the <use> whatever it doesn't say itself */
+const KEYS={fill:'fill',stroke:'stroke',sw:'stroke-width',fo:'fill-opacity',so:'stroke-opacity',cap:'stroke-linecap',join:'stroke-linejoin',dash:'stroke-dasharray',off:'stroke-dashoffset',rule:'fill-rule',vis:'visibility',anc:'text-anchor'};
+let HOST=null;const own=(e,n)=>e.style?.getPropertyValue(n)||e.getAttribute(n)||'';
+const look=(e,up,use)=>{const c=getComputedStyle(e),o={c},cl=e.getAttribute('class');o.color=use&&up&&!own(e,'color')&&!cl?up.color:c.color;for(const k in KEYS){const n=KEYS[k],v=use?own(e,n):'';o[k]=use&&up&&!v&&!cl?up[k]:/^currentcolor$/i.test(v)?o.color:/var\(/.test(v)?thro(v,o.color):c.getPropertyValue(n)}o.op=c.opacity===''?1:+c.opacity;o.none=c.display==='none';return o};
+/* a value that the page sets on the drawing itself (var) reaches what <use> brings in */
+const thro=(v,cc)=>{const m=/var\(\s*(--[\w-]+)\s*(?:,\s*(.*))?\)$/.exec(v.trim());if(!m||!HOST)return v;const q=getComputedStyle(HOST).getPropertyValue(m[1]).trim()||m[2]||'none';return/^var\(/.test(q)?thro(q,cc):/^currentcolor$/i.test(q)?cc:q};
+/* what the css does to its place (a class, a style, something that moves) only the browser knows */
+const place=(e,c)=>{const a=e.getAttribute('transform');if(e._sm||c.transform&&c.transform!=='none'&&(!a||e.getAttribute('class')||e.getAttribute('style'))){try{const p=e.parentNode.getCTM?.(),q=e.getCTM?.();if(p&&q)return mul(inv(arr(p)),arr(q))}catch{}}return a?parseT(a):I};
+const fit=(v,w,h,r='')=>{if(/none/.test(r))return[w/v[2],0,0,h/v[3],-v[0]*w/v[2],-v[1]*h/v[3]];const k=(/slice/.test(r)?Math.max:Math.min)(w/v[2],h/v[3]),ax=/xMin/.test(r)?0:/xMax/.test(r)?1:.5,ay=/YMin/.test(r)?0:/YMax/.test(r)?1:.5;return[k,0,0,k,(w-v[2]*k)*ax-v[0]*k,(h-v[3]*k)*ay-v[1]*k]};let VP=[100,100];
+const G=(e,up,use=0,deep=0)=>{const t=e.localName;if(!t||deep>40||/^(defs|title|desc|style|script|clippath|lineargradient|radialgradient|pattern|foreignobject|animate|animatemotion|mask|symbol|metadata)$/i.test(t))return null;
+  const s=look(e,up,use);if(s.none)return null;const n={e,t,s,m:place(e,s.c),k:null},cp=s.c.clipPath&&s.c.clipPath!=='none'?s.c.clipPath:e.getAttribute('clip-path');const id=/url\(["']?#([^"')]+)/.exec(cp||'');if(id)n.clip=id[1];
+  if(SHAPE.test(t))n.p=outline(e,t);
+  else if(t==='text')n.tx=e.textContent.replace(/\s+/g,' ').trim();
+  else if(t==='image')n.im=href(e);
+  else if(t==='use'){const r=D.getElementById(href(e).slice(1));if(!r)return null;n.m=mul(n.m,[1,0,0,1,A(e,'x'),A(e,'y')]);let q;if(r.localName==='symbol'){const v=nums(r.getAttribute('viewBox')),w=/%/.test(e.getAttribute('width')||'%')?VP[0]:A(e,'width'),h=/%/.test(e.getAttribute('height')||'%')?VP[1]:A(e,'height'),z=v.length===4?fit(v,w,h,r.getAttribute('preserveAspectRatio')||''):I,o=VP;if(v.length===4)VP=[v[2],v[3]];q=[...r.children].map(x=>G(x,s,1,deep+1));VP=o;n.m=mul(n.m,z);if(getComputedStyle(r).overflowX!=='visible'&&v.length===4){const c=inv(z);n.rc=[c[4],c[5],w*c[0],h*c[3]]}}else q=[G(r,s,1,deep+1)];n.k=q.filter(Boolean)}
+  else{if(t==='svg'){const v=nums(e.getAttribute('viewBox')),w=A(e,'width',v[2]),h=A(e,'height',v[3]),x=A(e,'x'),y=A(e,'y');n.m=mul(n.m,[1,0,0,1,x,y]);if(v.length===4)n.m=mul(n.m,fit(v,w,h,e.getAttribute('preserveAspectRatio')||''))}
+    n.k=[];for(const c of e.children){const q=G(c,s,use,deep+1);if(q)n.k.push(q)}}
+  return n};
+const count=n=>n.k?n.k.reduce((a,b)=>a+count(b),0):1;
+/* gradients and patterns */
+const srv=(id,o)=>{const e=D.getElementById(id);if(!e)return null;let s=o.srv.get(id);if(s)return s;const t=e.localName.toLowerCase(),h=href(e),b=h?srv(h.slice(1),o):null,at=(k,d)=>e.hasAttribute(k)?e.getAttribute(k):b?.at(k,d)??d;s={e,t,at,u:null};
+  if(/gradient/.test(t)){s.stops=[...e.children].filter(q=>q.localName==='stop').map(q=>{const c=getComputedStyle(q);return[Math.max(0,Math.min(1,A(q,'offset'))),col(c.getPropertyValue('stop-color')||q.getAttribute('stop-color')||'#000',+(c.getPropertyValue('stop-opacity')||q.getAttribute('stop-opacity')||1))]});if(!s.stops.length&&b)s.stops=b.stops;let l=0;for(const q of s.stops)q[0]=l=Math.max(l,q[0])}
+  o.srv.set(id,s);return s};
+const HEX=(h,a)=>{h=h.slice(1);if(h.length<5)h=[...h].map(x=>x+x).join('');const n=i=>parseInt(h.slice(i,i+2),16);return[n(0),n(2),n(4),(h.length>6?n(6)/255:1)*a]};
+const rgb=(c,a=1)=>{if(!c)return[0,0,0,a];if(c[0]==='#')return HEX(c,a);if(c==='transparent')return[0,0,0,0];const n=nums(c.replace(/%/g,''));if(/^rgb/.test(c))return[n[0],n[1],n[2],(n[3]??1)*a];if(/^color\(srgb/.test(c))return[n[0]*255,n[1]*255,n[2]*255,(n[3]??1)*a];return null};
+const col=(c,a)=>{const v=rgb(c,a);return v?`rgba(${v[0]},${v[1]},${v[2]},${+v[3].toFixed(4)})`:c};
+const pc=(v,d)=>v==null?d:/%$/.test(v)?parseFloat(v)/100:+v;
+const paintOf=(v,a,n,o,x)=>{if(!v||v==='none')return null;const id=/url\(["']?#([^"')]+)/.exec(v);if(!id)return{f:col(v,a)};const s=srv(id[1],o);if(!s)return null;
+  if(/gradient/.test(s.t)){const g=o.x,obb=s.at('gradientUnits','')!=='userSpaceOnUse';let m=parseT(s.at('gradientTransform',''));if(obb){const b=bbox(n);if(!b||!b.width||!b.height)return s.stops.length?{f:s.stops.at(-1)[1]}:null;m=mul([b.width,0,0,b.height,b.x,b.y],m)}
+    let q=s.u;if(!q){if(s.t[0]==='l')q=g.createLinearGradient(pc(s.at('x1'),0),pc(s.at('y1'),0),pc(s.at('x2'),1),pc(s.at('y2'),0));else{const cx=pc(s.at('cx'),.5),cy=pc(s.at('cy'),.5);q=g.createRadialGradient(pc(s.at('fx'),cx),pc(s.at('fy'),cy),0,cx,cy,Math.max(1e-6,pc(s.at('r'),.5)))}for(const[k,c]of s.stops)q.addColorStop(k,c);s.u=q}
+    return{f:q,m:m.every((z,i)=>Math.abs(z-I[i])<1e-9)?null:m,a}}
+  if(s.t==='pattern'){let w=pc(s.at('width'),0),h=pc(s.at('height'),0),X=pc(s.at('x'),0),Y=pc(s.at('y'),0),cm=I;const b=s.at('patternUnits','')!=='userSpaceOnUse'||s.at('patternContentUnits','')==='objectBoundingBox'?bbox(n):null;
+    if(s.at('patternUnits','')!=='userSpaceOnUse'){if(!b||!b.width)return null;w*=b.width;h*=b.height;X=b.x+X*b.width;Y=b.y+Y*b.height}if(s.at('patternContentUnits','')==='objectBoundingBox'&&b)cm=[b.width,0,0,b.height,0,0];if(!(w>0&&h>0))return null;
+    const t=x.getTransform(),z=Math.max(.05,Math.hypot(t.a,t.b)),kx=Math.max(1,Math.min(1200,Math.ceil(w*z)))/w,ky=Math.max(1,Math.min(1200,Math.ceil(h*z)))/h,key=[id[1],kx.toFixed(2),ky.toFixed(2),w.toFixed(2),h.toFixed(2)].join();let c=o.tile.get(key);
+    if(!c){c=D.createElement('canvas');c.width=Math.round(w*kx);c.height=Math.round(h*ky);const y=c.getContext('2d'),src=s.e.children.length?s.e:D.getElementById(href(s.e).slice(1));let mm=[kx,0,0,ky,0,0];const v=nums(s.at('viewBox',''));if(v.length===4)mm=mul(mm,[w/v[2],0,0,h/v[3],-v[0]*w/v[2],-v[1]*h/v[3]]);else mm=mul(mm,cm);
+      const miss=o.miss;o.miss=0;for(const q of src?.children||[]){const g=G(q,null);if(g)draw(g,y,mm,1,{...o,x:y,srv:new Map(),lay:null,set:o})}if(!o.miss)o.tile.set(key,c);o.miss=o.miss||miss}
+    const f=x.createPattern(c,'repeat');f?.setTransform(dm(mul(parseT(s.at('patternTransform','')),[1/kx,0,0,1/ky,X,Y])));return{f,a}}
+  return null};
+const bbox=n=>{if(n.bb!==undefined)return n.bb;let b=null;try{b=n.e.getBBox()}catch{}return n.bb=b};
+const clipOf=(id,o)=>{const e=D.getElementById(id);if(!e)return null;const p=new Path2D();const add=(q,m)=>{const g=q&&(q.p||q.k);if(!g)return;const z=mul(m,q.m);if(q.p)p.addPath(q.p,dm(z));else q.k.forEach(c=>add(c,z))};for(const c of e.children)add(G(c,null),I);return p};
+function draw(n,x,m,a,o){const s=n.s;a*=s.op;if(a<=.004)return;m=n.m===I?m:mul(m,n.m);
+  if(n.k){if(!n.k.length)return;const lay=s.op<.99&&(n.c??=count(n))>1&&o.lay;let y=x,L;
+    if(lay){L=o.lay(x);y=L.x}let cl=n.clip&&clipOf(n.clip,o);if(n.rc){const p=new Path2D();p.rect(...n.rc);if(cl){y.save();y.setTransform(...m);y.clip(p);y.restore()}else cl=p}if(cl){y.save();y.setTransform(...m);y.clip(cl)}
+    for(const c of n.k)draw(c,y,m,lay?1:a,o);if(cl)y.restore();if(lay){x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.drawImage(L.c,0,0);x.globalAlpha=1;L.done()}return}
+  if(s.vis==='collapse')return;x.setTransform(...m);let sv=0;if(n.clip){const c=clipOf(n.clip,o);if(c){x.save();sv=1;x.clip(c)}}
+  if(n.im!==undefined){const i=image(n.im);if(!i)(o.set||o).miss=1,o.miss=1;else{const e=n.e,X=A(e,'x'),Y=A(e,'y'),w=A(e,'width',i.width),h=A(e,'height',i.height),r=e.getAttribute('preserveAspectRatio')||'';x.globalAlpha=a;if(/none/.test(r))x.drawImage(i,X,Y,w,h);else{const k=(/slice/.test(r)?Math.max:Math.min)(w/i.width,h/i.height),W=i.width*k,H=i.height*k;if(/slice/.test(r)){x.save();x.beginPath();x.rect(X,Y,w,h);x.clip()}x.drawImage(i,X+(w-W)/2,Y+(h-H)/2,W,H);if(/slice/.test(r))x.restore()}x.globalAlpha=1}}
+  else if(n.tx!==undefined){if(n.tx){const c=s.c,e=n.e;x.font=`${c.fontStyle||'normal'} ${c.fontWeight||400} ${c.fontSize||'16px'} ${c.fontFamily||'sans-serif'}`;x.direction=c.direction||'rtl';x.textAlign=s.anc==='middle'?'center':s.anc==='end'?'end':'start';if('letterSpacing'in x)x.letterSpacing=/px/.test(c.letterSpacing)?c.letterSpacing:'0px';const X=A(e,'x')+A(e,'dx'),Y=A(e,'y')+A(e,'dy');
+      const f=paintOf(s.fill,+s.fo||0,n,o,x),k=paintOf(s.stroke,+s.so||0,n,o,x),F=()=>{if(f){x.globalAlpha=a*(f.a??1);x.fillStyle=f.f;x.fillText(n.tx,X,Y)}},K=()=>{const w=parseFloat(s.sw);if(k&&w>0){x.globalAlpha=a*(k.a??1);x.strokeStyle=k.f;x.lineWidth=w;x.lineJoin=s.join||'miter';x.strokeText(n.tx,X,Y)}};/^stroke/.test(c.paintOrder||e.getAttribute('paint-order')||'')?(K(),F()):(F(),K());x.globalAlpha=1}}
+  else if(n.p){const f=paintOf(s.fill,s.fo===''?1:+s.fo,n,o,x);if(f&&f.f){x.fillStyle=f.f;x.globalAlpha=a*(f.a??1);const r=s.rule==='evenodd'?'evenodd':'nonzero';if(f.m){const p=new Path2D();p.addPath(n.p,dm(inv(f.m)));x.setTransform(...mul(m,f.m));x.fill(p,r);x.setTransform(...m)}else x.fill(n.p,r)}
+    const w=parseFloat(s.sw);if(s.stroke&&s.stroke!=='none'&&w>0){const k=paintOf(s.stroke,s.so===''?1:+s.so,n,o,x);if(k&&k.f){let q=k.f;if(k.m&&/ient/.test(Object.prototype.toString.call(q)))q=onStroke(s.stroke,k,o);x.strokeStyle=q;x.globalAlpha=a*(k.a??1);x.lineWidth=w;x.lineCap=s.cap||'butt';x.lineJoin=s.join||'miter';let d=s.dash&&s.dash!=='none'?nums(s.dash):[],z=parseFloat(s.off)||0;
+      if(d.length&&n.e.hasAttribute('pathLength')){let l=0;try{l=n.e.getTotalLength()}catch{}const u=l/(A(n.e,'pathLength')||1);d=d.map(v=>v*u);z*=u}x.setLineDash(d);x.lineDashOffset=z;x.stroke(n.p);if(d.length)x.setLineDash([])}}x.globalAlpha=1}
+  if(sv)x.restore()}
+/* a line can't be bent into the measures of its box: there the ends of the gradient are moved instead */
+const onStroke=(v,k,o)=>{const s=srv(/#([^"')]+)/.exec(v)[1],o),m=k.m,P=(x,y)=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]],z=Math.sqrt(Math.abs(m[0]*m[3]-m[1]*m[2]));let g;
+  if(s.t[0]==='l')g=o.x.createLinearGradient(...P(pc(s.at('x1'),0),pc(s.at('y1'),0)),...P(pc(s.at('x2'),1),pc(s.at('y2'),0)));else{const c=P(pc(s.at('cx'),.5),pc(s.at('cy'),.5));g=o.x.createRadialGradient(...c,0,...c,Math.max(1e-6,pc(s.at('r'),.5)*z))}for(const[q,c]of s.stops)g.addColorStop(q,c);return g};
+/* half-clear groups are drawn aside and laid on in one go */
+const layer=T=>x=>{const i=T.depth=(T.depth||0)+1,P=T.pool??=[],c=P[i]??=D.createElement('canvas'),w=x.canvas.width,h=x.canvas.height,y=c.getContext('2d');if(c.width!==w||c.height!==h){c.width=w;c.height=h}else{y.setTransform(1,0,0,1,0,0);y.clearRect(0,0,w,h)}return{c,x:y,done(){T.depth--}}};
+
+/* ---------- every drawing on the page and its copy ---------- */
+const ALL=new Map(),SHARE={};let raf=0,last=0;
+const track=v=>{if(ALL.has(v)||v.parentElement?.closest('svg')||v.closest('[data-nosam]')||/^paint/.test(v.id)||!v.parentElement||/^0/.test(v.getAttribute('width')||''))return;
+  const f=D.createElementNS(NS,'foreignObject'),c=D.createElement('canvas');f.setAttribute('data-sam','');c.setAttribute('aria-hidden','true');f.append(c);const T={v,f,c,x:c.getContext('2d'),dirty:1,mv:[],o:{srv:new Map(),tile:new Map()},on:1};T.o.x=T.x;T.o.lay=layer(SHARE);if(!T.x)return;
+  ALL.set(v,T);v._sam=1;v.setAttribute('data-tw','');v.append(f);T.ob=new MutationObserver(l=>{for(const r of l){if(r.target===v&&r.type==='attributes'){/* the camera: what is drawn moves with it by itself. it is drawn again when it no longer covers the screen, and once more, sharp, when the camera rests */if(r.attributeName==='viewBox'&&r.oldValue!==v.getAttribute('viewBox')){if(isSheet(v))T.vt=performance.now();else T.at=null}continue}if(r.type==='childList'&&r.target===v&&[...r.addedNodes,...r.removedNodes].every(q=>q===f))continue;if(f.contains(r.target))continue;T.dirty=1;break}if(f.parentNode!==v||v.lastElementChild!==f)v.append(f);if(!v.hasAttribute('data-tw'))v.setAttribute('data-tw','')});
+  T.ob.observe(v,{attributes:true,attributeOldValue:true,childList:true,subtree:true,characterData:true});eye?.observe(v);wake()};
+const isSheet=v=>v.classList.contains('sheet')||/^(svg|lo|gli)$/.test(v.id);
+const eye=W.IntersectionObserver?new IntersectionObserver(l=>{for(const r of l){const T=ALL.get(r.target);if(T){T.on=r.isIntersecting;if(T.on)wake();else if(T.c.width>200){T.c.width=T.c.height=0;T.at=null;T.o.srv.clear()}}}},{rootMargin:'260px'}):null;
+const read=T=>{T.o.srv.clear();T.o.miss=0;T.root=[];HOST=T.v;const vb=nums(T.v.getAttribute('viewBox'));VP=vb.length===4?[vb[2],vb[3]]:[T.v.clientWidth||100,T.v.clientHeight||100];const u=look(T.v,null,0);for(const e of T.v.children){if(e===T.f)continue;const n=G(e,u);if(n)T.root.push(n)}T.dirty=0;T.moved=1;T.a=0};
+/* what moves by itself: only its place, its strength and its dashes are read again */
+const movers=T=>{const S=new Set();try{for(const a of T.v.getAnimations({subtree:true})){const e=a.effect?.target;if(e&&e!==T.v&&!a.effect.pseudoElement&&a.playState==='running')S.add(e)}}catch{}for(const e of T.v.querySelectorAll('animate,animateMotion')){e.parentNode._sm=e.localName==='animate'?0:1;e.parentNode._sd=e.localName==='animate';S.add(e.parentNode)}if(!S.size)return T.mv=[];const o=[],go=n=>{if(S.has(n.e))o.push(n);n.k?.forEach(go)};T.root.forEach(go);return T.mv=o};
+const freshen=T=>{for(const n of T.mv){const c=n.s.c;n.s.op=+c.opacity;n.s.off=c.strokeDashoffset;n.s.sw=c.strokeWidth;let m=place(n.e,c);if(n.t==='use')m=mul(m,[1,0,0,1,A(n.e,'x'),A(n.e,'y')]);n.m=m;if(n.e._sd){const d=/path\(["']([^"']+)/.exec(c.d||'');if(d){n.p=new Path2D(d[1]);n.bb=undefined}}}};
+const area=T=>{const m=arr(T.v.getScreenCTM?.());if(!m)return null;const k=Math.hypot(m[0],m[1]);if(!(k>1e-4))return null;const q=inv(m),w=innerWidth,h=innerHeight,P=[[0,0],[w,0],[0,h],[w,h]].map(([x,y])=>[q[0]*x+q[2]*y+q[4],q[1]*x+q[3]*y+q[5]]);let x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));
+  const v=nums(T.v.getAttribute('viewBox')),sheet=isSheet(T.v);if(v.length!==4){const r=T.v.getBoundingClientRect();v.splice(0,9,0,0,r.width/k,r.height/k)}
+  if(!sheet){const g=T.clipd??=getComputedStyle(T.v).overflowX!=='visible',e=g?0:.35,mx=v[2]*e,my=v[3]*e;if(g){const r=T.v.getBoundingClientRect(),W=r.width/k,H=r.height/k;if(W>v[2]&&Math.abs(m[1])<1e-6){v[0]-=(W-v[2])/2;v[2]=W}if(H>v[3]&&Math.abs(m[1])<1e-6){v[1]-=(H-v[3])/2;v[3]=H}}x0=Math.max(x0,v[0]-mx);y0=Math.max(y0,v[1]-my);x1=Math.min(x1,v[0]+v[2]+mx);y1=Math.min(y1,v[1]+v[3]+my)}
+  return x1>x0&&y1>y0?{x0,y0,x1,y1,k}:null};
+function paint(T,r){const mx=(r.x1-r.x0)*.08,my=(r.y1-r.y0)*.08,x0=r.x0-mx,y0=r.y0-my,w=r.x1-r.x0+2*mx,h=r.y1-r.y0+2*my;let p=r.k*Math.min(2,W.devicePixelRatio||1);p=Math.min(p,2400/w,2400/h);const cw=Math.max(1,Math.round(w*p)),ch=Math.max(1,Math.round(h*p)),c=T.c,x=T.x;
+  if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;T.o.srv.clear()}else{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cw,ch)}
+  const key=[x0,y0,w,h].map(n=>n.toFixed(3)).join();if(T.key!==key){T.key=key;const f=T.f;f.setAttribute('x',x0);f.setAttribute('y',y0);f.setAttribute('width',w);f.setAttribute('height',h);c.style.cssText=`display:block;width:${w}px;height:${h}px;max-width:none;pointer-events:none`}
+  T.at={x0,y0,x1:x0+w,y1:y0+h,k:r.k};const m=[cw/w,0,0,ch/h,-x0*cw/w,-y0*ch/h];SHARE.depth=0;for(const n of T.root)try{draw(n,x,m,1,T.o)}catch(e){W.samErr=e}x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}
+const covered=(T,r)=>{const a=T.at;return a&&r.x0>=a.x0-.01&&r.y0>=a.y0-.01&&r.x1<=a.x1+.01&&r.y1<=a.y1+.01&&r.k<a.k*1.35&&r.k>a.k*.45};
+function tick(now){raf=0;let live=0;const half=now-last>30;if(half)last=now;if(!D.hidden)for(const T of ALL.values()){const v=T.v;if(!v.isConnected){T.ob.disconnect();eye?.unobserve(v);ALL.delete(v);continue}live=1;if(!T.on||v.checkVisibility&&!v.checkVisibility())continue;
+    if(T.dirty){read(T);movers(T);T.n=0}else if(half&&++T.n%16===0)movers(T);
+    const mv=T.mv.length&&half&&now>(T.wait||0);if(!T.dirty&&!T.moved&&!mv&&!half)continue;const r=area(T);if(!r)continue;if(T.vt&&now-T.vt>240){T.vt=0;if(T.at&&Math.abs(r.k/T.at.k-1)>.04)T.at=null}if(mv)freshen(T);if(T.moved||mv||!covered(T,r)){if(T.moved)freshen(T);T.moved=0;const t0=performance.now();paint(T,r);const ms=performance.now()-t0;/* a heavy drawing moves a little less often, so that the finger never waits */T.wait=ms>7?now+ms*5:0}}
+  if(live)wake(1)}
+const wake=l=>{if(raf)return;raf=1;const go=()=>requestAnimationFrame(tick);l?setTimeout(go,0):go()};
+onImg=()=>{for(const T of ALL.values())if(T.o.miss){T.dirty=1;T.o.miss=0}wake()};
+
+/* ---------- surfaces and words ---------- */
+const lum=c=>(.2126*c[0]+.7152*c[1]+.0722*c[2])/255,EMO=/\p{Extended_Pictographic}/u,SKIP=/^(SCRIPT|STYLE|CANVAS|IMG|VIDEO|INPUT|TEXTAREA|SELECT|OPTION|IFRAME|BR|HR|svg|LINK|META|TEMPLATE|TABLE|TR|TBODY|THEAD|COL|COLGROUP|PROGRESS|METER)$/;
+const stopsOf=s=>{const i=s.indexOf('('),b=s.slice(i+1,-1);const p=[];let d=0,q='';for(const c of b){if(c==='(')d++;if(c===')')d--;if(c===','&&!d){p.push(q.trim());q=''}else q+=c}p.push(q.trim());let an=180;if(/^(to |[-\d.]+(deg|turn|rad))/.test(p[0])){const h=p.shift();an=/deg/.test(h)?parseFloat(h):/turn/.test(h)?parseFloat(h)*360:/right/.test(h)?90:/left/.test(h)?270:/top/.test(h)?0:180}
+  const st=p.map(z=>{const m=/^(rgba?\([^)]*\)|#[\da-f]+|\w+)\s*([-\d.]+%)?/i.exec(z);return m?[rgb(m[1]),m[2]!=null?parseFloat(m[2])/100:null]:null}).filter(z=>z&&z[0]);if(st.length){st[0][1]??=0;st.at(-1)[1]??=1;for(let i=1;i<st.length;i++)if(st[i][1]==null){let j=i;while(st[j][1]==null)j++;st[i][1]=st[i-1][1]+(st[j][1]-st[i-1][1])/(j-i+1)}}return{an,st}};
+const rg=c=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3]})`;
+/* inset lines of a button are drawn too, since the canvas would hide them */
+const insets=s=>s&&s!=='none'?(s.match(/rgba?\([^)]*\)[^,]*inset/g)||[]).map(z=>{const c=rgb(/rgba?\([^)]*\)/.exec(z)[0]),n=nums(z.replace(/rgba?\([^)]*\)/,''));return{c,x:n[0]||0,y:n[1]||0,s:n[3]||0}}):[];
+/* a card that scrolls: its surface is as long as what is in it */
+const tall=e=>{const P=e._pl;if(!P||!P.hasAttribute('data-sc'))return;P.style.setProperty('--ph','0px');const h=e.scrollHeight;P.style.setProperty('--ph',h+'px')},RO=W.ResizeObserver?new ResizeObserver(l=>{const S=new Set();for(const r of l){const e=r.target;S.add(e._pl?.hasAttribute('data-sc')?e:e.parentElement)}for(const e of S)if(e)tall(e)}):null;
+const plate=(e,c)=>{const g=c.backgroundImage,bc=rgb(c.backgroundColor)||[0,0,0,0],lin=g&&/^linear-gradient\(/.test(g)&&!/url\(|, (linear|radial|conic|repeating)/.test(g)&&!/text/.test(c.webkitBackgroundClip||'')?stopsOf(g):null;
+  let P=e._pl;const want=(lin&&lin.st.length>1||(!g||g==='none')&&bc[3]>.02&&lum(bc)>.16)&&!/inline$|contents|none/.test(c.display);
+  if(!want){if(P){P.remove();e._pl=null}return 0}
+  if(!P){P=e._pl=D.createElement('canvas');P.setAttribute('data-samp','');P.setAttribute('aria-hidden','true')}
+  const ins=insets(c.boxShadow),key=[c.backgroundColor,g,ins.length?[c.boxShadow,e.offsetWidth,e.offsetHeight,c.borderRadius]:''].join('|');
+  if(P._k!==key){P._k=key;const x=P.getContext('2d'),q=Math.min(2,W.devicePixelRatio||1),w=ins.length?Math.max(1,e.offsetWidth):lin?32:1,h=ins.length?Math.max(1,e.offsetHeight):lin?64:1,z=ins.length?q:1;P.width=w*z;P.height=h*z;x.scale(z,z);
+    const base=()=>{if(bc[3]>0){x.fillStyle=rg(bc);x.fillRect(0,0,w,h)}if(lin){const r=lin.an*Math.PI/180,s=Math.sin(r),o=-Math.cos(r),l=(Math.abs(w*s)+Math.abs(h*o))/2,G=x.createLinearGradient(w/2-s*l,h/2-o*l,w/2+s*l,h/2+o*l);for(const[k,t]of lin.st)G.addColorStop(Math.max(0,Math.min(1,t)),rg(k));x.fillStyle=G;x.fillRect(0,0,w,h)}};
+    base();if(ins.length){const R=Math.min(parseFloat(c.borderTopLeftRadius)||0,w/2,h/2);for(const i of[...ins].reverse()){const p=new Path2D();p.rect(-9,-9,w+18,h+18);p.roundRect(i.s+i.x,i.s+i.y,Math.max(0,w-2*i.s),Math.max(0,h-2*i.s),Math.max(0,R-i.s));x.fillStyle=rg(i.c);x.fill(p,'evenodd')}}}
+  if(P.parentNode!==e){const l=e.lastElementChild;l&&l.localName==='svg'?l.before(P):e.append(P)}if(c.position==='static')e.setAttribute('data-ps','');e.setAttribute('data-pl','');
+  if(/auto|scroll/.test(c.overflowY+c.overflowX)&&e!==D.body){P.setAttribute('data-sc','');tall(e);if(RO){RO.observe(e);for(const k of e.children)if(k!==P&&k.namespaceURI!==NS)RO.observe(k)}}return 1};
+/* chrome sometimes keeps an old empty picture of a word that has just been put in a box, or whose font has just come: a colour that changes by nothing the eye sees makes it paint again */
+const fresh=new Set();let ag=0;const nudge=L=>{for(const e of L)if(e.isConnected&&e.getAttribute('data-ik')==='1'){const v=e.style.getPropertyValue('--sk');if(v)e.style.setProperty('--sk',/,1\)$/.test(v)?v.replace(/,1\)$/,',.998)'):v.replace(/,\.998\)$/,',1)'))}};
+const again=()=>{if(ag)return;ag=1;const go=()=>{const L=[...fresh];fresh.clear();ag=0;nudge(L);setTimeout(()=>nudge(L),500)};requestAnimationFrame(()=>requestAnimationFrame(go))};
+const ink=(e,cc)=>{let t=0,em=0;for(const n of e.childNodes)if(n.nodeType===3&&/\S/.test(n.data)){if(EMO.test(n.data)&&!e.hasAttribute('data-em'))em=1;t=1}if(!t||e.getAttribute('data-em')==='')return;
+  if(em)for(const n of[...e.childNodes])if(n.nodeType===3&&EMO.test(n.data)){const f=D.createDocumentFragment();for(const s of n.data.split(/((?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\u200d|\ufe0f)+)/u))if(s){if(EMO.test(s)){const b=D.createElement('span');b.setAttribute('data-em','');b.textContent=s;f.append(b)}else f.append(s)}n.replaceWith(f)}
+  const c=rgb(cc)||[0,0,0,1],k=c[3]>.05&&lum(c)<.55?'1':'0';
+  /* on a surface of its own the word goes into a small box: chrome doesn't show the canvas of an element that is itself cut out by its words */
+  if(k==='1'&&e._pl){for(const n of[...e.childNodes])if(n.nodeType===3&&/\S/.test(n.data)){const b=D.createElement('span');b.setAttribute('data-em','w');b.setAttribute('data-ik','1');b.style.setProperty('--sk',rg(c));n.replaceWith(b);b.append(n);fresh.add(b)}if(fresh.size)again();return}if(k==='1'){const v=rg(c);if(e.style.getPropertyValue('--sk')!==v)e.style.setProperty('--sk',v)}if(e.getAttribute('data-ik')!==k)e.setAttribute('data-ik',k)};
+
+/* first everything is taken off, then all is read, then all is put on: the browser works out the styles once and not for every word */
+const MARK=['data-pl','data-ps','data-ik'],PICK=['backgroundImage','backgroundColor','webkitBackgroundClip','display','boxShadow','borderRadius','borderTopLeftRadius','overflowX','overflowY','position','color','transitionProperty','transitionDuration'];
+/* a colour that changes slowly would be read half way and be seen under its surface: colours change at once here, and all other movements stay */
+const still=(e,c)=>{if(/[1-9]/.test(c.transitionDuration||'')&&/background|color|all/.test(c.transitionProperty))e.style.transitionProperty=c.transitionProperty.split(/,\s*/).map(p=>/^(background.*|color|all|-webkit-text-fill-color)$/.test(p)?'--sam':p).join(', ')};
+const scan=r=>{if(r.nodeType!==1)return;if(r.localName==='svg'){track(r);return}if(r.namespaceURI===NS)return;const L=[];for(const e of[r,...r.querySelectorAll('*')]){if(e.namespaceURI===NS){if(e.localName==='svg')track(e);continue}if(!SKIP.test(e.tagName))L.push(e)}
+  for(const e of L)for(const a of MARK)if(e.hasAttribute(a))e.removeAttribute(a);const R=L.map(e=>{const c=getComputedStyle(e),o={};for(const k of PICK)o[k]=c[k];return o});L.forEach((e,i)=>{still(e,R[i]);if(!e.hasAttribute('data-em'))plate(e,R[i]);ink(e,R[i].color)})};
+const CSS=`svg[data-tw]>:not([data-sam]){visibility:hidden!important}svg[data-tw]>[data-sam]{overflow:visible;pointer-events:none}svg[data-tw] .h,svg[data-tw] .h *{pointer-events:all}
+canvas[data-samp]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;z-index:-1!important;border-radius:inherit;pointer-events:none!important;animation:none!important;transform:none!important;opacity:1!important;display:block!important;box-shadow:none!important;border:0!important;padding:0!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;background:none!important;filter:none!important}
+canvas[data-samp][data-sc]{height:var(--ph,100%)!important;min-height:100%!important;bottom:auto!important;border-radius:0!important}.cap:has(+[data-samp]:last-child){margin-bottom:0}[data-pl]{background-color:transparent!important;background-image:none!important;isolation:isolate}[data-ps]{position:relative!important}
+[data-ik="1"]{background-image:linear-gradient(var(--sk),var(--sk))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}[data-ik="0"],[data-em=""]{-webkit-text-fill-color:currentcolor!important}`;
+return()=>{if(!W.DOMMatrix||!W.Path2D||!W.MutationObserver||!(W.CSS?.supports?.('-webkit-background-clip','text')??1)||!D.createElement('canvas').getContext('2d'))return;const s=D.createElement('style');s.textContent=CSS;D.head.append(s);D.documentElement.classList.add('sam');
+  const root=D.createElement('canvas'),bg=()=>{D.body.style.backgroundColor='';const h=rgb(getComputedStyle(D.body).backgroundColor)||[0,0,0,0],k=h[3]>0?h:rgb(getComputedStyle(D.documentElement).backgroundColor)||h;root.width=root.height=1;const x=root.getContext('2d');if(x&&k[3]>0){x.fillStyle=rg(k);x.fillRect(0,0,1,1)}D.body.style.backgroundColor='transparent'};bg();root.setAttribute('aria-hidden','true');root.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none';D.body.prepend(root);D.body.style.isolation='isolate';
+  const all=()=>nudge(D.querySelectorAll('[data-ik="1"]'));D.fonts?.addEventListener?.('loadingdone',()=>setTimeout(all,60));D.addEventListener('visibilitychange',()=>D.hidden||setTimeout(all,60));
+  scan(D.body);new MutationObserver(l=>{const S=new Set();for(const r of l){const t=r.target;if(t.namespaceURI===NS||t.nodeType===1&&t.hasAttribute('data-em'))continue;if(r.type==='attributes'){if(t===D.body||t===D.documentElement){bg();S.add(D.body)}else S.add(t);continue}let own=0;for(const n of r.addedNodes)if(n.nodeType===1&&!n.hasAttribute('data-samp')&&!n.hasAttribute('data-em'))S.add(n);else if(n.nodeType===3)own=1;if((own||r.type==='characterData')&&t.nodeType===1)S.add(t);if(t._pl&&t._pl.parentNode!==t)S.add(t)}
+    for(const e of S)if(e.isConnected&&D.body.contains(e)&&![...S].some(q=>q!==e&&q.contains(e)))scan(e)}).observe(D.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','aria-pressed','disabled']})}})();
+if(SAM)try{samStart()}catch(e){window.samErr=e}
 if(!Object.keys(trip).length&&!Object.keys(stars).length)welcome();else
 home();
 /* how many played and where they stopped. one small record under a random number, with no name, no place and no phone details. the switch in the settings turns it off and removes it */
@@ -6395,7 +6554,7 @@ home();
  SET.c=SET.c==='0'?'0':'1';SETS.push(['c','ספירת משחקים',[['1','פועלת'],['0','כבויה']]]);
  const face=setFace;setFace=()=>{face();const p=document.createElement('p');p.textContent='סופרים כמה שיחקו ואיפה עצרו, בלי שמות.';$('setbody').querySelector('p').before(p);if(SET.c==='0')off()}}
 }
-if('serviceWorker'in navigator){const BUILD='789cd834d7',map=document.getElementById('map');let next='';
+if('serviceWorker'in navigator){const BUILD='9640f53db6',map=document.getElementById('map');let next='';
  const calm=()=>!map.hidden||(!document.getElementById('game').hidden&&!!document.querySelector('#panel [data-id="q"]'));
  const go=()=>{if(!next||!calm()||document.body.classList.contains('knv'))return;try{if(sessionStorage.getItem('first-line-update')===next)return;sessionStorage.setItem('first-line-update',next)}catch{return}location.reload()};
  new MutationObserver(go).observe(map,{attributes:true,attributeFilter:['hidden']});
