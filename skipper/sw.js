@@ -1,6 +1,6 @@
 // Keeps the checklist on the phone, and opens the newest one when there is reception. VERSION changes with every build.
 // It never touches what people filled in.
-const VERSION='1937bc7068',MINE='ld-skipper-page-',NAME=MINE+'n'+VERSION,PAGE='./index.html';
+const VERSION='c947d6f28b',MINE='ld-skipper-page-',NAME=MINE+'n'+VERSION,PAGE='./index.html';
 const FILES=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-mask-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{let old=false;for(const k of await caches.keys())if(k.startsWith(MINE)&&k!==NAME){const a=await(await caches.open(k)).match('./index.html'),t=a?await a.text():'';old=old||!t.includes('const APPV=');await caches.delete(k)}await self.clients.claim();
