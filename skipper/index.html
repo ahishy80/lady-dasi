@@ -260,6 +260,8 @@ ul{margin:0;padding:0}
 .upl{display:inline-block;border:0;background:none;padding:5px 0;min-height:36px;font-size:15.5px;line-height:1.3;font-weight:500;color:inherit;text-align:start}.upl b{font-weight:800}.upl b::after{content:'.'}.upl u{text-underline-offset:3px}
 .upw{font-size:17px;line-height:1.4;margin:0}.upw:empty{display:none}.upn{margin:0;padding-inline-start:20px;font-size:17.5px;line-height:1.4;display:grid;gap:7px;font-weight:500}
 @media print{#upb,.upl{display:none!important}}
+.att{display:grid;gap:10px}.att.on~.wa,.att.on~.green{display:none}.att .wa[data-ats]{color:#fff}.ath{display:flex;flex-wrap:wrap;gap:10px}.ath span{position:relative;width:76px;height:76px}.ath img{width:76px;height:76px;object-fit:cover;border-radius:14px;display:block}.ath button{position:absolute;top:-8px;inset-inline-end:-8px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#032E49;color:#fff;font-family:inherit;font-weight:700;font-size:20px;line-height:1;padding:0;display:grid;place-items:center}.ath button::after{content:'';position:absolute;inset:-7px}
+.atb{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed currentColor;border-radius:16px;font-weight:700;font-size:17px;cursor:pointer;position:relative}.atb input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.atb:focus-within{outline:3px solid #FFCE3A;outline-offset:2px}
 /* ==== the light look, the same as the shared part (boat-shared/src/light.css). Night stays dark ==== */
 :root:not(.night){--sk-shadow:0 2px 10px #0b35471a;--sk-shadow-s:0 2px 8px #0b354717}:root{--sk-gap:14px;--sk-side:14px}
 html:not(.night){background:#EAF2F3}html:not(.night) .sk-page{background:#EAF2F3}
@@ -293,6 +295,9 @@ html:not(.night){background:#EAF2F3}html:not(.night) .sk-page{background:#EAF2F3
 .hs2{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.hs2 h2{margin:0;font-size:clamp(38px,11.5vw,58px);line-height:1.08;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}.hs2 .who{float:none;font-size:20px}.hs2 .dt{margin:0;font-size:24px;line-height:1.35}.hs2 .un{width:100%;padding:0}.hl .nxl{font-size:21px;margin:0}.hl .wl1{margin:0;color:var(--sk-soft);font-size:15px}
 .rd2{display:flex;flex-wrap:wrap;gap:8px}.rd2 span{font-size:19px;font-weight:800;border-radius:99px;padding:8px 15px;background:var(--sk-track);color:var(--sk-ink)}.rd2 .y{background:var(--sk-green);color:#fff}.hl .stbar .prev+.prev{width:22%}.hl .stbar .prev{width:22%;padding:0}
 .rd2 .y svg{width:20px;height:20px;margin-inline-end:6px;vertical-align:-3px}
+
+/* receiving the boat, step by step */
+.in4 ol{list-style:none;margin:2px 0 4px;padding:0;display:grid}.in4 li+li{border-top:1px solid var(--sk-track)}.in4 li .door{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 2px;background:none;box-shadow:none;border:0;border-radius:0;text-align:start}.in4 li .door span{flex:1;min-width:0}.in4 li .door b{display:block}.n4{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px;background:var(--sk-track);color:var(--sk-ink)}.n4 svg{width:20px;height:20px}.in4 .ok .n4{background:var(--sk-green);color:#fff}.in4 .on .n4{background:var(--sk-sun);color:#0B3547}.in4 li:not(.on) .door b{font-weight:700}.nw4{display:block;text-align:center;margin-top:12px}
 
 </style>
 </head>
@@ -548,7 +553,7 @@ const DASI={"name":"ליידי דאסי","length":12.35,"beam":6.72,"draft":1.2,
 // Text of the checklist, shared by the phone page and the print sheet.
 // item: [id, who, what, why/how, boat-detail field shown beside it]
 const STAGES=[
-{id:'first',n:'תדריך ראשון לצוות',s:'פעם אחת, כשעולים על הסירה',h:24,g:[
+{id:'first',n:'תדריך לצוות',s:'פעם אחת, בתחילת ההפלגה',h:24,g:[
  ['הסקיפר בודק לפני התדריך',[
   ['people','skip','מספר האנשים מתאים לסירה','לפי הרישיון, הביטוח ורפסודת ההצלה. הרפסודה בתוקף.','people'],
   ['vests','skip','יש אפודת הצלה לכל אחד, במידה הנכונה','מודדים עכשיו, לא ברגע שצריך.'],
@@ -558,12 +563,35 @@ const STAGES=[
   ['props','skip','בניוטרל, שני המדחפים לא מסתובבים','בודקים לפני ששחיין לוקח חבל לחוף.'],
   ['dinghy','shore','יודעים כמה אנשים מותר להעלות לדינגי','כתוב על לוחית היצרן שלו.'],
   ['boom','skip','יודעים איפה המנור עובר מעל הגג','החלוץ עובר צד לבד.']]],
- ['התדריך',[
+ ['התוכנית ומזג האוויר',[
+  ['trip','all','המסלול בגדול, והלו״ז היומי','לאן מפליגים, ומה צפוי בכל יום.'],
+  ['sky','all','מזג האוויר הצפוי','סקירה כללית, לכל ימי ההפלגה.']]],
+ ['בטיחות, בשגרה ובחירום',[
   ['tour','all','סיור: כל אחד מוצא שמונה דברים','מטף ושמיכת כיבוי, ברז גז, אפודות הצלה, עזרה ראשונה, רפסודת הצלה, פתח מילוט, עצירת מנועים, מתג סוללות.'],
-  ['stations','all','לכל אחד יש תפקיד ועמדה','הסקיפר נותן פקודות. כל השאר חוזרים עליהן ומדווחים.'],
+  ['mob','all','אדם בים','צועקים, מצביעים ועוצרים את היאכטה. מדווחים מיד לסקיפר, זורקים גלגל הצלה ולוחצים על כפתור MOB.'],
+  ['fire','all','שריפה','מדווחים מיד לסקיפר. איפה המטפים ושמיכת הכיבוי? בתוך כלי השיט לא מעשנים.'],
+  ['flood','all','הצפה','מדווחים מיד לסקיפר. איפה הפלאגים, ואיפה משאבות הבילג׳?'],
+  ['sosb','all','כפתור המצוקה במכשיר הקשר','וגם אפודות ההצלה, רתמות הבטיחות ורפסודת ההצלה.'],
+  ['moving','all','בתנועה יוצאים מהיאכטה רק באישור הסקיפר','ברתיקה נזהרים מחבלי ההתקשרות.'],
+  ['noise','all','רעש או ריח חריג? אומרים מיד','וכל הזמן מאזינים למכשיר הקשר.'],
+  ['health','all','שומרים על עצמנו','מפני התייבשות, מכת חום, היפותרמיה, נפילות ופציעות.']]],
+ ['בישול',[
+  ['tidy','all','שומרים על סדר במטבח','מייבשים כלים ומחזירים למקום מיד אחרי השימוש.'],
+  ['pots','all','לא ממלאים סירים וכוסות עד הסוף','עד שני שלישים בים שקט, ועד חצי בים גבוה.'],
+  ['stove','all','איך מדליקים את הכיריים ואת תנור הגז','על אש גלויה משגיחים כל הזמן.'],
+  ['dishes','all','שוטפים כלים במים מתוקים, אז חוסכים']]],
+ ['שירותים ומקלחות',[
+  ['toilet','all','איך משתמשים בשירותים ובמקלחות','השימוש שונה מהבית. גם מתי מרוקנים את מכל הביוב.'],
+  ['paper','all','מה שלא נכנס לפה לא נכנס לאסלה','לא נייר טואלט, לא מגבונים ולא מוצרי היגיינה.']]],
+ ['שגרת הפלגה',[
+  ['stations','all','בכל תמרון יודעים מי עומד איפה','הסקיפר נותן פקודות. כל השאר חוזרים עליהן ומדווחים.'],
   ['signals','bow','סיכמנו סימני ידיים','כולם משתמשים באותם סימנים.'],
-  ['toilet','all','כולם יודעים איך משתמשים בשירותים','לאן זורקים נייר, ומתי מרוקנים את מכל הביוב.']]]],
- gate:'הסירה מוכנה? מתחילים את התדריך.',
+  ['lookout','all','כל הזמן מישהו מסתכל מסביב','וכולם ערניים למה שקורה סביב הסירה.'],
+  ['rounds','skip','בדיקות שגרתיות','מים ודלק, מצב המצברים ושינויים במזג האוויר.'],
+  ['save','all','חוסכים מים מתוקים וחשמל'],
+  ['shut','all','בהפלגה החלונות סגורים','והיאכטה מסודרת ונקייה.'],
+  ['team','all','כולם משתתפים','בסבלנות ובסובלנות.']]]],
+ gate:'הצ׳ק אין הסתיים, והקניות במקום? פותחים בירה או בקבוק יין, ומתחילים את התדריך.',
  stop:['יש יותר אנשים ממה שמותר','אין אפודת הצלה מתאימה לכל אחד','רפסודת ההצלה לא בתוקף']},
 
 {id:'ready',n:'לפני יציאה לשיט',s:'בבוקר, כשהסירה עוד קשורה',g:[
@@ -578,7 +606,7 @@ const STAGES=[
   ['windlass','bow','העוגן מוכן, והכננת נבדקה','אם מנוע נכבה, העוגן הוא הבלם שלנו.','breaker'],
   ['stow','all','הכול סגור וקשור','ברז הגז, פתחים וחלונות, וציוד רופף בפנים ובחוץ.']]],
  ['הצוות',[
-  ['brief','all','תדריך של דקה','לאן, מאיפה הרוח, ומי באיזו עמדה. מי שחדש עובר קודם תדריך ראשון.']]]],
+  ['brief','all','תדריך של דקה','לאן, מאיפה הרוח, ומי באיזו עמדה. מי שחדש עובר קודם את התדריך לצוות.']]]],
  stop:['אזהרת מזג אוויר במסלול שלנו','מים בבילג׳, או נורת אזהרה במנוע','הסקיפר עייף מדי']},
 
 {id:'leave-marina',n:'יציאה ממרינה',s:'מהתנעה ועד מים פתוחים',g:[
@@ -883,7 +911,7 @@ const waLinks=x=>waParts(x).map((p,k,a)=>`<a class="sk-btn green" target="_blank
 const PEN='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 6h20v14H14l-6 5v-5H5z M10 11h10 M10 15.500h6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const headBar=(t,go,out)=>`<header class="head"><div>${HOME}<h1>${esc(t)}</h1>${out||''}</div></header>`;
 const notesPage=()=>{const a=LS.filter(s=>notesIn(s).length);$('more').innerHTML=headBar('ההערות','list')+`<main class="sk-wrap c">${a.length?a.map(s=>`<section class="sk-card"><h2 class="sk-h">${esc(s.n)}</h2>${notesIn(s).map(i=>`<button class="nq" type="button" data-go="${esc(s.id)}"><b>${esc(i[2])}</b><span>${esc(noteOf(s.id,i[0]))}</span><small>${when(S.n[nk(s.id,i[0])].at)}</small></button>`).join('')}</section>`).join('')
- :'<section class="sk-card"><p>אין הערות. ליד כל סעיף בצ׳קליסט יש כפתור להוספת הערה.</p></section>'}${withOff().length?`<section class="sk-card off"><h2 class="sk-h">${offN(offAll())}</h2>${withOff().map(s=>`<h3>${esc(s.n)}</h3>${offRows(s.id)}`).join('')}</section>`:''}${a.length||withOff().length?`<div class="foot">${waLinks(notesText())}<button class="sk-btn line small cp" type="button" data-ncopy>להעתיק</button><p class="did" id="ncop" role="status"></p></div>`:''}</main>`};
+ :'<section class="sk-card"><p>אין הערות. ליד כל סעיף בצ׳קליסט יש כפתור להוספת הערה.</p></section>'}${withOff().length?`<section class="sk-card off"><h2 class="sk-h">${offN(offAll())}</h2>${withOff().map(s=>`<h3>${esc(s.n)}</h3>${offRows(s.id)}`).join('')}</section>`:''}${a.length||withOff().length?`<div class="foot">${attBox('notes',notesText)}${waLinks(notesText())}<button class="sk-btn line small cp" type="button" data-ncopy>להעתיק</button><p class="did" id="ncop" role="status"></p></div>`:''}</main>`};
 
 // ---- editing: one mode, "עריכה" until "סיום". In it a tap opens a line, and never ticks it ----
 const DONE='<button class="sk-btn sun small" type="button" data-edit>סיום</button>',UP='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 17l8-8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -956,7 +984,7 @@ const editClick=e=>{const b=e.target.closest('button');if(!b)return false;const 
 // ==== which version this is, what is new in it, and whether the site has a newer one. The same on all three pages (news.json) ====
 // An icon on an iPhone stays as it was when it is opened again, so a page that was left open asks the site, and offers the newer one in one touch.
 // Nothing that was filled in is touched: only the kept copy of the page itself is replaced.
-const APPV=(()=>{const N={"v":202701021050,"when":"2.1.2027 ב־10:50","list":["לכל הפלגה הצוות שלה: נותנים שם, בוחרים מי מפליג, ושולחים קישור משלה. נמצא ב״האורחים״. מי שכבר בפנים נשאר, עם כל מה שהיה לו.","מסך גדול להגה: בכל יציאה וכניסה, צעד אחד באותיות גדולות, והמסך נשאר דולק. רואים שם גם מי מהחברים מוכן.","התדריך הראשון: כל חבר עובר עליו בטלפון שלו, וב״האורחים״ רואים מי סיים.","התיקים: כתוב מי כבר פתח איזה תיק, כדי שלא יעשו אותו פעמיים.","הבדיקות החשובות ברצף: בדיקה אחת על המסך, נוגעים ועוברים לבאה, בלי להיכנס לכל מקום.","הקניות בשני חלקים: מה מביאים מהבית ומה קונים ביוון. גם ההודעה שנשלחת מחולקת ככה."]};let url='',mine='',name=()=>'',next=null,stuck=false,busy=false;
+const APPV=(()=>{const N={"v":202701021301,"when":"2.1.2027 ב־13:01","list":["קבלת הסירה מתחילה ממקום אחד: פותחים תיקים, בודקים את הסירה, ומראים לחברה מה לא תקין.","כל הבדיקות ברשימה אחת, עם וי ליד כל אחת, בלי להיכנס לכל מקום. ממהרים? יש וי אחד לכל השאר במקום.","התדריך לצוות: חמישה נושאים לתחילת ההפלגה. אפשר גם לשלוח אותו לחברים.","תמונות: בכל מקום ששולחים ממנו אפשר לצרף תמונות. התמונות של הליקויים מצטרפות לבד."]};let url='',mine='',name=()=>'',next=null,stuck=false,busy=false;
  const E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),box=()=>{let b=document.getElementById('upb');if(!b){b=document.createElement('button');b.id='upb';b.type='button';b.hidden=true;b.onclick=go;document.body.prepend(b)}return b};
  const draw=()=>{const b=box();b.hidden=!next;if(next)b.innerHTML=busy?'רגע, מביאים את הגרסה החדשה…':stuck?'הגרסה החדשה עוד בדרך. לנסות שוב':`יש גרסה חדשה, מ־${E(next.when)}. <b>לעדכן</b>`};
  // '' = nothing newer, 'new' = there is, 'off' = no answer
@@ -968,6 +996,25 @@ const APPV=(()=>{const N={"v":202701021050,"when":"2.1.2027 ב־10:50","list":["
   body:(where,more='')=>`<p class="upw"><b>עודכן ${E(N.when)}</b><br>${where}</p><ul class="upn">${N.list.map(x=>`<li>${E(x)}</li>`).join('')}</ul><p class="upw" id="ups" role="status"></p>${more}`,
   async ask(){const s=document.getElementById('ups');if(s)s.textContent='בודקים…';const r=await look(),t=document.getElementById('ups');if(r==='new'){go();return}if(t)t.textContent=r===''?'זו הגרסה האחרונה.':'אין קליטה כרגע, אז אי אפשר לבדוק.'},
   start(o){url=o.url;mine=o.mine;name=o.name;const l=()=>{if(!document.hidden)look()};setTimeout(l,1200);document.addEventListener('visibilitychange',l);addEventListener('pageshow',e=>{if(e.persisted)l()});setInterval(l,3e5)}}})();
+// ==== a picture with anything that is sent. Used here and in the skipper's checklist ====
+// WhatsApp's own link carries words only, so with a picture the phone's share window opens instead. The pictures go straight from the phone to whoever is picked there: nothing is uploaded or kept by us.
+// Some apps drop the words when a picture comes with them, so the words are copied too.
+const ATT={},ATO={},attCan=()=>{try{return!!navigator.share&&navigator.canShare({files:[new File(['x'],'a.jpg',{type:'image/jpeg'})]})}catch(e){return false}};
+const attOf=k=>(ATT[k]||[]).filter(a=>!a.x&&(!a.id||ATO[k]?.ids?.includes(a.id)));
+const attFile=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new File([a],'photo.jpg',{type:'image/jpeg'})};
+const attSmall=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image;m.onerror=no;m.onload=()=>{const k=Math.min(1,1600/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};m.src=u});
+const attAdd=(k,u,id)=>{if(!/^data:image\/jpeg;base64,/.test(u||''))return false;(ATT[k]??=[]).push({n:++attN,u,f:attFile(u),id});return true};let attN=0;
+const attIn=k=>{const a=attOf(k),n=a.length;return`${n?`<div class="ath">${a.map((x,i)=>`<span><img src="${x.u}" alt="תמונה ${i+1}"><button type="button" data-atx="${k}|${x.n}" aria-label="להוריד את תמונה ${i+1}">×</button></span>`).join('')}</div><button class="big wa sk-btn green" type="button" data-ats="${k}">${n===1?'לשלוח עם התמונה':`לשלוח עם ${n} תמונות`}</button><p class="hint did">בחלון שנפתח בוחרים בוואטסאפ. לא רואים את הטקסט ליד התמונות? הוא כבר הועתק, ומדביקים אותו בהודעה.</p>`:''}<label class="atb">${n?'עוד תמונות':'לצרף תמונות'}<input type="file" accept="image/*" multiple data-atf="${k}"></label><p class="err sk-warn" role="alert" hidden></p>`};
+const attDraw=(k,err='')=>{for(const e of document.querySelectorAll(`[data-att="${k}"]`)){e.innerHTML=attIn(k);e.classList.toggle('on',attOf(k).length>0);if(err){const p=e.querySelector('.err');p.textContent=err;p.hidden=false}}};
+// text: what goes with them, asked for only when it is sent ('' = not ready yet). ids: pictures that are already in the lists and belong to what is sent
+const attBox=(k,text,o={})=>{if(!attCan())return'';ATO[k]={text,...o};for(const i of o.ids||[])if(!(ATT[k]||[]).some(a=>a.id===i)&&!attAsk[k+i]){attAsk[k+i]=1;o.get(i).then(u=>{attAsk[k+i]=0;if(!(ATT[k]||[]).some(a=>a.id===i)&&attAdd(k,u,i))attDraw(k)},()=>{attAsk[k+i]=0})}
+ return`<div class="att${attOf(k).length?' on':''}" data-att="${k}">${attIn(k)}</div>`};const attAsk={};
+document.addEventListener('change',async e=>{const k=e.target.dataset?.atf;if(!k)return;e.stopPropagation();let bad=0;for(const f of[...e.target.files].slice(0,20))try{attAdd(k,await attSmall(f))}catch(x){bad++}attDraw(k,bad?'לא הצלחתי לפתוח תמונה אחת או יותר. אפשר לנסות תמונה אחרת.':'')});
+document.addEventListener('click',async e=>{const d=e.target.closest?.('[data-ats],[data-atx]')?.dataset;if(!d)return;
+ if(d.atx){const[k,n]=d.atx.split('|'),a=(ATT[k]||[]).find(x=>x.n===+n);if(a)a.x=1;attDraw(k);return}
+ const k=d.ats,o=ATO[k],t=o.text();if(!t)return;try{navigator.clipboard?.writeText(t).catch(()=>{})}catch(x){}
+ try{await navigator.share({text:t,files:attOf(k).map(a=>a.f)})}catch(x){if(x.name!=='AbortError')attDraw(k,'השליחה לא נפתחה. אפשר להוריד את התמונות מכאן, לשלוח את הטקסט, ולצרף אותן בוואטסאפ.');return}
+ ATT[k]=(ATT[k]||[]).filter(a=>a.id);attDraw(k);o.done?.()});
 // ---- the opening screen: who is here, and what they came to do ----
 // People, counts and list names are never in this page. They come from the record that the shared lists leave on this phone (boat-shared/opening.md: ld-shared-users, ld-shared-sum, ld-shared-me).
 const box0=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put0=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -999,6 +1046,11 @@ let blkAll=false;const blkCard=X=>{const b=blks(X);if(!b.has)return'';const N=b.
  const H=blkAll?b.h:b.h.slice(0,3);
  return`<section class="c1 blk${N?' no':''}" data-blk><span class="k">מה עוצר אותנו מלצאת</span><h2>${N?'עוד לא יוצאים':b.w.length?'אין ליקוי שעוצר':'אפשר לצאת'}</h2>${N?`<p>${many(N,'דבר אחד פתוח','דברים פתוחים')}</p>`:b.w.length?'<p>נשאר רק מה שכתוב כאן.</p>':'<p>לא מצאתי ברשימות משהו שעוצר. ההחלטה שלכם.</p>'}<ul>${H.map(x=>row(x,'יוצאים גם ככה')).join('')}${blkAll||!N?b.w.map(x=>row(x)).join(''):''}${blkAll?b.any.map(x=>row(x,'להחזיר')).join(''):''}</ul>${N>3||N&&b.w.length||b.any.length?`<button class="sk-btn line" type="button" data-blkall>${blkAll?'פחות':`הכול${b.any.length?`, וגם ${b.any.length===1?'אחד שאישרתם':`${b.any.length} שאישרתם`}`:''}`}</button>`:''}</section>`};
 const showNow=(s,c='sk-btn line')=>{const X=shared();return X.on&&num0(X.sum?.fr)&&STG.includes(s.id)?`<a class="${c} go0" ${link('now-'+s.id)}>להראות לחברים: ${esc(s.n)}</a>`:''};
+// receiving the boat is one way, in its order: the bags, one list where everything is ticked, and the faults for the company. One button, for the step we are at
+let blkOpen=false;const inCard=(b,s)=>{const I=num0(b.imp),P=num0(b.places),L=num0(b.left),F=num0(b.prob),O=num0(s.out),d=num0(b.done),at=!O&&!d?0:L?1:F?2:3;
+ const R=[['bags','פותחים תיקים',O?`${many(O,'דבר אחד','דברים')} כבר על הסירה`:'מוציאים, ומסמנים איפה שמתם',O>0&&at>0,'פותחים תיקים'],['i-'+b.id,'בודקים את הסירה',L?`${P-L} מתוך ${P} מקומות${I?I===1?', נשארה חשובה אחת':`, נשארו ${I} חשובות`:''}`:'הכול נבדק',!L,d?'ממשיכים לבדוק':'מתחילים לבדוק'],['p-'+b.id,'מראים לחברה מה לא תקין',F?many(F,'ליקוי אחד','ליקויים'):L?'עוד אין ליקויים':'אין ליקויים',!F&&!L,'לראות את הליקויים']];
+ const go=at<3?R[at]:null,brf=!go&&LS.some(x=>x.id==='first');
+ return`<section class="c1 in4" data-now="check"><span class="k">צ׳ק אין</span><h2>${at===3?'הסירה התקבלה':'קבלת הסירה'}</h2><ol>${R.map(([h,t,p,ok],k)=>`<li class="${ok?'ok':''}${k===at?' on':''}"><a class="door" ${link(h)} data-door="${k?'check':'bags'}"><i class="n4">${ok?CHECK:k+1}</i><span><b>${t}</b><small>${p}</small></span>${ARR}</a></li>`).join('')}</ol><a class="sk-btn go0" ${brf?'href="#first"':link(go?go[0]:'b-'+b.id)} data-door="${brf?'skip':at?'check':'bags'}">${brf?'לתדריך לצוות':go?go[4]:'לסירה'}</a>${d?`<a class="sk-link nw4" ${link('n-'+b.id)}>להתחיל קבלה חדשה</a>`:''}</section>`};
 const phase=X=>{const m=box0(PK);if(!X.on||!X.sum)return'sail';if(PH.some(p=>p[0]===m))return m;const b=X.boats[0];if(!b)return'sail';return num0(b.done)>=num0(b.all)||b.left===0?'sail':num0(b.done)?'in':'pre'};
 const nowView=X=>{const ask=num0(X.sum?.ask);const ph=phase(X),b=X.boats[0]||null,bid=b?b.id:'',s=X.sum||{},buy=num0(s.buy),out=num0(s.out),prob=num0(b?.prob),first=LS.find(x=>x.id==='first'),fd=()=>{const b=Array.isArray(s.brf)?s.brf.map(num0):[0,0];return b[1]?stageDoor(first).replace(/<small>[^<]*/,`<small>${b[0]===b[1]?'כל החברים עברו עליו בטלפון':`${b[0]} מתוך ${b[1]} חברים עברו עליו בטלפון`}`):stageDoor(first)},mid=midStage(),D=[];let c='';
  const faults=()=>prob&&D.push(door('check',IC0(IB.bang,'rd'),many(prob,'ליקוי אחד','ליקויים'),'להראות לחברה לפני שיוצאים',link('p-'+bid))),gear=(t='מה יש בתיקים',p=num0(s.bags)?many(num0(s.bags),'תיק אחד','תיקים'):'')=>D.push(door('bags',`<i class="pc">${pic('bag')}</i>`,t,p,link('bags')));
@@ -1007,7 +1059,8 @@ const nowView=X=>{const ask=num0(X.sum?.ask);const ph=phase(X),b=X.boats[0]||nul
  if(ph!=='sail'&&mid)D.push(stageDoor(mid));
  if(ph==='pre'){c=buy?thing('buy','עכשיו','לקנות ולהביא',many(buy,'נשאר דבר אחד','דברים ברשימה'),null,'לרשימה',link('buy')):thing('us','עכשיו','האורחים','מחליטים מה כל אחד רואה, ושולחים להם קישור.',null,'לאורחים',link('people'));
   if(buy)D.push(door('us',IC0(IB.us),'האורחים','מי נכנס, ומה כל אחד מביא',link('people')));D.push(door('links',IC0('M4 14L26 5l-7 21-5-9zM14 17L26 5','lt'),'קישורים','מה לשלוח, ולמי כבר שלחתי',link('links')));gear();if(first)D.push(fd())}
- if(ph==='in'){const n=b?.next&&ok1(b.next.id)?b.next:null,P=num0(b?.places),L=num0(b?.left),end=b&&(num0(b.done)>=num0(b.all)||b.left===0);
+ if(ph==='in'&&b&&b.imp!==undefined&&b.places!==undefined){const K=blks(X),t=K.h.length;c=inCard(b,s);if(num0(b.done)){if(num0(b.imp)&&!blkOpen)D.push(`<button class="door" type="button" data-blkopen>${IC0(IB.bang,t?'rd':'lt')}<span><b>מה עוצר אותנו מלצאת</b><small>${t?many(t,'דבר אחד פתוח','דברים פתוחים'):'אין ליקוי שעוצר'}</small></span>${ARR}</button>`);else c+=blkCard(X)}if(first&&first!==mid)D.push(fd())}
+ else if(ph==='in'){const n=b?.next&&ok1(b.next.id)?b.next:null,P=num0(b?.places),L=num0(b?.left),end=b&&(num0(b.done)>=num0(b.all)||b.left===0);
   const I=num0(b?.imp);c=!b?'':I&&!end?thing('check',num0(b.done)?'ממשיכים':'מתחילים כאן','הבדיקות החשובות',`${many(I,'נשארה בדיקה אחת','בדיקות')}, אחת אחרי השנייה. אחר כך עוברים במקומות.`,null,'לבדיקות החשובות',link('i-'+bid)):end?thing('check','סיימנו','כל הסירה נבדקה',prob?'אפשר להראות את הליקויים לחברה.':'לא נשארו בדיקות.',1,prob?'לראות את הליקויים':'לסירה',link((prob?'p-':'b-')+bid)):n&&P?thing('check',L===P?'מתחילים כאן':'המקום הבא',esc(n.n),`עברנו ${P-L} מתוך ${P} מקומות.`,(P-L)/P,L===P?'מתחילים לבדוק':'ממשיכים לבדוק',link('l-'+n.id)):thing('check','עכשיו','קבלת הסירה',`${num0(b.done)} מתוך ${num0(b.all)} נבדקו`,num0(b.done)/(num0(b.all)||1),'ממשיכים לבדוק',link('b-'+bid));
   if(I&&!end&&n)D.push(door('check',IC0(IB.boat),'לעבור לפי מקומות',`המקום הבא: ${esc(n.n)}`,link('l-'+n.id)));if(num0(b?.done))c+=blkCard(X);
   gear('לפתוח תיקים',out?`${many(out,'דבר אחד','דברים')} כבר על הסירה`:'מסמנים מה הוצאתם ואיפה שמתם');faults();if(first&&first!==mid)D.push(fd())}
@@ -1030,9 +1083,10 @@ const barOn=()=>{const s=!!cur(),h=!location.hash||location.hash==='#';document.
 let asking=false;
 const newsOpen=()=>{const X=shared(),u=X.users.find(x=>x.id===box0('ld-shared-me'));NAV.win(`<h2>${APPV.name()}</h2>`);if($('sheet').hidden)cameFrom=document.activeElement;
  $('sheet').innerHTML=`<div class="hw nws sk-card" role="dialog" aria-modal="true" aria-labelledby="sht"><header><div><h2 id="sht">${APPV.name()}</h2></div><button class="sk-round" type="button" data-shut aria-label="לסגור"><svg viewBox="0 0 26 26"><path d="M6 6l14 14M20 6L6 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></header>${APPV.body(X.on?u?`מחוברים בשם ${esc(u.n)}.`:'מחוברים לרשימות.':'הטלפון הזה עוד לא מחובר לרשימות, אז ״הסירה״, ״הציוד״ ו״האורחים״ לא מופיעים.')}<button class="sk-btn" type="button" data-upask>לבדוק אם יש חדשה יותר</button></div>`;showSheet()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-me],[data-who],[data-mode],[data-ph],[data-news],[data-upask],[data-any],[data-blkall]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-me],[data-who],[data-mode],[data-ph],[data-news],[data-upask],[data-any],[data-blkall],[data-blkopen]');if(!b)return;const d=b.dataset;
  if(d.news!==undefined)newsOpen();
  else if(d.upask!==undefined)APPV.ask();
+ else if(d.blkopen!==undefined){blkOpen=true;opening();document.querySelector('[data-blk]')?.scrollIntoView?.({block:'start',behavior:'smooth'})}
  else if(d.blkall!==undefined){blkAll=!blkAll;opening()}
  else if(d.any!==undefined){const g=box0(GK)||{},o=blks(shared());for(const k in g)if(!o.any.some(x=>x.t===k))delete g[k];if(g[d.any])delete g[d.any];else g[d.any]=Date.now();put0(GK,g);opening()}
  else if(d.ph){put0(PK,d.ph);opening()}
@@ -1096,7 +1150,10 @@ let rf={s:'',w:''};const POST={bow:'למי שבחרטום',stern:'למי שבי�
 const roleNow=s=>rf.s===s.id&&items(s).some(i=>i[1]===rf.w)?rf.w:'';
 const roleChips=s=>{const W=Object.keys(WHO).filter(w=>items(s).some(i=>i[1]===w)),r=roleNow(s);return W.length<2?'':`<div class="rc" role="group" aria-label="מי עושה מה"><button type="button" data-role="" aria-pressed="${!r}">הכול</button>${W.filter(w=>w!=='all').map(w=>`<button type="button" class="who ${w}" data-role="${w}" aria-pressed="${r===w}">${WHO[w]}</button>`).join('')}</div>`};
 const roleText=(s,r)=>`${s.n}, ${WHO[r]}:\n`+items(s).filter(i=>i[1]===r).map((i,n)=>`${n+1}. ${i[2]}${i[3]?`. ${i[3]}`:''}`).join('\n')+(s.gate?`\n\n${s.gate}`:'');
-const roleSend=s=>{const r=roleNow(s),n=items(s).filter(i=>i[1]===r).length;return r&&POST[r]?`<a class="sk-btn" target="_blank" rel="noopener" href="${esc(wa(roleText(s,r)))}">לשלוח את ${n===1?'השורה':`${NUMW[n]||n} השורות`} ${POST[r]}</a><p class="did">ההודעה נפתחת בוואטסאפ, ואתם בוחרים למי לשלוח.</p>`:''};
+const roleSend=s=>{const r=roleNow(s),n=items(s).filter(i=>i[1]===r).length;return s.id==='first'&&!r?talkSend(s):r&&POST[r]?`${attBox('role',()=>roleText(s,r))}<a class="sk-btn wa" target="_blank" rel="noopener" href="${esc(wa(roleText(s,r)))}">לשלוח את ${n===1?'השורה':`${NUMW[n]||n} השורות`} ${POST[r]}</a><p class="did">ההודעה נפתחת בוואטסאפ, ואתם בוחרים למי לשלוח.</p>`:''};
+// the briefing itself, for the friends: everything but what the skipper checks alone
+const talkText=s=>`${s.n}\n\n`+s.g.map(g=>[g[0],g[1].filter(i=>i[1]!=='skip')]).filter((g,k)=>k&&g[1].length).map(([t,a])=>`*${t}*\n`+a.map(i=>`- ${i[2].replace(/[.?]$/,m=>m==='?'?'?':'')}${i[3]?`${/\?$/.test(i[2])?' ':'. '}${i[3]}`:''}`).join('\n')).join('\n\n');
+const talkSend=s=>`<div class="tks">${attBox('talk',()=>talkText(s))}<a class="sk-btn line green" target="_blank" rel="noopener" href="${esc(wa(talkText(s)))}">לשלוח את התדריך לחברים</a></div>`;
 const roleCount=s=>{const r=roleNow(s);if(!r)return'';const a=items(s).filter(i=>i[1]===r);return`${WHO[r]}: ${a.filter(i=>S.t[s.id]?.[i[0]]).length} מתוך ${a.length}`};
 // ---- the chain, inside the line where it goes out ----
 const SHORT={3:'חפיף',5:'לילה',7:'רוח חזקה'},AK=KEY+'-anchor';
